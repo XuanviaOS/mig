@@ -3,7 +3,7 @@ Section: devel
 Priority: standard
 Maintainer: GNU Hurd Maintainers <bug-hurd@gnu.org>
 Standards-Version: 3.5.6.0
-Uploaders: Marcus Brinkmann <brinkmd@debian.org>, Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>, Roland McGrath <frob@debian.org>, "Thomas Bushnell, BSG" <tb@debian.org>
+Uploaders: Marcus Brinkmann <brinkmd@debian.org>, Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>, Roland McGrath <frob@debian.org>, "Thomas Bushnell, BSG" <tb@debian.org>, Guillem Jover <guillem@debian.org>
 
 Package: mig
 Section: devel
