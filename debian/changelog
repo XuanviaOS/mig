@@ -3,6 +3,9 @@ mig (1.3-3) UNRELEASED; urgency=low
   * Added former implicit maintainers to Uploaders.
   * Added myself to Uploaders.
   * Split patches into debian/patches.
+  * Make closing files more robust.
+    - debian/patches/robust_close.patch: New file.
+    Thanks to Ognyan Kulev <ogi@fmi.uni-sofia.bg>.
   * Added gnumach-dev and flex to Build-Depends. (Closes: #246254)
     Thanks Magnus Ekdahl <maguno@ludd.ltu.se>.
   * Enable i386, kfreebsd-i386 and knetbsd-i386 architectures.
