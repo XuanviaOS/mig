@@ -1,21 +1,17 @@
---- mig-1.3.orig/ChangeLog
-+++ mig-1.3/ChangeLog
-@@ -1,3 +1,15 @@
-+2002-07-31  Marcus Brinkmann  <marcus@gnu.org>
-+
-+	* routine.c (rtFindSize): Always add sizeof_mach_msg_type_t to
-+	SIZE for args not in long form, irregardless of the itSize.
-+
-+2002-05-07  Roland McGrath  <roland@frob.com>
-+
-+	* type.c (itMakeNaturalType): New function.
-+	(init_type): Use that instead of itMakeIntType for itWaitTimeType and
-+	itMsgOptionType--give them each their special typedef names.
-+	* routine.c (rtCheckArgTypes): Use itCheckNaturalType for rtMsgOption.
-+
- 2002-04-05  Roland McGrath  <roland@frob.com>
- 
- 	* Makefile.am (cpu.symc): Depend on gensym.awk.
+#DPATCHLEVEL=1
+
+2002-07-31  Marcus Brinkmann  <marcus@gnu.org>
+
+	* routine.c (rtFindSize): Always add sizeof_mach_msg_type_t to
+	SIZE for args not in long form, irregardless of the itSize.
+
+2002-05-07  Roland McGrath  <roland@frob.com>
+
+	* type.c (itMakeNaturalType): New function.
+	(init_type): Use that instead of itMakeIntType for itWaitTimeType and
+	itMsgOptionType--give them each their special typedef names.
+	* routine.c (rtCheckArgTypes): Use itCheckNaturalType for rtMsgOption.
+
 --- mig-1.3.orig/routine.c
 +++ mig-1.3/routine.c
 @@ -1,25 +1,25 @@
