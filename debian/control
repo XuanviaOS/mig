@@ -2,7 +2,7 @@ Source: mig
 Section: devel
 Priority: standard
 Maintainer: GNU Hurd Maintainers <bug-hurd@gnu.org>
-Uploaders: Marcus Brinkmann <brinkmd@debian.org>, Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>, Roland McGrath <frob@debian.org>, "Thomas Bushnell, BSG" <tb@debian.org>, Guillem Jover <guillem@debian.org>
+Uploaders: Marcus Brinkmann <brinkmd@debian.org>, Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>, Guillem Jover <guillem@debian.org>
 Build-Depends: debhelper (>= 4.0.0), gnumach-dev, flex
 Standards-Version: 3.6.1
 
