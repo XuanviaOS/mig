@@ -1,5 +1,6 @@
 mig (1.3-3) UNRELEASED; urgency=low
 
+  * Added former implicit maintainers to Uploaders.
   * Split patches into debian/patches.
 
  -- Guillem Jover <guillem@debian.org>  Thu, 23 Sep 2004 11:40:46 +0200
