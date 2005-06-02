@@ -1,3 +1,5 @@
+#DPATCHLEVEL=0
+
 2005-05-27  Thomas Schwinge  <schwinge@nic-nac-project.de>
 
 	* mig.in (prj_quote_sh): New shell funcion; copied from Paul Jarc's
