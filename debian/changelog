@@ -1,5 +1,7 @@
 mig (1.3-4) unstable; urgency=low
 
+  * Support -isystem properly.
+    Thanks to Thomas Schwinge <schwinge@nic-nac-project.de>.
   * Properly support spaces in arguments.
     Thanks to Thomas Schwinge <schwinge@nic-nac-project.de>.
 
