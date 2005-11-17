@@ -4,7 +4,7 @@ Priority: standard
 Maintainer: GNU Hurd Maintainers <debian-hurd@lists.debian.org>
 Uploaders: Marcus Brinkmann <brinkmd@debian.org>, Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>, Guillem Jover <guillem@debian.org>
 Build-Depends: debhelper (>= 4.0.0), gnumach-dev, flex
-Standards-Version: 3.6.1
+Standards-Version: 3.6.2
 
 Package: mig
 Section: devel
