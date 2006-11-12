@@ -19,7 +19,7 @@ endif
 
 all: build
 
-include debian/patch.mk
+include /usr/share/quilt/quilt.make
 
 configure: patch stamp-configure
 stamp-configure:
