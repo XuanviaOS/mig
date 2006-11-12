@@ -5,6 +5,7 @@ mig (1.3.1-2) UNRELEASED; urgency=low
     - Add Build-Depends on 'quilt (>= 0.40)'.
     - Include quilt.make from debian/rules.
     - Remove now unused debian/patch.mk.
+  * Switch to debhelper compat level 5.
 
  -- Guillem Jover <guillem@debian.org>  Sun, 12 Nov 2006 04:59:29 +0200
 
