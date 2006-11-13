@@ -1,0 +1,34 @@
+2006-04-09  Olaf Buddenhagen  <antrik@gmx.net>
+
+	* server.c (WriteDestroyArg): Only dealloc out-of-line memory from
+	request message if KERN_SUCCESS.
+
+
+--- server.c  1999-10-11 10:44:49.000000000 +0200
++++ server.c  2006-04-09 17:57:35.000000000 +0200
+@@ -761,16 +761,21 @@
+     if (akCheck(arg->argKind, akbIndefinite)) {
+ 	/*
+ 	 * Deallocate only if out-of-line.
++	 *
++	 * Also skip deallocation if error occured in processing the RPC.
++	 * (Generic RPC handling code will clean up in this case)
+ 	 */
+ 	argument_t *count = arg->argCount;
+ 	ipc_type_t *btype = it->itElement;
+ 	int	multiplier = btype->itTypeSize / btype->itNumber;
+ 
+-	fprintf(file, "\tif (!In%dP->%s%s.msgt_inline)\n",
++	fprintf(file, "\tif (OutP->%s == KERN_SUCCESS)\n",
++		arg->argRoutine->rtRetCode->argMsgField);
++	fprintf(file, "\t\tif (!In%dP->%s%s.msgt_inline)\n",
+ 		arg->argRequestPos,
+ 		arg->argTTName,
+ 		arg->argLongForm ? ".msgtl_header" : "");
+-	fprintf(file, "\t\t%smig_deallocate(* (vm_offset_t *) %s, ",
++	fprintf(file, "\t\t\t%smig_deallocate(* (vm_offset_t *) %s, ",
+ 		SubrPrefix, InArgMsgField(arg));
+ 	if (multiplier > 1)
+ 	    fprintf(file, "%d * ", multiplier);
+
+
