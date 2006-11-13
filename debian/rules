@@ -17,33 +17,39 @@ else
 	CFLAGS += -O2
 endif
 
-all: build
-
 include /usr/share/quilt/quilt.make
 
 configure: patch stamp-configure
 stamp-configure:
+	dh_testdir
+	
 	-mkdir build
 	cd build && ../configure \
-		--prefix=/usr \
-		--libexecdir=/usr/lib/mig/ \
-		--build=$(DEB_BUILD_GNU_TYPE) --host=$(DEB_HOST_GNU_TYPE)
+	  --build=$(DEB_BUILD_GNU_TYPE) --host=$(DEB_HOST_GNU_TYPE) \
+	  --prefix=/usr \
+	  --libexecdir=/usr/lib/mig/
+	
 	touch stamp-configure
 
-build: stamp-build
-stamp-build: configure
+build: configure
 	dh_testdir
+	
 	$(MAKE) -C build CCOPTIONS="$(CFLAGS)"
-	touch stamp-build
+
+install: build
+	dh_testdir
+	dh_testroot
+	dh_clean -k
+	
+	dh_installdirs
+	
+	$(MAKE) -C build DESTDIR=$(CURDIR)/debian/$(pkg) install
 
 clean: unpatch
 	dh_testdir
 	
-	rm -f stamp-build stamp-configure
+	rm -f stamp-configure
 	rm -rf build
-	-rm -f core `find . \( -name '*.orig' -o -name '*.rej' -o -name '*~' \
-		-o -name '*.bak' -o -name '#*#' -o -name '.*.orig' \
-		-o -name '.*.rej' -o -name '.SUMS' -o -size 0 \) -print` TAGS
 	
 	dh_clean
 
@@ -51,15 +57,10 @@ binary: binary-indep binary-arch
 
 binary-indep:
 
-binary-arch: build
+binary-arch: install
 	dh_testdir
 	dh_testroot
-	dh_clean -k
 	
-	dh_installdirs
-	$(MAKE) -C build install \
-		prefix=$(CURDIR)/debian/$(pkg)/usr \
-		libexecdir=$(CURDIR)/debian/$(pkg)/usr/lib/mig
 	dh_installdocs
 	dh_installman
 	dh_installchangelogs ChangeLog
@@ -74,5 +75,5 @@ binary-arch: build
 	dh_md5sums
 	dh_builddeb
 
-.PHONY: build clean binary-indep binary-arch binary configure
+.PHONY: build install clean binary-indep binary-arch binary configure
 
