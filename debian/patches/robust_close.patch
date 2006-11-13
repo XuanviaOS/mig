@@ -7,13 +7,10 @@
 	* user.c (WriteUserIndividual): Check for file errors
 	when closing file.
 
-Index: hurd/mig/migcom.c
+Index: migcom.c
 ===================================================================
-RCS file: /cvsroot/hurd/mig/migcom.c,v
-retrieving revision 1.3
-diff -u -p -r1.3 migcom.c
---- hurd/mig/migcom.c	8 Jun 2001 00:49:17 -0000	1.3
-+++ hurd/mig/migcom.c	22 May 2002 16:45:24 -0000
+--- migcom.c.orig	2006-11-13 06:26:34.000000000 +0200
++++ migcom.c	2006-11-13 06:29:22.000000000 +0200
 @@ -79,6 +79,7 @@
  
  extern int yyparse();
@@ -74,25 +71,21 @@ diff -u -p -r1.3 migcom.c
        }
  
      if (BeVerbose)
-@@ -317,4 +318,11 @@ myfopen(const char *name, const char *mo
- 	fatal("fopen(): ", realname, unix_error_string(errno));
+@@ -318,3 +319,10 @@ myfopen(const char *name, const char *mo
  
      return file;
-+}
+ }
 +
 +static void
 +myfclose(FILE *file, const char *name)
 +{
 +    if (ferror(file) || fclose(file))
 +        fatal("fclose(): ", name, unix_error_string(errno));
- }
-Index: hurd/mig/user.c
++}
+Index: user.c
 ===================================================================
-RCS file: /cvsroot/hurd/mig/user.c,v
-retrieving revision 1.3
-diff -u -p -r1.3 user.c
---- hurd/mig/user.c	11 Oct 1999 08:44:52 -0000	1.3
-+++ hurd/mig/user.c	22 May 2002 16:45:35 -0000
+--- user.c.orig	2006-11-13 06:26:35.000000000 +0200
++++ user.c	2006-11-13 06:29:22.000000000 +0200
 @@ -1320,7 +1320,9 @@ WriteUserIndividual(const statement_t *s
  
  		WriteRoutine(file, stat->stRoutine);
