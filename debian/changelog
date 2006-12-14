@@ -1,11 +1,11 @@
-mig (1.3.1.99-1) UNRELEASED; urgency=low
+mig (1.3.1.99-1) unstable; urgency=low
 
   * New upstream release.
     - debian/patches/args_space.patch: Remove, merged upstream.
     - debian/patches/arg_isystem.patch: Likewise.
     - debian/patches/robust_close.patch: Likewise.
 
- -- Guillem Jover <guillem@debian.org>  Thu, 14 Dec 2006 08:18:04 +0200
+ -- Guillem Jover <guillem@debian.org>  Thu, 14 Dec 2006 08:25:06 +0200
 
 mig (1.3.1-2) unstable; urgency=low
 
