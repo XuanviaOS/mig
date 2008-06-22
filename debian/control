@@ -2,7 +2,9 @@ Source: mig
 Section: devel
 Priority: standard
 Maintainer: GNU Hurd Maintainers <debian-hurd@lists.debian.org>
-Uploaders: Marcus Brinkmann <brinkmd@debian.org>, Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>, Guillem Jover <guillem@debian.org>
+Uploaders: Marcus Brinkmann <brinkmd@debian.org>,
+ Jeff Bailey <jbailey@raspberryginger.com>, Neal H. Walfield <neal@debian.org>,
+ Guillem Jover <guillem@debian.org>
 Homepage: http://www.gnu.org/software/hurd/mig.html
 Vcs-Browser: http://svn.debian.org/wsvn/pkg-hurd/mig/
 Vcs-Svn: svn://svn.debian.org/pkg-hurd/mig/trunk/
