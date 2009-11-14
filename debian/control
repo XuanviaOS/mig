@@ -8,7 +8,7 @@ Uploaders: Marcus Brinkmann <brinkmd@debian.org>,
 Homepage: http://www.gnu.org/software/hurd/mig.html
 Vcs-Browser: http://svn.debian.org/wsvn/pkg-hurd/mig/
 Vcs-Svn: svn://svn.debian.org/pkg-hurd/mig/trunk/
-Build-Depends: debhelper (>= 7), quilt (>= 0.40), gnumach-dev, flex
+Build-Depends: debhelper (>= 7), gnumach-dev, flex
 Standards-Version: 3.8.3
 
 Package: mig

@@ -17,9 +17,7 @@ else
 	CFLAGS += -O2
 endif
 
-include /usr/share/quilt/quilt.make
-
-configure: patch stamp-configure
+configure: stamp-configure
 stamp-configure:
 	dh_testdir
 	
@@ -45,7 +43,7 @@ install: build
 	
 	$(MAKE) -C build DESTDIR=$(CURDIR)/debian/$(pkg) install
 
-clean: unpatch
+clean:
 	dh_testdir
 	
 	rm -f stamp-configure
