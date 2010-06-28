@@ -13,7 +13,7 @@ Standards-Version: 3.8.3
 Package: mig
 Section: devel
 Priority: standard
-Architecture: hurd-i386 i386 kfreebsd-i386 knetbsd-i386
+Architecture: any-i386
 Multi-Arch: foreign
 Depends: ${shlibs:Depends}
 Description: GNU Mach Interface Generator
