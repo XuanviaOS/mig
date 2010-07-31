@@ -13,6 +13,7 @@ mig (1.3.1.99-3) UNRELEASED; urgency=low
     - Remove now unneeded debian/README.source.
   * Remove Marcus Brinkmann from Uploaders. Closes: #503569
   * Use any-i386 in binary package Architecture fields.
+  * Update Vcs fields to point to the new git repositories.
 
   [ Samuel Thibault ]
   * Add Multi-Arch: foreign to allow installing the 32bit version on a 64bit
