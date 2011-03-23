@@ -16,7 +16,7 @@ Section: devel
 Priority: standard
 Architecture: any-i386
 Multi-Arch: foreign
-Depends: ${shlibs:Depends}
+Depends: ${misc:Depends}, ${shlibs:Depends}
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
  the GNU C library, the GNU Hurd and GNU Mach.
