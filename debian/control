@@ -11,8 +11,6 @@ Build-Depends: debhelper (>= 7), gnumach-dev, flex
 Standards-Version: 3.9.1
 
 Package: mig
-Section: devel
-Priority: standard
 Architecture: any-i386
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
