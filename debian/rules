@@ -34,7 +34,7 @@ build-indep:
 build-arch: configure
 	dh_testdir
 	
-	$(MAKE) -C build CCOPTIONS="$(CFLAGS)"
+	$(MAKE) -C build CFLAGS="$(CFLAGS)"
 
 build: build-indep build-arch
 
