@@ -9,13 +9,9 @@ pkg := mig
 DEB_BUILD_GNU_TYPE := $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
 DEB_HOST_GNU_TYPE := $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
 
-CFLAGS = -Wall -g -pipe
-
-ifneq (,$(filter noopt,$(DEB_BUILD_OPTIONS)))
-	CFLAGS += -O0
-else
-	CFLAGS += -O2
-endif
+CPPFLAGS := $(shell dpkg-buildflags --get CPPFLAGS)
+CFLAGS := -Wall -pipe $(shell dpkg-buildflags --get CFLAGS)
+LDFAGS :=  $(shell dpkg-buildflags --get LDFLAGS)
 
 configure: stamp-configure
 stamp-configure:
@@ -34,7 +30,8 @@ build-indep:
 build-arch: configure
 	dh_testdir
 	
-	$(MAKE) -C build CFLAGS="$(CFLAGS)"
+	$(MAKE) -C build \
+	  CPPFLAGS="$(CPPFLAGS)" CFLAGS="$(CFLAGS)" LDFLAGS="$(LDFLAGS)"
 
 build: build-indep build-arch
 
