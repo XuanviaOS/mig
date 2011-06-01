@@ -11,7 +11,8 @@ mig (1.3.1.99-3) UNRELEASED; urgency=low
     - Remove quilt.make include from debian/rules.
     - Remove patch and unpatch targets from debian/rules.
     - Remove now unneeded debian/README.source.
-  * Remove Marcus Brinkmann from Uploaders. Closes: #503569
+  * Remove Marcus Brinkmann, Jeff Bailey and Neal H. Walfield from Uploaders.
+    Closes: #503569
   * Use any-i386 in binary package Architecture fields.
   * Update Vcs fields to point to the new git repositories.
 
