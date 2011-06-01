@@ -29,12 +29,16 @@ stamp-configure:
 	
 	touch stamp-configure
 
-build: configure
+build-indep:
+
+build-arch: configure
 	dh_testdir
 	
 	$(MAKE) -C build CCOPTIONS="$(CFLAGS)"
 
-install: build
+build: build-indep build-arch
+
+install-arch: build-arch
 	dh_testdir
 	dh_testroot
 	dh_prep
@@ -51,11 +55,10 @@ clean:
 	
 	dh_clean
 
-binary: binary-indep binary-arch
-
 binary-indep:
+	# Nothing to do.
 
-binary-arch: install
+binary-arch: install-arch
 	dh_testdir
 	dh_testroot
 	
@@ -73,5 +76,7 @@ binary-arch: install
 	dh_md5sums
 	dh_builddeb
 
-.PHONY: build install clean binary-indep binary-arch binary configure
+binary: binary-indep binary-arch
 
+.PHONY: configure build-indep build-arch build install-arch
+.PHONY: binary-indep binary-arch binary clean

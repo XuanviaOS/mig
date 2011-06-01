@@ -17,6 +17,8 @@ mig (1.3.1.99-3) UNRELEASED; urgency=low
   * Update Vcs fields to point to the new git repositories.
   * Remove duplicate Section and Priority fields in the binary stanza
     inherited from the source stanza.
+  * Add build-indep and build-arch targets and rename install target to
+    install-arch in debian/rules.
 
   [ Samuel Thibault ]
   * Add Multi-Arch: foreign to allow installing the 32bit version on a 64bit
