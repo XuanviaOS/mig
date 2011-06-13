@@ -11,7 +11,7 @@ DEB_HOST_GNU_TYPE := $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
 
 CPPFLAGS := $(shell dpkg-buildflags --get CPPFLAGS)
 CFLAGS := -Wall -pipe $(shell dpkg-buildflags --get CFLAGS)
-LDFAGS :=  $(shell dpkg-buildflags --get LDFLAGS)
+LDFLAGS :=  $(shell dpkg-buildflags --get LDFLAGS)
 
 configure: stamp-configure
 stamp-configure:
