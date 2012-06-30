@@ -21,6 +21,8 @@ mig (1.3.1.99-3) UNRELEASED; urgency=low
     install-arch in debian/rules.
   * Pass CFLAGS correctly to $(MAKE), instead of passing them as CCOPTIONS.
   * Use dpkg-buildflags to set CPPFLAGS, CFLAGS and LDFLAGS.
+  * Fix a format string build failure in error() function. Add bison to
+    Build-Depends as the patch touches parser.y.
 
   [ Samuel Thibault ]
   * Add Multi-Arch: foreign to allow installing the 32bit version on a 64bit
