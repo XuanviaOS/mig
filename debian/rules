@@ -8,9 +8,13 @@
 export DEB_CFLAGS_MAINT_PREPEND := -Wall -pipe
 
 %:
-	dh $@ -Bbuild
+	dh $@ -Bbuild --with autoreconf
 
 override_dh_auto_configure:
 	dh_auto_configure -Bbuild -- \
 	  --libexecdir=/usr/lib/mig/
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf build-aux
 
