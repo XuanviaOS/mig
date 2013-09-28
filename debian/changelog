@@ -15,8 +15,6 @@ mig (1.4-1) unstable; urgency=low
     - Use the autoreconf dh addon, and build depend on dh-autoreconf for it.
     - Clean the build-aux directory.
   * Fix Vcs-* keys to point to anonscm.debian.org.
-  * Stop installing the upstream ChangeLog, since it is just a pointer to the
-    pre-Git ChangeLog.
   * Fix Homepage. (Closes: #561714)
   * format-string.patch: add DEP3 headers.
 
