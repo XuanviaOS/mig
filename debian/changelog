@@ -1,4 +1,9 @@
-mig (1.3.1.99.git20120630-2) UNRELEASED; urgency=low
+mig (1.4-1) unstable; urgency=low
+
+  [ Samuel Thibault ]
+  * New upstream release.
+  * patches/{format-string.patch,no_dealloc_ool.patch}: Remove patches, merged
+    upstream.
 
   [ Pino Toscano ]
   * Bump the debhelper compatibility to 9:
@@ -15,7 +20,7 @@ mig (1.3.1.99.git20120630-2) UNRELEASED; urgency=low
   * Fix Homepage. (Closes: #561714)
   * format-string.patch: add DEP3 headers.
 
- -- GNU Hurd Maintainers <debian-hurd@lists.debian.org>  Wed, 27 Feb 2013 12:45:39 +0100
+ -- Samuel Thibault <sthibault@debian.org>  Sat, 28 Sep 2013 10:18:08 +0000
 
 mig (1.3.1.99.git20120630-1) unstable; urgency=low
 
