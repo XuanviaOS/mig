@@ -2,7 +2,7 @@ dnl configure script for GNU MIG.
 
 AC_PREREQ([2.53])
 
-AC_INIT([GNU MIG], [1.3.1.99], [bug-hurd@gnu.org])
+AC_INIT([GNU MIG], [1.4], [bug-hurd@gnu.org])
 AC_CONFIG_SRCDIR([migcom.c])
 AC_CONFIG_AUX_DIR([build-aux])
 
@@ -33,7 +33,6 @@ dnl Checks for header files.
 AC_HEADER_STDC
 
 dnl Checks for library functions.
-AC_FUNC_ALLOCA
 AC_FUNC_VPRINTF
 
 
