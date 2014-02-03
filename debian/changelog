@@ -1,3 +1,9 @@
+mig (1.4-2) unstable; urgency=medium
+
+  * patches/generate-inlines.patch: Upstream patch to inline demuxers.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 03 Feb 2014 23:14:00 +0000
+
 mig (1.4-1) unstable; urgency=low
 
   [ Samuel Thibault ]
