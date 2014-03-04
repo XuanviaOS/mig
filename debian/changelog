@@ -1,3 +1,9 @@
+mig (1.4-3) UNRELEASED; urgency=medium
+
+  * Remove myself from Uploaders.
+
+ -- Guillem Jover <guillem@debian.org>  Tue, 04 Mar 2014 06:49:03 +0100
+
 mig (1.4-2) unstable; urgency=medium
 
   * patches/generate-inlines.patch: Upstream patch to inline demuxers.
