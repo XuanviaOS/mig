@@ -1,3 +1,12 @@
+mig (1.4-3) unstable; urgency=medium
+
+  * patches/git-c-strings.patch: Upstream patch to fix variable-sized c
+    strings.
+  * patches/git-protected-payload.patch: Upstream patch to add protected payload
+    support.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 09 Nov 2014 14:51:54 +0000
+
 mig (1.4-2) unstable; urgency=medium
 
   * patches/generate-inlines.patch: Upstream patch to inline demuxers.

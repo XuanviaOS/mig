@@ -1,1 +1,3 @@
-generate-inlines.patch
+git-generate-inlines.patch
+git-c-strings.patch
+git-protected-payload.patch
