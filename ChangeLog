@@ -1,3 +1,144 @@
+2015-04-10  Thomas Schwinge  <thomas@codesourcery.com>
+
+	GNU MIG 1.5.
+	* configure.ac (AC_INIT): Set version to 1.5.
+	* NEWS: Finalize for 1.5.
+
+2015-02-15  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Do not generate code dereferencing type-punned pointers
+	For variable-length arrays, up to 2048 bytes are transmitted inline.
+	If the array is larger, the data is transmitted out-of-line, and a
+	pointer to a vm_allocated region is stored at the beginning of the
+	array.
+
+	Previously, the generated code casted the field.  Use a union instead.
+
+	This fixes the gcc warning `dereferencing type-punned pointer will
+	break strict-aliasing rules [-Wstrict-aliasing]'.
+
+	* global.c (OOLPostfix): New variable.
+	* global.h (OOLPostfix): New declaration.
+	* server.c (WriteServerCallArg): Avoid cast.
+	(WriteDestroyArg): Likewise.
+	(WritePackArgValue): Likewise.
+	(WritePackArg): Likewise.
+	* user.c (WriteExtractArgValue): Likewise.
+	* utils.c (WriteFieldDeclPrim): Generate a union with an additional
+	pointer field for variable-length arrays.
+
+2015-02-06  David Michael  <fedora.dm0@gmail.com>
+
+	Test the configured yacc program
+	* configure.ac (yacc_is_bison): Test the configured yacc program.
+
+2015-02-06  Yves-Gael Cheny ( irc hurdman_begin )  <hurd@r0b0t.fr>
+
+	Check that yacc is provided by bison
+	* configure.ac: Check that yacc --version contains bison.
+
+2014-12-01  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Add static branch prediction to type checks
+	Annotate generated type checks with static branch prediction
+	optimizing well-formed messages.
+
+	* utils.c (WriteBogusDefines): Define `mig_unlikely' if not defined.
+	* server.c: Use `mig_unlikely' in generated type checks.
+	* user.c: Likewise.
+
+2014-11-06  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Provide default implementations for server functions
+	By providing default implementations, servers can provide partial
+	implementations of protocols without having to stub out functions.
+
+	* server.c (WriteDefaultRoutine): New function.
+	(WriteRoutine): Call WriteDefaultRoutine.
+
+2014-10-10  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Add support for protected payloads
+	Add support for protected payloads. The new `intranpayload' option can
+	be used to specify a translation function translating payloads to
+	values of the translated type.  This function will be used instead of
+	the `intran' function to to look up the receiving object of a message
+	in a server.
+
+	This makes it easy to use the protected payloads introduced in GNU
+	Mach 1.5.
+
+	An inTransPayload function translates payloads to objects, like an
+	inTrans function translates from port names to objects.  Generate code
+	in the server routine to optimize lookups to the receiver of the
+	message.
+
+	Additionally, if no intran function is provided, but an intranpayload
+	function is, it is expected to translate from payloads to port names.
+	This is used to preserve the semantics in case the server routine
+	expects a port name.
+
+	* NEWS: Add item.
+	* lexxer.l: Emit syInTranPayload.
+	* parser.h: Define syInTranPayload.
+	* parser.y (TransTypeSpec): Handle syInTranPayload.
+	* type.h (struct ipc_type): Add itInTransPayload.
+	* server.c (WriteExtractArgValue): If a payload-aware intrans function
+	has been specified, use it to get a reference to the receiving object.
+	* routine.c (rtAugmentArgKind): Force the use of a local variable if a
+	payload-aware translate-in function is defined.
+
+2014-09-24  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Update NEWS file
+
+2014-02-21  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Fix variable-sized c strings
+	Previously, the terminating zero of variable-sized c strings was only
+	included when copying the message if the length of the string was not
+	a multiple of four.  mig_strncpy returns the length of the string
+	excluding the terminating zero.  Fix this by properly accounting for
+	the byte for the terminating zero in the array length.
+
+	* server.c (WritePackArgValue): Account for the terminating zero in
+	the array length.
+	* user.c (WritePackArgValue): Likewise.
+
+2013-12-16  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Generate a x_server_routine in the sheader so it can be inlined
+	* header.c (WriteServerHeader): Emit a x_server_routine that can be
+	  inlined.
+	* server.c (WriteEpilog): Export the x_routines array so it can be
+	  used from the inlined x_server_routine.
+
+	Move the generation of x_server_routine function into a function
+	* server.c (WriteSubsystemServerRoutine): New function.
+	(WriteEpilog): Adjust accordingly.
+	* write.h (WriteSubsystemServerRoutine): New declaration.
+
+	Clean up generated sources
+	* Makefile (CLEANFILES): Add generated source files lexxer.c and parser.c.
+
+	Avoid a compiler warning in WriteDefines
+	* header.c (WriteDefines): Avoid warning about unused parameter.
+
+2013-12-16  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Advise flex not to generate the input function
+	This avoids a warning about input being unused.
+
+	* lexxer.l: Define YY_NO_INPUT.
+
+2013-12-15  Marin Ramesa  <mpr@hi.t-com.hr>
+
+	mig/server.c (WriteVarDecls): quiet GCC warning about set but unused variable
+	This is again that code where variable is assigned to itself, but
+	I don't know how to fix this the other way.
+
+	* server.c (WriteVarDecls) (msgh_simple): Assign to itself.
+
 2013-09-27  Thomas Schwinge  <thomas@codesourcery.com>
 
 	GNU MIG 1.4.
