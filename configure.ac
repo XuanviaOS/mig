@@ -2,7 +2,7 @@ dnl configure script for GNU MIG.
 
 AC_PREREQ([2.53])
 
-AC_INIT([GNU MIG], [1.4], [bug-hurd@gnu.org])
+AC_INIT([GNU MIG], [1.5], [bug-hurd@gnu.org])
 AC_CONFIG_SRCDIR([migcom.c])
 AC_CONFIG_AUX_DIR([build-aux])
 
@@ -25,6 +25,12 @@ dnl Checks for programs.
 AC_PROG_CC
 AC_PROG_CPP
 AC_PROG_YACC
+
+yacc_is_bison=`$YACC --version | head -n 1 | cut '-d ' -f1`
+[if [ x"$yacc_is_bison" != x"bison" ]; then ]
+	AC_MSG_ERROR([yacc is not provided by bison, check your alternative conf or your packages])
+[fi]
+
 AM_PROG_LEX
 AC_PROG_AWK
 AC_PROG_INSTALL

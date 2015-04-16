@@ -1,3 +1,12 @@
+mig (1.5-1) unstable; urgency=medium
+
+  * New upstream release
+  * patches/git-R-type-punned.patch: Revert upstream patch to avoid breaking
+    gdb build for now.
+  * patches/git-{c-strings,generate-inlines,protected-payload}.patch: Removed.
+
+ -- Samuel Thibault <sthibault@debian.org>  Thu, 16 Apr 2015 23:35:12 +0000
+
 mig (1.4-3) unstable; urgency=medium
 
   [ Samuel Thibault ]
