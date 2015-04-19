@@ -1,3 +1,5 @@
+This reverts an upstream change which breaks gdb build, until commits d214e5e79e38b18bc3786b3e8ba0e55fdbba294b and 110f91128cf3e047eb1e04d346c27d71cc33fb9c get uploaded
+
 commit 44753cf5a30b9324d2c4ac9021843674bde5cc3c
 Author: Justus Winter <4winter@informatik.uni-hamburg.de>
 Date:   Sun Feb 15 13:29:30 2015 +0100
