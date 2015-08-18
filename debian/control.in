@@ -12,7 +12,7 @@ Standards-Version: 3.9.3
 
 Package: mig@cross@
 Architecture: @arch@
-Multi-Arch: @multiarch@
+Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
