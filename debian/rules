@@ -7,14 +7,43 @@
 
 export DEB_CFLAGS_MAINT_PREPEND := -Wall -pipe
 
+DEB_HOST_ARCH := $(shell dpkg-architecture -qDEB_HOST_ARCH)
+
+DEB_BUILD_GNU_TYPE := $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
+DEB_HOST_GNU_TYPE := $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
+DEB_TARGET_GNU_TYPE := $(shell dpkg-architecture -qDEB_TARGET_GNU_TYPE)
+
 %:
 	dh $@ -Bbuild --with autoreconf
 
 override_dh_auto_configure:
 	dh_auto_configure -Bbuild -- \
-	  --libexecdir=/usr/lib/mig/
+	  --libexecdir=/usr/lib/mig/ \
+	  --build=$(DEB_BUILD_GNU_TYPE) \
+	  --host=$(DEB_HOST_GNU_TYPE) \
+	  --target=$(DEB_TARGET_GNU_TYPE)
+
+ifeq ($(DEB_HOST_GNU_TYPE),$(DEB_TARGET_GNU_TYPE))
+ARCH=any-i386
+MULTIARCH=foreign
+else
+CROSS=-$(DEB_TARGET_GNU_TYPE)
+ARCH=$(DEB_HOST_ARCH)
+MULTIARCH=
+endif
+debian/control: debian/control.stamp
+debian/control.stamp: debian/control.in
+	sed -e 's/@cross@/$(CROSS)/' \
+	    -e 's/@arch@/$(ARCH)/' \
+	    -e 's/@multiarch@/$(MULTIARCH)/' \
+	    < $< > debian/control
+	touch $@
+
+build-arch: debian/control.stamp
+build-indep:
+build: build-indep build-arch
 
 override_dh_auto_clean:
 	dh_auto_clean
-	rm -rf build-aux
+	rm -rf build-aux debian/control.stamp
 
