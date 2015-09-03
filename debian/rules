@@ -52,6 +52,13 @@ build-indep:
 build: build-indep build-arch
 endif
 
+ifeq ($(DEB_HOST_GNU_TYPE),$(DEB_TARGET_GNU_TYPE))
+# Make sure we always also have the gnu type alias, like gcc
+override_dh_auto_install:
+	dh_auto_install
+	ln -sf mig debian/mig/usr/bin/$(DEB_TARGET_GNU_TYPE)-mig
+endif
+
 override_dh_auto_clean:
 	dh_auto_clean
 	rm -rf build-aux debian/control.stamp
