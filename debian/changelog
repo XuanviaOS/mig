@@ -1,3 +1,9 @@
+mig (1.5-4) unstable; urgency=medium
+
+  * patches/git-23e8415: Cherry-pick from upstream to fix gdb build.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 07 Sep 2015 20:31:25 +0000
+
 mig (1.5-3) unstable; urgency=medium
 
   * Also add the gnu type alias for mig, like gcc.
