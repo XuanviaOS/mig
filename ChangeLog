@@ -1,3 +1,19 @@
+2015-10-31  Thomas Schwinge  <thomas@codesourcery.com>
+
+	GNU MIG 1.6
+	* configure.ac (AC_INIT): Set version to 1.6.
+	* NEWS: Finalize for 1.6.
+
+2015-10-05  Justus Winter  <4winter@informatik.uni-hamburg.de>
+
+	Update NEWS file
+
+2015-06-05  David Michael  <fedora.dm0@gmail.com>
+
+	Change x_server_routine functions to "static inline" for -std=gnu11
+	* header.c (WriteServerHeader): Replace "extern" with "static".
+	* server.c (WriteEpilog): Remove WriteSubsystemServerRoutine call.
+
 2015-04-10  Thomas Schwinge  <thomas@codesourcery.com>
 
 	GNU MIG 1.5.
