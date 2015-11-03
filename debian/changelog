@@ -1,6 +1,7 @@
 mig (1.6-1) unstable; urgency=medium
 
   * New upstream release.
+    - patches/git-23e8415: Merged upstream.
 
  -- Samuel Thibault <sthibault@debian.org>  Tue, 03 Nov 2015 21:51:02 +0000
 
