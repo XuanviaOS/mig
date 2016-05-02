@@ -1,3 +1,119 @@
+2016-04-26  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Simplify ArgumentType production rule.
+	* parser.y: Move syColon from ArgumentType into Argument.
+
+2016-04-20  David Michael  <fedora.dm0@gmail.com>
+
+	Make Git ignore some more automatically generated files
+	* .gitignore: Ignore parser.h and all Makefile/Makefile.in files.
+
+	Use the target platform compiler in the test scripts
+	* tests/Makeconf.am (AM_TESTS_ENVIRONMENT): Set CC to $(TARGET_CC).
+
+2016-04-20  Justus Winter  <justus@gnupg.org>
+
+	Update NEWS
+
+2016-04-19  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Simple testsuite for MIG.
+	This includes a set of valid and invalid definition files that MIG will
+	try to process. For valid definitions, GCC will compile the stubs to
+	check if valid C code was generated.
+
+	* configure.ac: Add new test Makefiles.
+	* Makefile.am: Add SUBDIRS.
+	* tests/Makeconf.am: Automake definitions shared by all test
+	subdirectories.
+	* tests/test_lib.sh: Library of functions shared by all test drivers.
+	* tests/good/run_good_test.sh: Script to run valid definition files.
+	* tests/good/Makefile.am: New file.
+	* tests/bad/Makefile.am: New file.
+	* tests/generate-only/Makefile.am: New file.
+	* tests/bad/run_bad_test.sh: Script to run invalid definition files.
+	* tests/generate-only/run_generate_only.sh: Script to run valid
+	definition files that should be generated only.
+	* tests/includes/*.h: Test header files that are included by test stubs.
+	* tests/good/*.defs: Valid definition files where
+	generated stubs can be compiled.
+	* tests/generate_only/*.defs: Valid definition files that can be
+	generated but no compilation should be attempted.
+	* tests/bad/*.defs: Definition files with problems that should be
+	detected by MIG.
+
+2016-04-15  Justus Winter  <justus@gnupg.org>
+
+	Update NEWS file
+
+2016-04-05  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Include stdint.h in stub code by default.
+	* server.c: Include stdint.h in the header code.
+	* user.c: Likewise.
+
+2016-04-04  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Use uint32_t instead of unsigned32_t.
+	* utils.c: Generate code using uint32_t.
+
+2016-04-04  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Fix use of stringize in lexxer.l
+	The fields instr and outstr should be set to a string and not to the
+	stringified number represented by the string. This improves the readability of
+	mig stubs code that creates mach_msg_type_t values for messages.
+
+	* lexxer.l: Inline stringize in TPRETURN and TRETURN.
+
+2016-04-03  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Use word_size instead of 4.
+	* server.c: Use word_size and update comments.
+	* type.c: Use word_size to compute padding.
+	* user.c: Use word_size and update comments.
+
+2016-03-20  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Remove functions, procedures and simple procedures.
+	This has been tested by cross-compiling a base Hurd system to make sure
+	these kinds of routines are no longer used.
+
+	* lexxer.l: Remove tokens.
+	* parser.y: Remove token types and production rules.
+	* routine.c: Remove rtMakeProcedure, rtMakeSimpleProcedure,
+	rtMakeFunction.
+	* routine.h: Remove enum values rkSimpleProcedure, rkProcedure,
+	rkFunction. Remove dead fields from struct routine.
+	* user.c: Simplify and remove dead code.
+
+2016-03-19  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Simpler lexer regexps of case insensitive keywords.
+	* lexxer.l: Use (?i) for matching case insensitive keywords.
+	* README: Fix typo.
+
+2016-03-15  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Automatically generate parser.h.
+	* Makefile.am: Set AM_YFLAGS to -d to generate parser.h. Add parser.h to
+	CLEANFILES and include parser.h as a dependency of lexxer.c.
+	* lexxer.l: Declare yyerror here.
+	* parser.h: Remove file since yacc will generate the same content
+	automatically.
+
+2016-03-07  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Correctly initialize prototype in itAlloc.
+	* type.c (itAlloc): Initialize itKernelPort to FALSE.
+
+2016-02-09  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Cast kernel server port arguments to the correct type.
+	* server.c: Add cast for ipc_port_t arguments that are handled differently.
+	* type.c: Set itKernelPort when the mach_port_t is treated as a ipc_port_t.
+	* type.h: Add itKernelPort to struct ipc_type.
+
 2015-10-31  Thomas Schwinge  <thomas@codesourcery.com>
 
 	GNU MIG 1.6

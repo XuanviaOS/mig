@@ -27,9 +27,6 @@
 %token	sySkip
 %token	syRoutine
 %token	sySimpleRoutine
-%token	sySimpleProcedure
-%token	syProcedure
-%token	syFunction
 
 %token	sySubsystem
 %token	syKernelUser
@@ -111,7 +108,6 @@
 %type	<type> BasicTypeSpec PrevTypeSpec ArgumentType
 %type	<symtype> PrimIPCType IPCType
 %type	<routine> RoutineDecl Routine SimpleRoutine
-%type	<routine> Procedure SimpleProcedure Function
 %type	<direction> Direction
 %type	<argument> Argument Arguments ArgumentList
 %type	<flag> IPCFlags
@@ -582,9 +578,6 @@ IntExp			: 	IntExp	syPlus	IntExp
  
 RoutineDecl		:	Routine			{ $$ = $1; }
 			|	SimpleRoutine		{ $$ = $1; }
-			|	Procedure		{ $$ = $1; }
-			|	SimpleProcedure		{ $$ = $1; }
-			|	Function		{ $$ = $1; }
 			;
 
 Routine			:	syRoutine syIdentifier Arguments
@@ -593,18 +586,6 @@ Routine			:	syRoutine syIdentifier Arguments
 
 SimpleRoutine		:	sySimpleRoutine syIdentifier Arguments
 				{ $$ = rtMakeSimpleRoutine($2, $3); }
-			;
-
-Procedure		:	syProcedure syIdentifier Arguments
-				{ $$ = rtMakeProcedure($2, $3); }
-			;
-
-SimpleProcedure		:	sySimpleProcedure syIdentifier Arguments
-				{ $$ = rtMakeSimpleProcedure($2, $3); }
-			;
-
-Function		:	syFunction syIdentifier Arguments ArgumentType
-				{ $$ = rtMakeFunction($2, $3, $4); }
 			;
 
 Arguments		:	syLParen syRParen
@@ -623,13 +604,13 @@ ArgumentList		:	Argument
 }
 			;
 
-Argument		:	Direction syIdentifier ArgumentType IPCFlags
+Argument		:	Direction syIdentifier syColon ArgumentType IPCFlags
 {
     $$ = argAlloc();
     $$->argKind = $1;
     $$->argName = $2;
-    $$->argType = $3;
-    $$->argFlags = $4;
+    $$->argType = $4;
+    $$->argFlags = $5;
 }
 			;
 
@@ -646,14 +627,14 @@ Direction		:	/* empty */	{ $$ = akNone; }
 			|	syMsgSeqno	{ $$ = akMsgSeqno; }
 			;
 
-ArgumentType		:	syColon syIdentifier
+ArgumentType		:	syIdentifier
 {
-    $$ = itLookUp($2);
+    $$ = itLookUp($1);
     if ($$ == itNULL)
-	error("type '%s' not defined", $2);
+	error("type '%s' not defined", $1);
 }
-			|	syColon NamedTypeSpec
-				{ $$ = $2; }
+			|	NamedTypeSpec
+				{ $$ = $1; }
 			;
 
 LookString		:	/* empty */
