@@ -178,7 +178,7 @@ extern int yydebug;
 
 union YYSTYPE
 {
-#line 137 "parser.y" /* yacc.c:1909  */
+#line 137 "../release/parser.y" /* yacc.c:1909  */
 
     u_int number;
     identifier_t identifier;

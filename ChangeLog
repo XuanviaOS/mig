@@ -1,3 +1,20 @@
+2016-05-18  Thomas Schwinge  <thomas@codesourcery.com>
+
+	GNU MIG 1.7
+	* configure.ac (AC_INIT): Set version to 1.7.
+	* NEWS: Finalize for 1.7.
+
+2016-05-03  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Add missing EXTRA_DIST
+	* tests/Makefile.am (EXTRA_DIST): Add base_types.defs test_lib.sh
+	includes/all.h includes/mach/mig_support.h includes/server.h
+	includes/types.h includes/user.h.
+	* tests/bad/Makefile.am (EXTRA_DIST): Add $(TESTS) run_bad_test.sh.
+	* tests/generate-only/Makefile.am (EXTRA_DIST): Add $(TESTS)
+	run_generate_only_test.sh.
+	* tests/good/Makefile.am (EXTRA_DIST): Add $(TESTS) run_good_test.sh.
+
 2016-04-26  Flavio Cruz  <flaviocruz@gmail.com>
 
 	Simplify ArgumentType production rule.
