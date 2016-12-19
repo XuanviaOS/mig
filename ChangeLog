@@ -1,3 +1,30 @@
+2016-12-18  Thomas Schwinge  <thomas@codesourcery.com>
+
+	GNU MIG 1.8
+	* configure.ac (AC_INIT): Set version to 1.8.
+	* NEWS: Finalize for 1.8.
+
+2016-12-13  Thomas Schwinge  <thomas@codesourcery.com>
+
+	Remove bullet points from NEWS file
+	... to match the GNU Mach and Hurd NEWS files.
+
+	* NEWS: Remove bullet points.
+
+2016-12-09  Justus Winter  <justus@gnupg.org>
+
+	Update the NEWS file
+
+2016-10-10  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix spurious warning on MACH_MSG_TYPE_POLYMORPHIC value
+	* utils.c (WriteCheckDecl, WriteStaticShortDecl): Explicitly cast name to
+	unsigned char to ignore truncation of MACH_MSG_TYPE_POLYMORPHIC i.e. -1.
+
+2016-09-20  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	fix typo
+
 2016-05-18  Thomas Schwinge  <thomas@codesourcery.com>
 
 	GNU MIG 1.7

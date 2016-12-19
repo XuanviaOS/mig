@@ -1,5 +1,6 @@
-mig (1.7-2) UNRELEASED; urgency=medium
+mig (1.8-1) UNRELEASED; urgency=medium
 
+  * New upstream release.
   * Add libfl-dev build dependency.
 
  -- Samuel Thibault <sthibault@debian.org>  Mon, 19 Dec 2016 15:21:39 +0100
