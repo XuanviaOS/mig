@@ -1,3 +1,11 @@
+mig (1.8-3) UNRELEASED; urgency=medium
+
+  * patches/memcpy: Port upstream fix for type-punning warnings.
+  * patches/const: Port upstream fix for const warnings.
+  * control: Break gnumach-dev which does not provide const types.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 18 Feb 2018 18:23:58 +0000
+
 mig (1.8-2) unstable; urgency=medium
 
   * Use canonical anonscm vcs URL.
