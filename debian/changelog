@@ -1,3 +1,9 @@
+mig (1.8-4) unstable; urgency=medium
+
+  * patches/inline: Port upstream fix for inline standard issue.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sat, 28 Jul 2018 16:16:08 +0000
+
 mig (1.8-3) unstable; urgency=medium
 
   * patches/memcpy: Port upstream fix for type-punning warnings.
