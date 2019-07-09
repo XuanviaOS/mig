@@ -9,7 +9,7 @@ Date:   Sun Jan 28 01:26:49 2018 +0100
     assignment. That also avoids warnings about type puning.
     
     * utils.c (WriteCopyType): Emit memcpy call instead of type-puned
-    assignement.
+    assignment.
 
 diff --git a/utils.c b/utils.c
 index d6a2b72..265a123 100644

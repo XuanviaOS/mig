@@ -1,3 +1,11 @@
+mig (1.8-5) unstable; urgency=medium
+
+  * control: Migrate to salsa URL.
+  * patches/memcpy: Fix typo.
+  * rules: Avoid duplicate DEB_* variable setting.
+
+ -- Samuel Thibault <sthibault@debian.org>  Tue, 09 Jul 2019 02:12:43 +0200
+
 mig (1.8-4) unstable; urgency=medium
 
   * patches/inline: Port upstream fix for inline standard issue.
