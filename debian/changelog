@@ -3,6 +3,9 @@ mig (1.8-6) UNRELEASED; urgency=medium
   [ Graham Lee ]
   * mig.1: Describe prefix parameter to the -i argument.
 
+  [ Samuel Thibault ]
+  * watch: Generalize pattern.
+
  -- Samuel Thibault <sthibault@debian.org>  Mon, 05 Aug 2019 22:11:45 +0200
 
 mig (1.8-5) unstable; urgency=medium
