@@ -66,6 +66,9 @@ build-indep:
 build: build-indep build-arch
 endif
 
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
+
 override_dh_install:
 	dh_install
 	dh_install -pmig-$(DEB_TARGET_GNU_TYPE) /usr/lib/mig/$(DEB_TARGET_GNU_TYPE)-migcom
