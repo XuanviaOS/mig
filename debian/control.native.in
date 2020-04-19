@@ -5,6 +5,9 @@ Depends: ${mig:host}
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
  the GNU C library, the GNU Hurd and GNU Mach.
+ .
+ This package provides a mig command that generates interfaces for the host
+ architecture of this package.
 
 Package: mig-for-host
 Architecture: any-i386
@@ -15,4 +18,4 @@ Description: GNU Mach Interface Generator for the host architecture
  the GNU C library, the GNU Hurd and GNU Mach.
  .
  Like the mig package, this produces interfaces for the host architecture of
- this package, but possibly using a cross-generator.
+ this package, but as a triplet-mig command which is possibly a cross-generator.
