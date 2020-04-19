@@ -13,7 +13,7 @@ Package: mig-for-host
 Architecture: any-i386
 Multi-Arch: same
 Depends: ${misc:Depends}, ${mig:host}
-Description: GNU Mach Interface Generator for the host architecture
+Description: GNU Mach Interface Generator - metapackage for host
  This is the GNU distribution of the MIG, which is needed to compile
  the GNU C library, the GNU Hurd and GNU Mach.
  .
