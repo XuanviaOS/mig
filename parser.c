@@ -62,7 +62,7 @@
 
 
 /* Copy the first part of user declarations.  */
-#line 115 "../release/parser.y" /* yacc.c:339  */
+#line 115 "parser.y" /* yacc.c:339  */
 
 
 #include <stdio.h>
@@ -251,7 +251,7 @@ extern int yydebug;
 
 union YYSTYPE
 {
-#line 137 "../release/parser.y" /* yacc.c:355  */
+#line 137 "parser.y" /* yacc.c:355  */
 
     u_int number;
     identifier_t identifier;
@@ -1529,7 +1529,7 @@ yyreduce:
   switch (yyn)
     {
         case 12:
-#line 172 "../release/parser.y" /* yacc.c:1646  */
+#line 172 "parser.y" /* yacc.c:1646  */
     {
     statement_t *st = stAlloc();
 
@@ -1543,25 +1543,25 @@ yyreduce:
     break;
 
   case 13:
-#line 182 "../release/parser.y" /* yacc.c:1646  */
+#line 182 "parser.y" /* yacc.c:1646  */
     { rtSkip(1); }
 #line 1549 "parser.c" /* yacc.c:1646  */
     break;
 
   case 14:
-#line 184 "../release/parser.y" /* yacc.c:1646  */
+#line 184 "parser.y" /* yacc.c:1646  */
     { rtSkip((yyvsp[-1].number)); }
 #line 1555 "parser.c" /* yacc.c:1646  */
     break;
 
   case 18:
-#line 189 "../release/parser.y" /* yacc.c:1646  */
+#line 189 "parser.y" /* yacc.c:1646  */
     { yyerrok; }
 #line 1561 "parser.c" /* yacc.c:1646  */
     break;
 
   case 19:
-#line 194 "../release/parser.y" /* yacc.c:1646  */
+#line 194 "parser.y" /* yacc.c:1646  */
     {
     if (BeVerbose)
     {
@@ -1575,7 +1575,7 @@ yyreduce:
     break;
 
   case 20:
-#line 206 "../release/parser.y" /* yacc.c:1646  */
+#line 206 "parser.y" /* yacc.c:1646  */
     {
     if (SubsystemName != strNULL)
     {
@@ -1589,7 +1589,7 @@ yyreduce:
     break;
 
   case 23:
-#line 222 "../release/parser.y" /* yacc.c:1646  */
+#line 222 "parser.y" /* yacc.c:1646  */
     {
     if (IsKernelUser)
 	warn("duplicate KernelUser keyword");
@@ -1599,7 +1599,7 @@ yyreduce:
     break;
 
   case 24:
-#line 228 "../release/parser.y" /* yacc.c:1646  */
+#line 228 "parser.y" /* yacc.c:1646  */
     {
     if (IsKernelServer)
 	warn("duplicate KernelServer keyword");
@@ -1609,19 +1609,19 @@ yyreduce:
     break;
 
   case 25:
-#line 235 "../release/parser.y" /* yacc.c:1646  */
+#line 235 "parser.y" /* yacc.c:1646  */
     { SubsystemName = (yyvsp[0].identifier); }
 #line 1615 "parser.c" /* yacc.c:1646  */
     break;
 
   case 26:
-#line 238 "../release/parser.y" /* yacc.c:1646  */
+#line 238 "parser.y" /* yacc.c:1646  */
     { SubsystemBase = (yyvsp[0].number); }
 #line 1621 "parser.c" /* yacc.c:1646  */
     break;
 
   case 27:
-#line 242 "../release/parser.y" /* yacc.c:1646  */
+#line 242 "parser.y" /* yacc.c:1646  */
     {
     if (streql((yyvsp[0].string), "MACH_MSG_OPTION_NONE"))
     {
@@ -1640,7 +1640,7 @@ yyreduce:
     break;
 
   case 28:
-#line 259 "../release/parser.y" /* yacc.c:1646  */
+#line 259 "parser.y" /* yacc.c:1646  */
     {
     WaitTime = (yyvsp[0].string);
     if (BeVerbose)
@@ -1650,7 +1650,7 @@ yyreduce:
     break;
 
   case 29:
-#line 265 "../release/parser.y" /* yacc.c:1646  */
+#line 265 "parser.y" /* yacc.c:1646  */
     {
     WaitTime = strNULL;
     if (BeVerbose)
@@ -1660,7 +1660,7 @@ yyreduce:
     break;
 
   case 30:
-#line 273 "../release/parser.y" /* yacc.c:1646  */
+#line 273 "parser.y" /* yacc.c:1646  */
     {
     ErrorProc = (yyvsp[0].identifier);
     if (BeVerbose)
@@ -1670,7 +1670,7 @@ yyreduce:
     break;
 
   case 31:
-#line 281 "../release/parser.y" /* yacc.c:1646  */
+#line 281 "parser.y" /* yacc.c:1646  */
     {
     ServerPrefix = (yyvsp[0].identifier);
     if (BeVerbose)
@@ -1680,7 +1680,7 @@ yyreduce:
     break;
 
   case 32:
-#line 289 "../release/parser.y" /* yacc.c:1646  */
+#line 289 "parser.y" /* yacc.c:1646  */
     {
     UserPrefix = (yyvsp[0].identifier);
     if (BeVerbose)
@@ -1690,7 +1690,7 @@ yyreduce:
     break;
 
   case 33:
-#line 297 "../release/parser.y" /* yacc.c:1646  */
+#line 297 "parser.y" /* yacc.c:1646  */
     {
     ServerDemux = (yyvsp[0].identifier);
     if (BeVerbose)
@@ -1700,7 +1700,7 @@ yyreduce:
     break;
 
   case 34:
-#line 305 "../release/parser.y" /* yacc.c:1646  */
+#line 305 "parser.y" /* yacc.c:1646  */
     {
     statement_t *st = stAlloc();
     st->stKind = (yyvsp[-1].statement_kind);
@@ -1713,25 +1713,25 @@ yyreduce:
     break;
 
   case 35:
-#line 315 "../release/parser.y" /* yacc.c:1646  */
+#line 315 "parser.y" /* yacc.c:1646  */
     { (yyval.statement_kind) = skImport; }
 #line 1719 "parser.c" /* yacc.c:1646  */
     break;
 
   case 36:
-#line 316 "../release/parser.y" /* yacc.c:1646  */
+#line 316 "parser.y" /* yacc.c:1646  */
     { (yyval.statement_kind) = skUImport; }
 #line 1725 "parser.c" /* yacc.c:1646  */
     break;
 
   case 37:
-#line 317 "../release/parser.y" /* yacc.c:1646  */
+#line 317 "parser.y" /* yacc.c:1646  */
     { (yyval.statement_kind) = skSImport; }
 #line 1731 "parser.c" /* yacc.c:1646  */
     break;
 
   case 38:
-#line 321 "../release/parser.y" /* yacc.c:1646  */
+#line 321 "parser.y" /* yacc.c:1646  */
     {
     if (RCSId != strNULL)
 	warn("previous RCS decl will be ignored");
@@ -1743,7 +1743,7 @@ yyreduce:
     break;
 
   case 39:
-#line 331 "../release/parser.y" /* yacc.c:1646  */
+#line 331 "parser.y" /* yacc.c:1646  */
     {
     identifier_t name = (yyvsp[0].type)->itName;
 
@@ -1755,19 +1755,19 @@ yyreduce:
     break;
 
   case 40:
-#line 341 "../release/parser.y" /* yacc.c:1646  */
+#line 341 "parser.y" /* yacc.c:1646  */
     { itTypeDecl((yyvsp[-2].identifier), (yyval.type) = (yyvsp[0].type)); }
 #line 1761 "parser.c" /* yacc.c:1646  */
     break;
 
   case 41:
-#line 345 "../release/parser.y" /* yacc.c:1646  */
+#line 345 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itResetType((yyvsp[0].type)); }
 #line 1767 "parser.c" /* yacc.c:1646  */
     break;
 
   case 42:
-#line 348 "../release/parser.y" /* yacc.c:1646  */
+#line 348 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-7].type);
 
@@ -1790,7 +1790,7 @@ yyreduce:
     break;
 
   case 43:
-#line 368 "../release/parser.y" /* yacc.c:1646  */
+#line 368 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-4].type);
 
@@ -1808,7 +1808,7 @@ yyreduce:
     break;
 
   case 44:
-#line 383 "../release/parser.y" /* yacc.c:1646  */
+#line 383 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-7].type);
 
@@ -1831,7 +1831,7 @@ yyreduce:
     break;
 
   case 45:
-#line 403 "../release/parser.y" /* yacc.c:1646  */
+#line 403 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-6].type);
 
@@ -1849,7 +1849,7 @@ yyreduce:
     break;
 
   case 46:
-#line 417 "../release/parser.y" /* yacc.c:1646  */
+#line 417 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1867,7 +1867,7 @@ yyreduce:
     break;
 
   case 47:
-#line 431 "../release/parser.y" /* yacc.c:1646  */
+#line 431 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1880,7 +1880,7 @@ yyreduce:
     break;
 
   case 48:
-#line 441 "../release/parser.y" /* yacc.c:1646  */
+#line 441 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1893,49 +1893,49 @@ yyreduce:
     break;
 
   case 49:
-#line 452 "../release/parser.y" /* yacc.c:1646  */
+#line 452 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = (yyvsp[0].type); }
 #line 1899 "parser.c" /* yacc.c:1646  */
     break;
 
   case 50:
-#line 454 "../release/parser.y" /* yacc.c:1646  */
+#line 454 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = (yyvsp[0].type); }
 #line 1905 "parser.c" /* yacc.c:1646  */
     break;
 
   case 51:
-#line 456 "../release/parser.y" /* yacc.c:1646  */
+#line 456 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itVarArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
 #line 1911 "parser.c" /* yacc.c:1646  */
     break;
 
   case 52:
-#line 458 "../release/parser.y" /* yacc.c:1646  */
+#line 458 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
 #line 1917 "parser.c" /* yacc.c:1646  */
     break;
 
   case 53:
-#line 460 "../release/parser.y" /* yacc.c:1646  */
+#line 460 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itPtrDecl((yyvsp[0].type)); }
 #line 1923 "parser.c" /* yacc.c:1646  */
     break;
 
   case 54:
-#line 462 "../release/parser.y" /* yacc.c:1646  */
+#line 462 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itStructDecl((yyvsp[-1].number), (yyvsp[0].type)); }
 #line 1929 "parser.c" /* yacc.c:1646  */
     break;
 
   case 55:
-#line 464 "../release/parser.y" /* yacc.c:1646  */
+#line 464 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = (yyvsp[0].type); }
 #line 1935 "parser.c" /* yacc.c:1646  */
     break;
 
   case 56:
-#line 468 "../release/parser.y" /* yacc.c:1646  */
+#line 468 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = itShortDecl((yyvsp[0].symtype).innumber, (yyvsp[0].symtype).instr,
 		     (yyvsp[0].symtype).outnumber, (yyvsp[0].symtype).outstr,
@@ -1945,7 +1945,7 @@ yyreduce:
     break;
 
   case 57:
-#line 475 "../release/parser.y" /* yacc.c:1646  */
+#line 475 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = itLongDecl((yyvsp[-4].symtype).innumber, (yyvsp[-4].symtype).instr,
 		    (yyvsp[-4].symtype).outnumber, (yyvsp[-4].symtype).outstr,
@@ -1955,13 +1955,13 @@ yyreduce:
     break;
 
   case 58:
-#line 483 "../release/parser.y" /* yacc.c:1646  */
+#line 483 "parser.y" /* yacc.c:1646  */
     { (yyval.flag) = flNone; }
 #line 1961 "parser.c" /* yacc.c:1646  */
     break;
 
   case 59:
-#line 485 "../release/parser.y" /* yacc.c:1646  */
+#line 485 "parser.y" /* yacc.c:1646  */
     {
     if ((yyvsp[-2].flag) & (yyvsp[0].flag))
 	warn("redundant IPC flag ignored");
@@ -1972,7 +1972,7 @@ yyreduce:
     break;
 
   case 60:
-#line 492 "../release/parser.y" /* yacc.c:1646  */
+#line 492 "parser.y" /* yacc.c:1646  */
     {
     if ((yyvsp[-2].flag) != flDealloc)
 	warn("only Dealloc is variable");
@@ -1983,7 +1983,7 @@ yyreduce:
     break;
 
   case 61:
-#line 501 "../release/parser.y" /* yacc.c:1646  */
+#line 501 "parser.y" /* yacc.c:1646  */
     {
     (yyval.symtype).innumber = (yyval.symtype).outnumber = (yyvsp[0].number);
     (yyval.symtype).instr = (yyval.symtype).outstr = strNULL;
@@ -1993,19 +1993,19 @@ yyreduce:
     break;
 
   case 62:
-#line 507 "../release/parser.y" /* yacc.c:1646  */
+#line 507 "parser.y" /* yacc.c:1646  */
     { (yyval.symtype) = (yyvsp[0].symtype); }
 #line 1999 "parser.c" /* yacc.c:1646  */
     break;
 
   case 63:
-#line 511 "../release/parser.y" /* yacc.c:1646  */
+#line 511 "parser.y" /* yacc.c:1646  */
     { (yyval.symtype) = (yyvsp[0].symtype); }
 #line 2005 "parser.c" /* yacc.c:1646  */
     break;
 
   case 64:
-#line 513 "../release/parser.y" /* yacc.c:1646  */
+#line 513 "parser.y" /* yacc.c:1646  */
     {
     if ((yyvsp[-2].symtype).size != (yyvsp[0].symtype).size)
     {
@@ -2031,133 +2031,133 @@ yyreduce:
     break;
 
   case 65:
-#line 537 "../release/parser.y" /* yacc.c:1646  */
+#line 537 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itPrevDecl((yyvsp[0].identifier)); }
 #line 2037 "parser.c" /* yacc.c:1646  */
     break;
 
   case 66:
-#line 541 "../release/parser.y" /* yacc.c:1646  */
+#line 541 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = 0; }
 #line 2043 "parser.c" /* yacc.c:1646  */
     break;
 
   case 67:
-#line 543 "../release/parser.y" /* yacc.c:1646  */
+#line 543 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = 0; }
 #line 2049 "parser.c" /* yacc.c:1646  */
     break;
 
   case 68:
-#line 546 "../release/parser.y" /* yacc.c:1646  */
+#line 546 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number); }
 #line 2055 "parser.c" /* yacc.c:1646  */
     break;
 
   case 69:
-#line 550 "../release/parser.y" /* yacc.c:1646  */
+#line 550 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number); }
 #line 2061 "parser.c" /* yacc.c:1646  */
     break;
 
   case 70:
-#line 554 "../release/parser.y" /* yacc.c:1646  */
+#line 554 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number); }
 #line 2067 "parser.c" /* yacc.c:1646  */
     break;
 
   case 71:
-#line 558 "../release/parser.y" /* yacc.c:1646  */
+#line 558 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itCStringDecl((yyvsp[-1].number), FALSE); }
 #line 2073 "parser.c" /* yacc.c:1646  */
     break;
 
   case 72:
-#line 561 "../release/parser.y" /* yacc.c:1646  */
+#line 561 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = itCStringDecl((yyvsp[-1].number), TRUE); }
 #line 2079 "parser.c" /* yacc.c:1646  */
     break;
 
   case 73:
-#line 565 "../release/parser.y" /* yacc.c:1646  */
+#line 565 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number) + (yyvsp[0].number);	}
 #line 2085 "parser.c" /* yacc.c:1646  */
     break;
 
   case 74:
-#line 567 "../release/parser.y" /* yacc.c:1646  */
+#line 567 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number) - (yyvsp[0].number);	}
 #line 2091 "parser.c" /* yacc.c:1646  */
     break;
 
   case 75:
-#line 569 "../release/parser.y" /* yacc.c:1646  */
+#line 569 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number) * (yyvsp[0].number);	}
 #line 2097 "parser.c" /* yacc.c:1646  */
     break;
 
   case 76:
-#line 571 "../release/parser.y" /* yacc.c:1646  */
+#line 571 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-2].number) / (yyvsp[0].number);	}
 #line 2103 "parser.c" /* yacc.c:1646  */
     break;
 
   case 77:
-#line 573 "../release/parser.y" /* yacc.c:1646  */
+#line 573 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[0].number);	}
 #line 2109 "parser.c" /* yacc.c:1646  */
     break;
 
   case 78:
-#line 575 "../release/parser.y" /* yacc.c:1646  */
+#line 575 "parser.y" /* yacc.c:1646  */
     { (yyval.number) = (yyvsp[-1].number);	}
 #line 2115 "parser.c" /* yacc.c:1646  */
     break;
 
   case 79:
-#line 579 "../release/parser.y" /* yacc.c:1646  */
+#line 579 "parser.y" /* yacc.c:1646  */
     { (yyval.routine) = (yyvsp[0].routine); }
 #line 2121 "parser.c" /* yacc.c:1646  */
     break;
 
   case 80:
-#line 580 "../release/parser.y" /* yacc.c:1646  */
+#line 580 "parser.y" /* yacc.c:1646  */
     { (yyval.routine) = (yyvsp[0].routine); }
 #line 2127 "parser.c" /* yacc.c:1646  */
     break;
 
   case 81:
-#line 584 "../release/parser.y" /* yacc.c:1646  */
+#line 584 "parser.y" /* yacc.c:1646  */
     { (yyval.routine) = rtMakeRoutine((yyvsp[-1].identifier), (yyvsp[0].argument)); }
 #line 2133 "parser.c" /* yacc.c:1646  */
     break;
 
   case 82:
-#line 588 "../release/parser.y" /* yacc.c:1646  */
+#line 588 "parser.y" /* yacc.c:1646  */
     { (yyval.routine) = rtMakeSimpleRoutine((yyvsp[-1].identifier), (yyvsp[0].argument)); }
 #line 2139 "parser.c" /* yacc.c:1646  */
     break;
 
   case 83:
-#line 592 "../release/parser.y" /* yacc.c:1646  */
+#line 592 "parser.y" /* yacc.c:1646  */
     { (yyval.argument) = argNULL; }
 #line 2145 "parser.c" /* yacc.c:1646  */
     break;
 
   case 84:
-#line 594 "../release/parser.y" /* yacc.c:1646  */
+#line 594 "parser.y" /* yacc.c:1646  */
     { (yyval.argument) = (yyvsp[-1].argument); }
 #line 2151 "parser.c" /* yacc.c:1646  */
     break;
 
   case 85:
-#line 599 "../release/parser.y" /* yacc.c:1646  */
+#line 599 "parser.y" /* yacc.c:1646  */
     { (yyval.argument) = (yyvsp[0].argument); }
 #line 2157 "parser.c" /* yacc.c:1646  */
     break;
 
   case 86:
-#line 601 "../release/parser.y" /* yacc.c:1646  */
+#line 601 "parser.y" /* yacc.c:1646  */
     {
     (yyval.argument) = (yyvsp[-2].argument);
     (yyval.argument)->argNext = (yyvsp[0].argument);
@@ -2166,7 +2166,7 @@ yyreduce:
     break;
 
   case 87:
-#line 608 "../release/parser.y" /* yacc.c:1646  */
+#line 608 "parser.y" /* yacc.c:1646  */
     {
     (yyval.argument) = argAlloc();
     (yyval.argument)->argKind = (yyvsp[-4].direction);
@@ -2178,73 +2178,73 @@ yyreduce:
     break;
 
   case 88:
-#line 617 "../release/parser.y" /* yacc.c:1646  */
+#line 617 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akNone; }
 #line 2184 "parser.c" /* yacc.c:1646  */
     break;
 
   case 89:
-#line 618 "../release/parser.y" /* yacc.c:1646  */
+#line 618 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akIn; }
 #line 2190 "parser.c" /* yacc.c:1646  */
     break;
 
   case 90:
-#line 619 "../release/parser.y" /* yacc.c:1646  */
+#line 619 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akOut; }
 #line 2196 "parser.c" /* yacc.c:1646  */
     break;
 
   case 91:
-#line 620 "../release/parser.y" /* yacc.c:1646  */
+#line 620 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akInOut; }
 #line 2202 "parser.c" /* yacc.c:1646  */
     break;
 
   case 92:
-#line 621 "../release/parser.y" /* yacc.c:1646  */
+#line 621 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akRequestPort; }
 #line 2208 "parser.c" /* yacc.c:1646  */
     break;
 
   case 93:
-#line 622 "../release/parser.y" /* yacc.c:1646  */
+#line 622 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akReplyPort; }
 #line 2214 "parser.c" /* yacc.c:1646  */
     break;
 
   case 94:
-#line 623 "../release/parser.y" /* yacc.c:1646  */
+#line 623 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akSReplyPort; }
 #line 2220 "parser.c" /* yacc.c:1646  */
     break;
 
   case 95:
-#line 624 "../release/parser.y" /* yacc.c:1646  */
+#line 624 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akUReplyPort; }
 #line 2226 "parser.c" /* yacc.c:1646  */
     break;
 
   case 96:
-#line 625 "../release/parser.y" /* yacc.c:1646  */
+#line 625 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akWaitTime; }
 #line 2232 "parser.c" /* yacc.c:1646  */
     break;
 
   case 97:
-#line 626 "../release/parser.y" /* yacc.c:1646  */
+#line 626 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akMsgOption; }
 #line 2238 "parser.c" /* yacc.c:1646  */
     break;
 
   case 98:
-#line 627 "../release/parser.y" /* yacc.c:1646  */
+#line 627 "parser.y" /* yacc.c:1646  */
     { (yyval.direction) = akMsgSeqno; }
 #line 2244 "parser.c" /* yacc.c:1646  */
     break;
 
   case 99:
-#line 631 "../release/parser.y" /* yacc.c:1646  */
+#line 631 "parser.y" /* yacc.c:1646  */
     {
     (yyval.type) = itLookUp((yyvsp[0].identifier));
     if ((yyval.type) == itNULL)
@@ -2254,25 +2254,25 @@ yyreduce:
     break;
 
   case 100:
-#line 637 "../release/parser.y" /* yacc.c:1646  */
+#line 637 "parser.y" /* yacc.c:1646  */
     { (yyval.type) = (yyvsp[0].type); }
 #line 2260 "parser.c" /* yacc.c:1646  */
     break;
 
   case 101:
-#line 641 "../release/parser.y" /* yacc.c:1646  */
+#line 641 "parser.y" /* yacc.c:1646  */
     { LookString(); }
 #line 2266 "parser.c" /* yacc.c:1646  */
     break;
 
   case 102:
-#line 645 "../release/parser.y" /* yacc.c:1646  */
+#line 645 "parser.y" /* yacc.c:1646  */
     { LookFileName(); }
 #line 2272 "parser.c" /* yacc.c:1646  */
     break;
 
   case 103:
-#line 649 "../release/parser.y" /* yacc.c:1646  */
+#line 649 "parser.y" /* yacc.c:1646  */
     { LookQString(); }
 #line 2278 "parser.c" /* yacc.c:1646  */
     break;
@@ -2506,7 +2506,7 @@ yyreturn:
 #endif
   return yyresult;
 }
-#line 652 "../release/parser.y" /* yacc.c:1906  */
+#line 652 "parser.y" /* yacc.c:1906  */
 
 
 static const char *

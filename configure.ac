@@ -2,7 +2,7 @@ dnl configure script for GNU MIG.
 
 AC_PREREQ([2.53])
 
-AC_INIT([GNU MIG], [1.8], [bug-hurd@gnu.org])
+AC_INIT([GNU MIG], [1.8+git20200618], [bug-hurd@gnu.org])
 AC_CONFIG_SRCDIR([migcom.c])
 AC_CONFIG_AUX_DIR([build-aux])
 
@@ -13,7 +13,7 @@ AC_ARG_PROGRAM
 
 AM_INIT_AUTOMAKE(
   [gnu]
-  [dist-bzip2]
+  [dist-xz]
 dnl Don't define `PACKAGE' and `VERSION'.
   [no-define]
 )

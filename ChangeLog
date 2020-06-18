@@ -1,3 +1,95 @@
+2020-06-18  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	cpu.sym: Add more C types
+	* cpu.sym: Add sizeof_long, sizeof_float, sizeof_double.
+
+2020-06-18  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	cpu.sym: Replace implementation from Utah with implementation from CMU
+	This replaces the implementation from the University of Utah, covered by the
+	advertising clause, with the implementation from CMU, picked up from the GNU
+	Mach source, which is free from the advertising clause.
+
+	This includes the addition of the sizeof as seen used by mig with
+	git grep word_size
+	git grep sizeof_
+
+2020-06-18  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	message.h: Replace implementation from Utah with implementation from CMU
+	This replaces the implementation from the University of Utah, covered by the
+	advertising clause, with the implementation from CMU, picked up from the GNU
+	Mach source, which is free from the advertising clause.
+
+	boolean.h: Replace implementation from Utah with implementation from CMU
+	This replaces the implementation from the University of Utah, covered by the
+	advertising clause, with the implementation from CMU, picked up from the GNU
+	Mach source, which is free from the advertising clause.
+
+2020-01-28  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Make MIG recognize the basic C integral types.
+	Also removed itMakeIntType which was not used anymore.
+
+	Users can use char, int, and short types without having to define them.
+	These types are defined using the builtin MACH_MSG_TYPE_* types and are
+	architecture independent since they have the same size as the C char,
+	short and int.
+
+	If these basic types are redefined, MIG will still produce stub code but
+	will produce a warning.
+
+	* cpu.sym: Define sizeof_int, char, short.
+	* tests/base_types.defs: Remove int.
+	* tests/good/complex-types.defs: Use byte instead of char.
+	* tests/good/directions: Remove char and int.
+	* tests/good/types.defs: Remove char and also use short as a parameter
+	in 'alltypes'.
+	* type.c: Define itCIntTypeDecl. Remove itMakeIntType. Call itInsert for
+	char, short and int.
+	Message-Id: <20160419070513.GA12642@debian>
+
+2018-11-06  Guillem Jover  <guillem@hadrons.org>
+
+	build: Distribute tarball compressed with xz instead of bzip2
+	* configure.ac (AM_INIT_AUTOMAKE): Change dist-bzip2 to dist-xz.
+
+2018-03-04  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix c89 compilation of mig headers
+	* header.c (WriteServerHeader): Print __inline instead of inline.
+
+2018-01-28  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix RPC build warnings
+	Users of RPCs want to be able to pass pointers to const data, so add
+	const qualifiers to RPCs as appropriate.
+
+	* utils.c (UserVarConst, UserVarQualifier): New functions.
+	(WriteUserVarDecl): Use UserVarQualifier to qualify function parameter.
+	(WriteFieldDeclPrim): Use UserVarConst to qualify pointer to user
+	variable.
+
+2018-01-28  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix compilation warnings
+	Nowadays' compilers are able to recognize memcpy and replace it
+	appropriately without having to tell them so through a structure
+	assignment. That also avoids warnings about type puning.
+
+	* utils.c (WriteCopyType): Emit memcpy call instead of type-puned
+	assignement.
+
+2017-01-02  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix spurious warning on MACH_MSG_TYPE_POLYMORPHIC value
+	* utils.c (WriteStaticLongDecl): Explicitly cast name to unsigned short to
+	ignore truncation of MACH_MSG_TYPE_POLYMORPHIC i.e. -1.
+
+2016-12-19  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix compiler warning
+
 2016-12-18  Thomas Schwinge  <thomas@codesourcery.com>
 
 	GNU MIG 1.8
