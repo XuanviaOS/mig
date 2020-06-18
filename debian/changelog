@@ -1,3 +1,9 @@
+mig (1.8+git20200618-2) unstable; urgency=medium
+
+  * Upload to unstable.
+
+ -- Samuel Thibault <sthibault@debian.org>  Fri, 19 Jun 2020 00:10:16 +0200
+
 mig (1.8+git20200618-1) experimental; urgency=medium
 
   * New upstream snapshot:
