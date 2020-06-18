@@ -8,7 +8,7 @@
 #define FLEX_SCANNER
 #define YY_FLEX_MAJOR_VERSION 2
 #define YY_FLEX_MINOR_VERSION 6
-#define YY_FLEX_SUBMINOR_VERSION 0
+#define YY_FLEX_SUBMINOR_VERSION 1
 #if YY_FLEX_SUBMINOR_VERSION > 0
 #define FLEX_BETA
 #endif
@@ -87,25 +87,13 @@ typedef unsigned int flex_uint32_t;
 
 #endif /* ! FLEXINT_H */
 
-#ifdef __cplusplus
-
-/* The "const" storage-class-modifier is valid. */
-#define YY_USE_CONST
-
-#else	/* ! __cplusplus */
-
-/* C99 requires __STDC__ to be defined as 1. */
-#if defined (__STDC__)
-
-#define YY_USE_CONST
-
-#endif	/* defined (__STDC__) */
-#endif	/* ! __cplusplus */
-
-#ifdef YY_USE_CONST
+/* TODO: this is always defined, so inline it */
 #define yyconst const
+
+#if defined(__GNUC__) && __GNUC__ >= 3
+#define yynoreturn __attribute__((__noreturn__))
 #else
-#define yyconst
+#define yynoreturn
 #endif
 
 /* Returned upon end-of-file. */
@@ -166,7 +154,7 @@ typedef struct yy_buffer_state *YY_BUFFER_STATE;
 typedef size_t yy_size_t;
 #endif
 
-extern yy_size_t yyleng;
+extern int yyleng;
 
 extern FILE *yyin, *yyout;
 
@@ -205,7 +193,7 @@ struct yy_buffer_state
 	/* Size of input buffer in bytes, not including room for EOB
 	 * characters.
 	 */
-	yy_size_t yy_buf_size;
+	int yy_buf_size;
 
 	/* Number of characters read into yy_ch_buf, not including EOB
 	 * characters.
@@ -233,7 +221,7 @@ struct yy_buffer_state
 
     int yy_bs_lineno; /**< The line count. */
     int yy_bs_column; /**< The column count. */
-    
+
 	/* Whether to try to fill the input buffer when we reach the
 	 * end of it.
 	 */
@@ -261,7 +249,7 @@ struct yy_buffer_state
 /* Stack of input buffers. */
 static size_t yy_buffer_stack_top = 0; /**< index of top of stack. */
 static size_t yy_buffer_stack_max = 0; /**< capacity of stack. */
-static YY_BUFFER_STATE * yy_buffer_stack = 0; /**< Stack as an array. */
+static YY_BUFFER_STATE * yy_buffer_stack = NULL; /**< Stack as an array. */
 
 /* We provide macros for accessing buffer states in case in the
  * future we want to put the buffer states in a more general
@@ -281,10 +269,10 @@ static YY_BUFFER_STATE * yy_buffer_stack = 0; /**< Stack as an array. */
 /* yy_hold_char holds the character lost when yytext is formed. */
 static char yy_hold_char;
 static int yy_n_chars;		/* number of characters read into yy_ch_buf */
-yy_size_t yyleng;
+int yyleng;
 
 /* Points to current character in buffer. */
-static char *yy_c_buf_p = (char *) 0;
+static char *yy_c_buf_p = NULL;
 static int yy_init = 0;		/* whether we need to initialize */
 static int yy_start = 0;	/* start state number */
 
@@ -309,7 +297,7 @@ static void yy_init_buffer (YY_BUFFER_STATE b,FILE *file  );
 
 YY_BUFFER_STATE yy_scan_buffer (char *base,yy_size_t size  );
 YY_BUFFER_STATE yy_scan_string (yyconst char *yy_str  );
-YY_BUFFER_STATE yy_scan_bytes (yyconst char *bytes,yy_size_t len  );
+YY_BUFFER_STATE yy_scan_bytes (yyconst char *bytes,int len  );
 
 void *yyalloc (yy_size_t  );
 void *yyrealloc (void *,yy_size_t  );
@@ -343,7 +331,7 @@ void yyfree (void *  );
 
 typedef unsigned char YY_CHAR;
 
-FILE *yyin = (FILE *) 0, *yyout = (FILE *) 0;
+FILE *yyin = NULL, *yyout = NULL;
 
 typedef int yy_state_type;
 
@@ -360,17 +348,14 @@ extern char *yytext;
 static yy_state_type yy_get_previous_state (void );
 static yy_state_type yy_try_NUL_trans (yy_state_type current_state  );
 static int yy_get_next_buffer (void );
-#if defined(__GNUC__) && __GNUC__ >= 3
-__attribute__((__noreturn__))
-#endif
-static void yy_fatal_error (yyconst char msg[]  );
+static void yynoreturn yy_fatal_error (yyconst char* msg  );
 
 /* Done after the current pattern has been matched and before the
  * corresponding action - sets up yytext.
  */
 #define YY_DO_BEFORE_ACTION \
 	(yytext_ptr) = yy_bp; \
-	yyleng = (size_t) (yy_cp - yy_bp); \
+	yyleng = (int) (yy_cp - yy_bp); \
 	(yy_hold_char) = *yy_cp; \
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
@@ -867,8 +852,8 @@ int yy_flex_debug = 0;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "../release/lexxer.l"
-#line 17 "../release/lexxer.l"
+#line 1 "lexxer.l"
+#line 17 "lexxer.l"
 /*
  * Mach Operating System
  * Copyright (c) 1991,1990 Carnegie Mellon University
@@ -963,7 +948,7 @@ static struct yysvf *oldYYBegin;
 
 static void doSharp(const char *body); /* process body of # directives */
 
-#line 967 "lexxer.c"
+#line 952 "lexxer.c"
 
 #define INITIAL 0
 #define Normal 1
@@ -1007,7 +992,7 @@ FILE *yyget_out (void );
 
 void yyset_out  (FILE * _out_str  );
 
-yy_size_t yyget_leng (void );
+			int yyget_leng (void );
 
 char *yyget_text (void );
 
@@ -1064,7 +1049,7 @@ static int input (void );
 /* This used to be an fputs(), but since the string might contain NUL's,
  * we now use fwrite().
  */
-#define ECHO do { if (fwrite( yytext, yyleng, 1, yyout )) {} } while (0)
+#define ECHO do { if (fwrite( yytext, (size_t) yyleng, 1, yyout )) {} } while (0)
 #endif
 
 /* Gets input and stuffs it into "buf".  number of characters read, or YY_NULL,
@@ -1088,7 +1073,7 @@ static int input (void );
 	else \
 		{ \
 		errno=0; \
-		while ( (result = fread(buf, 1, max_size, yyin))==0 && ferror(yyin)) \
+		while ( (result = (int) fread(buf, 1, max_size, yyin))==0 && ferror(yyin)) \
 			{ \
 			if( errno != EINTR) \
 				{ \
@@ -1187,10 +1172,10 @@ YY_DECL
 		}
 
 	{
-#line 114 "../release/lexxer.l"
+#line 114 "lexxer.l"
 
 
-#line 1194 "lexxer.c"
+#line 1179 "lexxer.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -1221,7 +1206,7 @@ yy_match:
 				if ( yy_current_state >= 509 )
 					yy_c = yy_meta[(unsigned int) yy_c];
 				}
-			yy_current_state = yy_nxt[yy_base[yy_current_state] + (unsigned int) yy_c];
+			yy_current_state = yy_nxt[yy_base[yy_current_state] + (flex_int16_t) yy_c];
 			++yy_cp;
 			}
 		while ( yy_base[yy_current_state] != 984 );
@@ -1250,483 +1235,483 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 116 "../release/lexxer.l"
+#line 116 "lexxer.l"
 RETURN(syRoutine);
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 117 "../release/lexxer.l"
+#line 117 "lexxer.l"
 RETURN(sySimpleRoutine);
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 118 "../release/lexxer.l"
+#line 118 "lexxer.l"
 RETURN(sySubsystem);
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 119 "../release/lexxer.l"
+#line 119 "lexxer.l"
 RETURN(syMsgOption);
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 120 "../release/lexxer.l"
+#line 120 "lexxer.l"
 RETURN(syMsgSeqno);
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 121 "../release/lexxer.l"
+#line 121 "lexxer.l"
 RETURN(syWaitTime);
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 122 "../release/lexxer.l"
+#line 122 "lexxer.l"
 RETURN(syNoWaitTime);
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 123 "../release/lexxer.l"
+#line 123 "lexxer.l"
 RETURN(syIn);
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 124 "../release/lexxer.l"
+#line 124 "lexxer.l"
 RETURN(syOut);
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 125 "../release/lexxer.l"
+#line 125 "lexxer.l"
 RETURN(syInOut);
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 126 "../release/lexxer.l"
+#line 126 "lexxer.l"
 RETURN(syRequestPort);
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 127 "../release/lexxer.l"
+#line 127 "lexxer.l"
 RETURN(syReplyPort);
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 128 "../release/lexxer.l"
+#line 128 "lexxer.l"
 RETURN(syUReplyPort);
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 129 "../release/lexxer.l"
+#line 129 "lexxer.l"
 RETURN(sySReplyPort);
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 130 "../release/lexxer.l"
+#line 130 "lexxer.l"
 RETURN(syArray);
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 131 "../release/lexxer.l"
+#line 131 "lexxer.l"
 RETURN(syOf);
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 132 "../release/lexxer.l"
+#line 132 "lexxer.l"
 RETURN(syErrorProc);
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 133 "../release/lexxer.l"
+#line 133 "lexxer.l"
 RETURN(syServerPrefix);
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 134 "../release/lexxer.l"
+#line 134 "lexxer.l"
 RETURN(syUserPrefix);
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 135 "../release/lexxer.l"
+#line 135 "lexxer.l"
 RETURN(syServerDemux);
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 136 "../release/lexxer.l"
+#line 136 "lexxer.l"
 RETURN(syRCSId);
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 137 "../release/lexxer.l"
+#line 137 "lexxer.l"
 RETURN(syImport);
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 138 "../release/lexxer.l"
+#line 138 "lexxer.l"
 RETURN(syUImport);
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 139 "../release/lexxer.l"
+#line 139 "lexxer.l"
 RETURN(sySImport);
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 140 "../release/lexxer.l"
+#line 140 "lexxer.l"
 RETURN(syType);
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 141 "../release/lexxer.l"
+#line 141 "lexxer.l"
 RETURN(syKernelServer);
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 142 "../release/lexxer.l"
+#line 142 "lexxer.l"
 RETURN(syKernelUser);
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 143 "../release/lexxer.l"
+#line 143 "lexxer.l"
 RETURN(sySkip);
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 144 "../release/lexxer.l"
+#line 144 "lexxer.l"
 RETURN(syStruct);
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 145 "../release/lexxer.l"
+#line 145 "lexxer.l"
 RETURN(syInTran);
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 146 "../release/lexxer.l"
+#line 146 "lexxer.l"
 RETURN(syInTranPayload);
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 147 "../release/lexxer.l"
+#line 147 "lexxer.l"
 RETURN(syOutTran);
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 148 "../release/lexxer.l"
+#line 148 "lexxer.l"
 RETURN(syDestructor);
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 149 "../release/lexxer.l"
+#line 149 "lexxer.l"
 RETURN(syCType);
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 150 "../release/lexxer.l"
+#line 150 "lexxer.l"
 RETURN(syCUserType);
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 151 "../release/lexxer.l"
+#line 151 "lexxer.l"
 RETURN(syCServerType);
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 152 "../release/lexxer.l"
+#line 152 "lexxer.l"
 RETURN(syCString);
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 154 "../release/lexxer.l"
+#line 154 "lexxer.l"
 FRETURN(flLong);
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 155 "../release/lexxer.l"
+#line 155 "lexxer.l"
 FRETURN(flNotLong);
 	YY_BREAK
 case 40:
 YY_RULE_SETUP
-#line 156 "../release/lexxer.l"
+#line 156 "lexxer.l"
 FRETURN(flDealloc);
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 157 "../release/lexxer.l"
+#line 157 "lexxer.l"
 FRETURN(flNotDealloc);
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 158 "../release/lexxer.l"
+#line 158 "lexxer.l"
 FRETURN(flServerCopy);
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 159 "../release/lexxer.l"
+#line 159 "lexxer.l"
 FRETURN(flCountInOut);
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 160 "../release/lexxer.l"
+#line 160 "lexxer.l"
 FRETURN(flNone);
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
-#line 162 "../release/lexxer.l"
+#line 162 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_POLYMORPHIC,word_size_in_bits);
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 164 "../release/lexxer.l"
+#line 164 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_UNSTRUCTURED,0);
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 165 "../release/lexxer.l"
+#line 165 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_BIT,1);
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 166 "../release/lexxer.l"
+#line 166 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_BOOLEAN,32);
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
-#line 167 "../release/lexxer.l"
+#line 167 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_INTEGER_16,16);
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 168 "../release/lexxer.l"
+#line 168 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_INTEGER_32,32);
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 169 "../release/lexxer.l"
+#line 169 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_INTEGER_64,64);
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
-#line 170 "../release/lexxer.l"
+#line 170 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_CHAR,8);
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
-#line 171 "../release/lexxer.l"
+#line 171 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_BYTE,8);
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
-#line 172 "../release/lexxer.l"
+#line 172 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_INTEGER_8,8);
 	YY_BREAK
 case 55:
 YY_RULE_SETUP
-#line 173 "../release/lexxer.l"
+#line 173 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_REAL,0);
 	YY_BREAK
 case 56:
 YY_RULE_SETUP
-#line 174 "../release/lexxer.l"
+#line 174 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_STRING,0);
 	YY_BREAK
 case 57:
 YY_RULE_SETUP
-#line 175 "../release/lexxer.l"
+#line 175 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_STRING_C,0);
 	YY_BREAK
 case 58:
 YY_RULE_SETUP
-#line 177 "../release/lexxer.l"
+#line 177 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_MOVE_RECEIVE,MACH_MSG_TYPE_PORT_RECEIVE,word_size_in_bits);
 	YY_BREAK
 case 59:
 YY_RULE_SETUP
-#line 178 "../release/lexxer.l"
+#line 178 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_COPY_SEND,MACH_MSG_TYPE_PORT_SEND,word_size_in_bits);
 	YY_BREAK
 case 60:
 YY_RULE_SETUP
-#line 179 "../release/lexxer.l"
+#line 179 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_MAKE_SEND,MACH_MSG_TYPE_PORT_SEND,word_size_in_bits);
 	YY_BREAK
 case 61:
 YY_RULE_SETUP
-#line 180 "../release/lexxer.l"
+#line 180 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_MOVE_SEND,MACH_MSG_TYPE_PORT_SEND,word_size_in_bits);
 	YY_BREAK
 case 62:
 YY_RULE_SETUP
-#line 181 "../release/lexxer.l"
+#line 181 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_MAKE_SEND_ONCE,MACH_MSG_TYPE_PORT_SEND_ONCE,word_size_in_bits);
 	YY_BREAK
 case 63:
 YY_RULE_SETUP
-#line 182 "../release/lexxer.l"
+#line 182 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_MOVE_SEND_ONCE,MACH_MSG_TYPE_PORT_SEND_ONCE,word_size_in_bits);
 	YY_BREAK
 case 64:
 YY_RULE_SETUP
-#line 184 "../release/lexxer.l"
+#line 184 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_PORT_NAME,word_size_in_bits);
 	YY_BREAK
 case 65:
 YY_RULE_SETUP
-#line 185 "../release/lexxer.l"
+#line 185 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_POLYMORPHIC,MACH_MSG_TYPE_PORT_RECEIVE,word_size_in_bits);
 	YY_BREAK
 case 66:
 YY_RULE_SETUP
-#line 186 "../release/lexxer.l"
+#line 186 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_POLYMORPHIC,MACH_MSG_TYPE_PORT_SEND,word_size_in_bits);
 	YY_BREAK
 case 67:
 YY_RULE_SETUP
-#line 187 "../release/lexxer.l"
+#line 187 "lexxer.l"
 TPRETURN(MACH_MSG_TYPE_POLYMORPHIC,MACH_MSG_TYPE_PORT_SEND_ONCE,word_size_in_bits);
 	YY_BREAK
 case 68:
 YY_RULE_SETUP
-#line 188 "../release/lexxer.l"
+#line 188 "lexxer.l"
 TRETURN(MACH_MSG_TYPE_POLYMORPHIC,0);
 	YY_BREAK
 case 69:
 YY_RULE_SETUP
-#line 190 "../release/lexxer.l"
+#line 190 "lexxer.l"
 RETURN(syColon);
 	YY_BREAK
 case 70:
 YY_RULE_SETUP
-#line 191 "../release/lexxer.l"
+#line 191 "lexxer.l"
 RETURN(sySemi);
 	YY_BREAK
 case 71:
 YY_RULE_SETUP
-#line 192 "../release/lexxer.l"
+#line 192 "lexxer.l"
 RETURN(syComma);
 	YY_BREAK
 case 72:
 YY_RULE_SETUP
-#line 193 "../release/lexxer.l"
+#line 193 "lexxer.l"
 RETURN(syPlus);
 	YY_BREAK
 case 73:
 YY_RULE_SETUP
-#line 194 "../release/lexxer.l"
+#line 194 "lexxer.l"
 RETURN(syMinus);
 	YY_BREAK
 case 74:
 YY_RULE_SETUP
-#line 195 "../release/lexxer.l"
+#line 195 "lexxer.l"
 RETURN(syStar);
 	YY_BREAK
 case 75:
 YY_RULE_SETUP
-#line 196 "../release/lexxer.l"
+#line 196 "lexxer.l"
 RETURN(syDiv);
 	YY_BREAK
 case 76:
 YY_RULE_SETUP
-#line 197 "../release/lexxer.l"
+#line 197 "lexxer.l"
 RETURN(syLParen);
 	YY_BREAK
 case 77:
 YY_RULE_SETUP
-#line 198 "../release/lexxer.l"
+#line 198 "lexxer.l"
 RETURN(syRParen);
 	YY_BREAK
 case 78:
 YY_RULE_SETUP
-#line 199 "../release/lexxer.l"
+#line 199 "lexxer.l"
 RETURN(syEqual);
 	YY_BREAK
 case 79:
 YY_RULE_SETUP
-#line 200 "../release/lexxer.l"
+#line 200 "lexxer.l"
 RETURN(syCaret);
 	YY_BREAK
 case 80:
 YY_RULE_SETUP
-#line 201 "../release/lexxer.l"
+#line 201 "lexxer.l"
 RETURN(syTilde);
 	YY_BREAK
 case 81:
 YY_RULE_SETUP
-#line 202 "../release/lexxer.l"
+#line 202 "lexxer.l"
 RETURN(syLAngle);
 	YY_BREAK
 case 82:
 YY_RULE_SETUP
-#line 203 "../release/lexxer.l"
+#line 203 "lexxer.l"
 RETURN(syRAngle);
 	YY_BREAK
 case 83:
 YY_RULE_SETUP
-#line 204 "../release/lexxer.l"
+#line 204 "lexxer.l"
 RETURN(syLBrack);
 	YY_BREAK
 case 84:
 YY_RULE_SETUP
-#line 205 "../release/lexxer.l"
+#line 205 "lexxer.l"
 RETURN(syRBrack);
 	YY_BREAK
 case 85:
 YY_RULE_SETUP
-#line 206 "../release/lexxer.l"
+#line 206 "lexxer.l"
 RETURN(syBar);
 	YY_BREAK
 case 86:
 YY_RULE_SETUP
-#line 208 "../release/lexxer.l"
+#line 208 "lexxer.l"
 { yylval.identifier = strmake(yytext);
 			  RETURN(syIdentifier); }
 	YY_BREAK
 case 87:
 YY_RULE_SETUP
-#line 210 "../release/lexxer.l"
+#line 210 "lexxer.l"
 { yylval.number = atoi(yytext); RETURN(syNumber); }
 	YY_BREAK
 case 88:
 YY_RULE_SETUP
-#line 212 "../release/lexxer.l"
+#line 212 "lexxer.l"
 { yylval.string = strmake(yytext);
 			  BEGIN Normal; RETURN(syString); }
 	YY_BREAK
 case 89:
 YY_RULE_SETUP
-#line 214 "../release/lexxer.l"
+#line 214 "lexxer.l"
 { yylval.string = strmake(yytext);
 			  BEGIN Normal; RETURN(syFileName); }
 	YY_BREAK
 case 90:
 YY_RULE_SETUP
-#line 216 "../release/lexxer.l"
+#line 216 "lexxer.l"
 { yylval.string = strmake(yytext);
 			  BEGIN Normal; RETURN(syQString); }
 	YY_BREAK
 case 91:
 /* rule 91 can match eol */
 YY_RULE_SETUP
-#line 219 "../release/lexxer.l"
+#line 219 "lexxer.l"
 { doSharp(yytext+1);
 					  SAVE_BEGIN;
 					  BEGIN SkipToEOL; }
 	YY_BREAK
 case 92:
 YY_RULE_SETUP
-#line 222 "../release/lexxer.l"
+#line 222 "lexxer.l"
 { doSharp(yytext+1);
 					  SAVE_BEGIN;
 					  BEGIN SkipToEOL; }
 	YY_BREAK
 case 93:
 YY_RULE_SETUP
-#line 225 "../release/lexxer.l"
+#line 225 "lexxer.l"
 { /* GCC's pre-processor might emit those.  */
 					  SAVE_BEGIN;
 					  BEGIN SkipToEOL; }
 	YY_BREAK
 case 94:
 YY_RULE_SETUP
-#line 228 "../release/lexxer.l"
+#line 228 "lexxer.l"
 { yyerror("illegal # directive");
 					  SAVE_BEGIN;
 					  BEGIN SkipToEOL; }
@@ -1734,36 +1719,36 @@ YY_RULE_SETUP
 case 95:
 /* rule 95 can match eol */
 YY_RULE_SETUP
-#line 232 "../release/lexxer.l"
+#line 232 "lexxer.l"
 RSTR_BEGIN;
 	YY_BREAK
 case 96:
 YY_RULE_SETUP
-#line 233 "../release/lexxer.l"
+#line 233 "lexxer.l"
 ;
 	YY_BREAK
 case 97:
 YY_RULE_SETUP
-#line 235 "../release/lexxer.l"
+#line 235 "lexxer.l"
 ;
 	YY_BREAK
 case 98:
 /* rule 98 can match eol */
 YY_RULE_SETUP
-#line 236 "../release/lexxer.l"
+#line 236 "lexxer.l"
 { lineno++; }
 	YY_BREAK
 case 99:
 YY_RULE_SETUP
-#line 237 "../release/lexxer.l"
+#line 237 "lexxer.l"
 { BEGIN Normal; RETURN(syError); }
 	YY_BREAK
 case 100:
 YY_RULE_SETUP
-#line 239 "../release/lexxer.l"
+#line 239 "lexxer.l"
 ECHO;
 	YY_BREAK
-#line 1767 "lexxer.c"
+#line 1752 "lexxer.c"
 case YY_STATE_EOF(INITIAL):
 case YY_STATE_EOF(Normal):
 case YY_STATE_EOF(String):
@@ -1913,7 +1898,7 @@ static int yy_get_next_buffer (void)
 {
     	char *dest = YY_CURRENT_BUFFER_LVALUE->yy_ch_buf;
 	char *source = (yytext_ptr);
-	yy_size_t number_to_move, i;
+	int number_to_move, i;
 	int ret_val;
 
 	if ( (yy_c_buf_p) > &YY_CURRENT_BUFFER_LVALUE->yy_ch_buf[(yy_n_chars) + 1] )
@@ -1942,7 +1927,7 @@ static int yy_get_next_buffer (void)
 	/* Try to read more data. */
 
 	/* First move last chars to start of buffer. */
-	number_to_move = (yy_size_t) ((yy_c_buf_p) - (yytext_ptr)) - 1;
+	number_to_move = (int) ((yy_c_buf_p) - (yytext_ptr) - 1);
 
 	for ( i = 0; i < number_to_move; ++i )
 		*(dest++) = *(source++);
@@ -1955,7 +1940,7 @@ static int yy_get_next_buffer (void)
 
 	else
 		{
-			yy_size_t num_to_read =
+			int num_to_read =
 			YY_CURRENT_BUFFER_LVALUE->yy_buf_size - number_to_move - 1;
 
 		while ( num_to_read <= 0 )
@@ -1969,7 +1954,7 @@ static int yy_get_next_buffer (void)
 
 			if ( b->yy_is_our_buffer )
 				{
-				yy_size_t new_size = b->yy_buf_size * 2;
+				int new_size = b->yy_buf_size * 2;
 
 				if ( new_size <= 0 )
 					b->yy_buf_size += b->yy_buf_size / 8;
@@ -1982,7 +1967,7 @@ static int yy_get_next_buffer (void)
 				}
 			else
 				/* Can't grow it, we don't own it. */
-				b->yy_ch_buf = 0;
+				b->yy_ch_buf = NULL;
 
 			if ( ! b->yy_ch_buf )
 				YY_FATAL_ERROR(
@@ -2024,7 +2009,7 @@ static int yy_get_next_buffer (void)
 	else
 		ret_val = EOB_ACT_CONTINUE_SCAN;
 
-	if ((int) ((yy_n_chars) + number_to_move) > YY_CURRENT_BUFFER_LVALUE->yy_buf_size) {
+	if (((yy_n_chars) + number_to_move) > YY_CURRENT_BUFFER_LVALUE->yy_buf_size) {
 		/* Extend the array by 50%, plus the number we really need. */
 		int new_size = (yy_n_chars) + number_to_move + ((yy_n_chars) >> 1);
 		YY_CURRENT_BUFFER_LVALUE->yy_ch_buf = (char *) yyrealloc((void *) YY_CURRENT_BUFFER_LVALUE->yy_ch_buf,new_size  );
@@ -2065,7 +2050,7 @@ static int yy_get_next_buffer (void)
 			if ( yy_current_state >= 509 )
 				yy_c = yy_meta[(unsigned int) yy_c];
 			}
-		yy_current_state = yy_nxt[yy_base[yy_current_state] + (unsigned int) yy_c];
+		yy_current_state = yy_nxt[yy_base[yy_current_state] + (flex_int16_t) yy_c];
 		}
 
 	return yy_current_state;
@@ -2093,7 +2078,7 @@ static int yy_get_next_buffer (void)
 		if ( yy_current_state >= 509 )
 			yy_c = yy_meta[(unsigned int) yy_c];
 		}
-	yy_current_state = yy_nxt[yy_base[yy_current_state] + (unsigned int) yy_c];
+	yy_current_state = yy_nxt[yy_base[yy_current_state] + (flex_int16_t) yy_c];
 	yy_is_jam = (yy_current_state == 508);
 
 		return yy_is_jam ? 0 : yy_current_state;
@@ -2127,7 +2112,7 @@ static int yy_get_next_buffer (void)
 
 		else
 			{ /* need more input */
-			yy_size_t offset = (yy_c_buf_p) - (yytext_ptr);
+			int offset = (yy_c_buf_p) - (yytext_ptr);
 			++(yy_c_buf_p);
 
 			switch ( yy_get_next_buffer(  ) )
@@ -2151,7 +2136,7 @@ static int yy_get_next_buffer (void)
 				case EOB_ACT_END_OF_FILE:
 					{
 					if ( yywrap( ) )
-						return EOF;
+						return 0;
 
 					if ( ! (yy_did_buffer_switch_on_eof) )
 						YY_NEW_FILE;
@@ -2401,7 +2386,7 @@ void yypop_buffer_state (void)
  */
 static void yyensure_buffer_stack (void)
 {
-	yy_size_t num_to_alloc;
+	int num_to_alloc;
     
 	if (!(yy_buffer_stack)) {
 
@@ -2409,15 +2394,15 @@ static void yyensure_buffer_stack (void)
 		 * scanner will even need a stack. We use 2 instead of 1 to avoid an
 		 * immediate realloc on the next call.
          */
-		num_to_alloc = 1; /* After all that talk, this was set to 1 anyways... */
+      num_to_alloc = 1; /* After all that talk, this was set to 1 anyways... */
 		(yy_buffer_stack) = (struct yy_buffer_state**)yyalloc
 								(num_to_alloc * sizeof(struct yy_buffer_state*)
 								);
 		if ( ! (yy_buffer_stack) )
 			YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
-								  
+
 		memset((yy_buffer_stack), 0, num_to_alloc * sizeof(struct yy_buffer_state*));
-				
+
 		(yy_buffer_stack_max) = num_to_alloc;
 		(yy_buffer_stack_top) = 0;
 		return;
@@ -2446,7 +2431,7 @@ static void yyensure_buffer_stack (void)
  * @param base the character buffer
  * @param size the size in bytes of the character buffer
  * 
- * @return the newly allocated buffer state object. 
+ * @return the newly allocated buffer state object.
  */
 YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
 {
@@ -2456,7 +2441,7 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
 	     base[size-2] != YY_END_OF_BUFFER_CHAR ||
 	     base[size-1] != YY_END_OF_BUFFER_CHAR )
 		/* They forgot to leave room for the EOB's. */
-		return 0;
+		return NULL;
 
 	b = (YY_BUFFER_STATE) yyalloc(sizeof( struct yy_buffer_state )  );
 	if ( ! b )
@@ -2465,7 +2450,7 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
 	b->yy_buf_size = size - 2;	/* "- 2" to take care of EOB's */
 	b->yy_buf_pos = b->yy_ch_buf = base;
 	b->yy_is_our_buffer = 0;
-	b->yy_input_file = 0;
+	b->yy_input_file = NULL;
 	b->yy_n_chars = b->yy_buf_size;
 	b->yy_is_interactive = 0;
 	b->yy_at_bol = 1;
@@ -2488,7 +2473,7 @@ YY_BUFFER_STATE yy_scan_buffer  (char * base, yy_size_t  size )
 YY_BUFFER_STATE yy_scan_string (yyconst char * yystr )
 {
     
-	return yy_scan_bytes(yystr,strlen(yystr) );
+	return yy_scan_bytes(yystr,(int) strlen(yystr) );
 }
 
 /** Setup the input buffer state to scan the given bytes. The next call to yylex() will
@@ -2498,15 +2483,15 @@ YY_BUFFER_STATE yy_scan_string (yyconst char * yystr )
  * 
  * @return the newly allocated buffer state object.
  */
-YY_BUFFER_STATE yy_scan_bytes  (yyconst char * yybytes, yy_size_t  _yybytes_len )
+YY_BUFFER_STATE yy_scan_bytes  (yyconst char * yybytes, int  _yybytes_len )
 {
 	YY_BUFFER_STATE b;
 	char *buf;
 	yy_size_t n;
-	yy_size_t i;
+	int i;
     
 	/* Get memory for full buffer, including space for trailing EOB's. */
-	n = _yybytes_len + 2;
+	n = (yy_size_t) (_yybytes_len + 2);
 	buf = (char *) yyalloc(n  );
 	if ( ! buf )
 		YY_FATAL_ERROR( "out of dynamic memory in yy_scan_bytes()" );
@@ -2532,7 +2517,7 @@ YY_BUFFER_STATE yy_scan_bytes  (yyconst char * yybytes, yy_size_t  _yybytes_len 
 #define YY_EXIT_FAILURE 2
 #endif
 
-static void yy_fatal_error (yyconst char* msg )
+static void yynoreturn yy_fatal_error (yyconst char* msg )
 {
 			(void) fprintf( stderr, "%s\n", msg );
 	exit( YY_EXIT_FAILURE );
@@ -2562,7 +2547,7 @@ static void yy_fatal_error (yyconst char* msg )
  */
 int yyget_lineno  (void)
 {
-        
+    
     return yylineno;
 }
 
@@ -2585,7 +2570,7 @@ FILE *yyget_out  (void)
 /** Get the length of the current token.
  * 
  */
-yy_size_t yyget_leng  (void)
+int yyget_leng  (void)
 {
         return yyleng;
 }
@@ -2641,10 +2626,10 @@ static int yy_init_globals (void)
      * This function is called from yylex_destroy(), so don't allocate here.
      */
 
-    (yy_buffer_stack) = 0;
+    (yy_buffer_stack) = NULL;
     (yy_buffer_stack_top) = 0;
     (yy_buffer_stack_max) = 0;
-    (yy_c_buf_p) = (char *) 0;
+    (yy_c_buf_p) = NULL;
     (yy_init) = 0;
     (yy_start) = 0;
 
@@ -2653,8 +2638,8 @@ static int yy_init_globals (void)
     yyin = stdin;
     yyout = stdout;
 #else
-    yyin = (FILE *) 0;
-    yyout = (FILE *) 0;
+    yyin = NULL;
+    yyout = NULL;
 #endif
 
     /* For future reference: Set errno on error, since we are called by
@@ -2712,7 +2697,7 @@ static int yy_flex_strlen (yyconst char * s )
 
 void *yyalloc (yy_size_t  size )
 {
-			return (void *) malloc( size );
+			return malloc(size);
 }
 
 void *yyrealloc  (void * ptr, yy_size_t  size )
@@ -2725,7 +2710,7 @@ void *yyrealloc  (void * ptr, yy_size_t  size )
 	 * any pointer type to void*, and deal with argument conversions
 	 * as though doing an assignment.
 	 */
-	return (void *) realloc( (char *) ptr, size );
+	return realloc(ptr, size);
 }
 
 void yyfree (void * ptr )
@@ -2735,7 +2720,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 239 "../release/lexxer.l"
+#line 239 "lexxer.l"
 
 
 
