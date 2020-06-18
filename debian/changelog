@@ -1,3 +1,9 @@
+mig (1.8-8) UNRELEASED; urgency=medium
+
+  * control: Set priority to optional (Closes: #963089)
+
+ -- Samuel Thibault <sthibault@debian.org>  Thu, 18 Jun 2020 21:44:21 +0200
+
 mig (1.8-7) experimental; urgency=medium
 
   * control, rules: Split mig patch into mig, mig-<triplet>, and add
