@@ -50,9 +50,6 @@ endif
 	      -e 's/@debhost@/$(call d_a,$a,DEB_HOST_ARCH)/' \
 	  < debian/control.target.in >> debian/control ; )
 
-ifneq ($(DEB_HOST_GNU_TYPE),$(DEB_TARGET_GNU_TYPE))
-	sed -i -e '/^Multi-Arch: /d' debian/control
-endif
 	touch $@
 
 override_dh_auto_configure:

@@ -1,3 +1,9 @@
+mig (1.8+git20200618-3) UNRELEASED; urgency=medium
+
+  * rules: Keep mig-$target multi-arch:foreign, we don't use plugins.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 21 Jun 2020 00:32:33 +0200
+
 mig (1.8+git20200618-2) unstable; urgency=medium
 
   * Upload to unstable.
