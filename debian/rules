@@ -10,7 +10,7 @@ export DEB_CFLAGS_MAINT_PREPEND := -Wall -pipe
 include /usr/share/dpkg/architecture.mk
 
 %:
-	dh $@ -Bbuild --with autoreconf
+	dh $@ -Bbuild
 
 NATIVE_ARCHS=i386 hurd-i386 kfreebsd-i386
 
