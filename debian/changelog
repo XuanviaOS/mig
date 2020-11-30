@@ -1,6 +1,7 @@
 mig (1.8+git20200618-5) UNRELEASED; urgency=medium
 
   * rules: Drop useless --with autoreconf request.
+  * patches/const_string_t: Make string_t always use const_string_t.
 
  -- Samuel Thibault <sthibault@debian.org>  Sun, 08 Nov 2020 01:13:49 +0100
 
