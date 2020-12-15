@@ -1,9 +1,10 @@
-mig (1.8+git20200618-5) UNRELEASED; urgency=medium
+mig (1.8+git20200618-5) unstable; urgency=medium
 
   * rules: Drop useless --with autoreconf request.
   * patches/const_string_t: Make string_t always use const_string_t.
+  * control.in: Really update control file.
 
- -- Samuel Thibault <sthibault@debian.org>  Sun, 08 Nov 2020 01:13:49 +0100
+ -- Samuel Thibault <sthibault@debian.org>  Tue, 15 Dec 2020 10:01:51 +0100
 
 mig (1.8+git20200618-4) unstable; urgency=medium
 
