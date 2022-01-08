@@ -10,4 +10,4 @@ Build-Depends: dpkg-dev (>= 1.17.14), debhelper-compat (= 12), dh-exec,
  gnumach-dev@crossdep@,
  flex, libfl-dev, bison
 Rules-Requires-Root: no
-Standards-Version: 4.5.0
+Standards-Version: 4.6.0
