@@ -16,6 +16,7 @@ Standards-Version: 4.6.0
 Package: mig
 Architecture: any-i386
 Depends: ${misc:Depends}, ${mig:host}
+Breaks: gnumach-dev (<< 2:1.8+git20211230-3~), hurd-dev (<< 1:0.9.git20180129~)
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
  the GNU C library, the GNU Hurd and GNU Mach.
@@ -38,7 +39,7 @@ Package: mig-i686-linux-gnu
 Architecture: i386
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20171101-2~), hurd-dev (<< 1:0.9.git20180129~)
+Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-3~), hurd-dev (<< 1:0.9.git20180129~)
 Replaces: mig (<< 1.8-7)
 Description: GNU Mach Interface Generator for i386
  This is the GNU distribution of the MIG, which is needed to compile
@@ -51,7 +52,7 @@ Package: mig-i686-gnu
 Architecture: hurd-i386
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20171101-2~), hurd-dev (<< 1:0.9.git20180129~)
+Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-3~), hurd-dev (<< 1:0.9.git20180129~)
 Replaces: mig (<< 1.8-7)
 Description: GNU Mach Interface Generator for hurd-i386
  This is the GNU distribution of the MIG, which is needed to compile
@@ -64,7 +65,7 @@ Package: mig-i686-kfreebsd-gnu
 Architecture: kfreebsd-i386
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20171101-2~), hurd-dev (<< 1:0.9.git20180129~)
+Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-3~), hurd-dev (<< 1:0.9.git20180129~)
 Replaces: mig (<< 1.8-7)
 Description: GNU Mach Interface Generator for kfreebsd-i386
  This is the GNU distribution of the MIG, which is needed to compile
