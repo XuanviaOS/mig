@@ -3,6 +3,7 @@ mig (1.8+git20200618-6) unstable; urgency=medium
   * control: Set Rules-Requires-Root to no.
   * control: Bump Standards-Version to 4.6.0 (no change)
   * patches/const_dev_name_t: Make dev_name_t always use const_dev_name_t.
+  * rules: Don't remove build-aux on clean.
 
  -- Samuel Thibault <sthibault@debian.org>  Sun, 16 Jan 2022 10:54:24 +0000
 
