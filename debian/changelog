@@ -1,3 +1,9 @@
+mig (1.8+git20200618-7) UNRELEASED; urgency=medium
+
+  * control: Bump gnumach-dev break again for const_kernel_debug_name_t.
+
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 16 Jan 2022 14:35:20 +0000
+
 mig (1.8+git20200618-6) unstable; urgency=medium
 
   * control: Set Rules-Requires-Root to no.
