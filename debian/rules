@@ -17,6 +17,8 @@ PKG_DEB_HOST_GNU_TYPE=$(subst _,-,$(DEB_HOST_GNU_TYPE))
 
 NATIVE_ARCHS=i386 amd64 hurd-i386 hurd-amd64 kfreebsd-i386 kfreebsd-amd64
 
+export TARGET_CFLAGS = $(CFLAGS)
+
 ifeq ($(DEB_HOST_GNU_TYPE),$(DEB_TARGET_GNU_TYPE))
 CONFIGURE_OPTIONS = \
 	  --program-prefix=$(DEB_TARGET_GNU_TYPE)-
@@ -24,6 +26,7 @@ ARCHS=$(NATIVE_ARCHS)
 define d_a
 $(shell dpkg-architecture -a$1 -A$1 -q$2 2> /dev/null)
 endef
+export TARGET_CPPFLAGS = $(CPPFLAGS)
 else
 CONFIGURE_OPTIONS = \
 	  --build=$(DEB_BUILD_GNU_TYPE) \
@@ -32,7 +35,7 @@ CONFIGURE_OPTIONS = \
 CROSSDEP=:$(DEB_TARGET_ARCH)
 ARCHS=$(DEB_TARGET_ARCH)
 # The cross compiler at this stage does not have these in its standard include
-export TARGET_CPPFLAGS = -I/usr/include -I/usr/include/$(DEB_TARGET_GNU_TYPE) -I/usr/include/$(DEB_TARGET_MULTIARCH)
+export TARGET_CPPFLAGS = -I/usr/include -I/usr/include/$(DEB_TARGET_GNU_TYPE) -I/usr/include/$(DEB_TARGET_MULTIARCH) $(CPPFLAGS)
 define d_a
 $($2)
 endef
