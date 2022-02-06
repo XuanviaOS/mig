@@ -1,6 +1,6 @@
 
 Package: mig
-Architecture: any-i386
+Architecture: any-i386 any-amd64
 Depends: ${misc:Depends}, ${mig:host}
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
@@ -10,7 +10,7 @@ Description: GNU Mach Interface Generator
  architecture of this package.
 
 Package: mig-for-host
-Architecture: any-i386
+Architecture: any-i386 any-amd64
 Multi-Arch: same
 Depends: ${misc:Depends}, ${mig:host}
 Description: GNU Mach Interface Generator - metapackage for host
