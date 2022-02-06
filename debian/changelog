@@ -2,6 +2,8 @@ mig (1.8+git20200618-8) UNRELEASED; urgency=medium
 
   * control.target.in: Fix Breaks line.
   * rules: Support GNU architecture names containing _.
+  * rules: Make mig and mig-for-host depend on the same version of the host mig,
+    for versioned dependency to actually have effect.
 
  -- Samuel Thibault <sthibault@debian.org>  Sun, 06 Feb 2022 02:18:18 +0100
 

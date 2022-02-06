@@ -75,7 +75,7 @@ override_dh_install:
 	dh_install -pmig-$(DEB_TARGET_GNU_TYPE_PKG) /usr/bin/$(DEB_TARGET_GNU_TYPE)-mig
 
 override_dh_gencontrol:
-	dh_gencontrol -- -V"mig:host=mig-$(DEB_HOST_GNU_TYPE_PKG)"
+	dh_gencontrol -- -V"mig:host=mig-$(DEB_HOST_GNU_TYPE_PKG) (= \$${source:Version})"
 
 override_dh_auto_clean:
 	dh_auto_clean
