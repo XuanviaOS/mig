@@ -11,7 +11,7 @@ Build-Depends: dpkg-dev (>= 1.17.14), debhelper-compat (= 12), dh-exec,
  flex, libfl-dev, bison
 Rules-Requires-Root: no
 Standards-Version: 4.6.0
-#Note: this file is generated from .in files, see debian/rules
+#Note: XXX this file is generated from .in files, see debian/rules
 
 Package: mig
 Architecture: any-i386
