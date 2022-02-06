@@ -9,8 +9,8 @@ export DEB_CFLAGS_MAINT_PREPEND := -Wall -pipe
 
 include /usr/share/dpkg/architecture.mk
 
-DEB_TARGET_GNU_TYPE_PKG=$(subst _,-,$(DEB_TARGET_GNU_TYPE))
-DEB_HOST_GNU_TYPE_PKG=$(subst _,-,$(DEB_HOST_GNU_TYPE))
+PKG_DEB_TARGET_GNU_TYPE=$(subst _,-,$(DEB_TARGET_GNU_TYPE))
+PKG_DEB_HOST_GNU_TYPE=$(subst _,-,$(DEB_HOST_GNU_TYPE))
 
 %:
 	dh $@ -Bbuild
@@ -71,11 +71,11 @@ override_dh_auto_install:
 
 override_dh_install:
 	dh_install
-	dh_install -pmig-$(DEB_TARGET_GNU_TYPE_PKG) /usr/lib/mig/$(DEB_TARGET_GNU_TYPE)-migcom
-	dh_install -pmig-$(DEB_TARGET_GNU_TYPE_PKG) /usr/bin/$(DEB_TARGET_GNU_TYPE)-mig
+	dh_install -pmig-$(PKG_DEB_TARGET_GNU_TYPE) /usr/lib/mig/$(DEB_TARGET_GNU_TYPE)-migcom
+	dh_install -pmig-$(PKG_DEB_TARGET_GNU_TYPE) /usr/bin/$(DEB_TARGET_GNU_TYPE)-mig
 
 override_dh_gencontrol:
-	dh_gencontrol -- -V"mig:host=mig-$(DEB_HOST_GNU_TYPE_PKG) (= \$${source:Version})"
+	dh_gencontrol -- -V"mig:host=mig-$(PKG_DEB_HOST_GNU_TYPE) (= \$${source:Version})"
 
 override_dh_auto_clean:
 	dh_auto_clean
