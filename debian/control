@@ -14,7 +14,7 @@ Standards-Version: 4.6.0
 #Note: XXX this file is generated from .in files, see debian/rules
 
 Package: mig
-Architecture: any-i386 any-amd64
+Architecture: hurd-i386 hurd-amd64
 Depends: ${misc:Depends}, ${mig:host}
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
@@ -34,80 +34,28 @@ Description: GNU Mach Interface Generator - metapackage for host
  Like the mig package, this produces interfaces for the host architecture of
  this package, but as a triplet-mig command which is possibly a cross-generator.
 
-Package: mig-i686-linux-gnu
-Architecture: i386
-Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
-Replaces: mig (<< 1.8-7)
-Description: GNU Mach Interface Generator for i386
- This is the GNU distribution of the MIG, which is needed to compile
- the GNU C library, the GNU Hurd and GNU Mach.
- .
- This package provides the generator targetting GNU arch
- i686-linux-gnu for the i386 Debian port.
-
-Package: mig-x86-64-linux-gnu
-Architecture: amd64
-Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
-Replaces: mig (<< 1.8-7)
-Description: GNU Mach Interface Generator for amd64
- This is the GNU distribution of the MIG, which is needed to compile
- the GNU C library, the GNU Hurd and GNU Mach.
- .
- This package provides the generator targetting GNU arch
- x86-64-linux-gnu for the amd64 Debian port.
-
 Package: mig-i686-gnu
-Architecture: hurd-i386
+Architecture: any-i386
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
 Replaces: mig (<< 1.8-7)
-Description: GNU Mach Interface Generator for hurd-i386
+Description: GNU Mach Interface Generator for i386 GNU/Hurd
  This is the GNU distribution of the MIG, which is needed to compile
  the GNU C library, the GNU Hurd and GNU Mach.
  .
  This package provides the generator targetting GNU arch
- i686-gnu for the hurd-i386 Debian port.
+ i686-gnu for the i386 GNU/Hurd Debian port.
 
 Package: mig-x86-64-gnu
-Architecture: hurd-amd64
+Architecture: any-amd64
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
 Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
 Replaces: mig (<< 1.8-7)
-Description: GNU Mach Interface Generator for hurd-amd64
+Description: GNU Mach Interface Generator for amd64 GNU/Hurd
  This is the GNU distribution of the MIG, which is needed to compile
  the GNU C library, the GNU Hurd and GNU Mach.
  .
  This package provides the generator targetting GNU arch
- x86-64-gnu for the hurd-amd64 Debian port.
-
-Package: mig-i686-kfreebsd-gnu
-Architecture: kfreebsd-i386
-Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
-Replaces: mig (<< 1.8-7)
-Description: GNU Mach Interface Generator for kfreebsd-i386
- This is the GNU distribution of the MIG, which is needed to compile
- the GNU C library, the GNU Hurd and GNU Mach.
- .
- This package provides the generator targetting GNU arch
- i686-kfreebsd-gnu for the kfreebsd-i386 Debian port.
-
-Package: mig-x86-64-kfreebsd-gnu
-Architecture: kfreebsd-amd64
-Multi-Arch: foreign
-Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
-Replaces: mig (<< 1.8-7)
-Description: GNU Mach Interface Generator for kfreebsd-amd64
- This is the GNU distribution of the MIG, which is needed to compile
- the GNU C library, the GNU Hurd and GNU Mach.
- .
- This package provides the generator targetting GNU arch
- x86-64-kfreebsd-gnu for the kfreebsd-amd64 Debian port.
+ x86-64-gnu for the amd64 GNU/Hurd Debian port.
