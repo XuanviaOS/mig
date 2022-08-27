@@ -2,7 +2,7 @@ dnl configure script for GNU MIG.
 
 AC_PREREQ([2.53])
 
-AC_INIT([GNU MIG], [1.8+git20200618], [bug-hurd@gnu.org])
+AC_INIT([GNU MIG], [1.8+git20220827], [bug-hurd@gnu.org])
 AC_CONFIG_SRCDIR([migcom.c])
 AC_CONFIG_AUX_DIR([build-aux])
 
@@ -37,10 +37,6 @@ AC_PROG_INSTALL
 
 dnl Checks for header files.
 AC_HEADER_STDC
-
-dnl Checks for library functions.
-AC_FUNC_VPRINTF
-
 
 [if [ "$target" = "$host" ]; then
   TARGET_CC='${CC}'

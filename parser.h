@@ -1,8 +1,9 @@
-/* A Bison parser, made by GNU Bison 3.0.4.  */
+/* A Bison parser, made by GNU Bison 3.8.2.  */
 
 /* Bison interface for Yacc-like parsers in C
 
-   Copyright (C) 1984, 1989-1990, 2000-2015 Free Software Foundation, Inc.
+   Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation,
+   Inc.
 
    This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -15,7 +16,7 @@
    GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
 
 /* As a special exception, you may create a larger work that contains
    part or all of the Bison parser skeleton and distribute that work
@@ -30,6 +31,10 @@
    This special exception was added by the Free Software Foundation in
    version 2.2 of Bison.  */
 
+/* DO NOT RELY ON FEATURES THAT ARE NOT DOCUMENTED in the manual,
+   especially those whose name start with YY_ or yy_.  They are
+   private implementation details that can be changed or removed.  */
+
 #ifndef YY_YY_PARSER_H_INCLUDED
 # define YY_YY_PARSER_H_INCLUDED
 /* Debug traces.  */
@@ -40,76 +45,85 @@
 extern int yydebug;
 #endif
 
-/* Token type.  */
+/* Token kinds.  */
 #ifndef YYTOKENTYPE
 # define YYTOKENTYPE
   enum yytokentype
   {
-    sySkip = 258,
-    syRoutine = 259,
-    sySimpleRoutine = 260,
-    sySubsystem = 261,
-    syKernelUser = 262,
-    syKernelServer = 263,
-    syMsgOption = 264,
-    syMsgSeqno = 265,
-    syWaitTime = 266,
-    syNoWaitTime = 267,
-    syErrorProc = 268,
-    syServerPrefix = 269,
-    syUserPrefix = 270,
-    syServerDemux = 271,
-    syRCSId = 272,
-    syImport = 273,
-    syUImport = 274,
-    sySImport = 275,
-    syIn = 276,
-    syOut = 277,
-    syInOut = 278,
-    syRequestPort = 279,
-    syReplyPort = 280,
-    sySReplyPort = 281,
-    syUReplyPort = 282,
-    syType = 283,
-    syArray = 284,
-    syStruct = 285,
-    syOf = 286,
-    syInTran = 287,
-    syOutTran = 288,
-    syDestructor = 289,
-    syCType = 290,
-    syCUserType = 291,
-    syCServerType = 292,
-    syCString = 293,
-    syColon = 294,
-    sySemi = 295,
-    syComma = 296,
-    syPlus = 297,
-    syMinus = 298,
-    syStar = 299,
-    syDiv = 300,
-    syLParen = 301,
-    syRParen = 302,
-    syEqual = 303,
-    syCaret = 304,
-    syTilde = 305,
-    syLAngle = 306,
-    syRAngle = 307,
-    syLBrack = 308,
-    syRBrack = 309,
-    syBar = 310,
-    syError = 311,
-    syNumber = 312,
-    sySymbolicType = 313,
-    syIdentifier = 314,
-    syString = 315,
-    syQString = 316,
-    syFileName = 317,
-    syIPCFlag = 318,
-    syInTranPayload = 319
+    YYEMPTY = -2,
+    YYEOF = 0,                     /* "end of file"  */
+    YYerror = 256,                 /* error  */
+    YYUNDEF = 257,                 /* "invalid token"  */
+    sySkip = 258,                  /* sySkip  */
+    syRoutine = 259,               /* syRoutine  */
+    sySimpleRoutine = 260,         /* sySimpleRoutine  */
+    sySubsystem = 261,             /* sySubsystem  */
+    syKernelUser = 262,            /* syKernelUser  */
+    syKernelServer = 263,          /* syKernelServer  */
+    syMsgOption = 264,             /* syMsgOption  */
+    syMsgSeqno = 265,              /* syMsgSeqno  */
+    syWaitTime = 266,              /* syWaitTime  */
+    syNoWaitTime = 267,            /* syNoWaitTime  */
+    syErrorProc = 268,             /* syErrorProc  */
+    syServerPrefix = 269,          /* syServerPrefix  */
+    syUserPrefix = 270,            /* syUserPrefix  */
+    syServerDemux = 271,           /* syServerDemux  */
+    syRCSId = 272,                 /* syRCSId  */
+    syImport = 273,                /* syImport  */
+    syUImport = 274,               /* syUImport  */
+    sySImport = 275,               /* sySImport  */
+    syIn = 276,                    /* syIn  */
+    syOut = 277,                   /* syOut  */
+    syInOut = 278,                 /* syInOut  */
+    syRequestPort = 279,           /* syRequestPort  */
+    syReplyPort = 280,             /* syReplyPort  */
+    sySReplyPort = 281,            /* sySReplyPort  */
+    syUReplyPort = 282,            /* syUReplyPort  */
+    syType = 283,                  /* syType  */
+    syArray = 284,                 /* syArray  */
+    syStruct = 285,                /* syStruct  */
+    syOf = 286,                    /* syOf  */
+    syInTran = 287,                /* syInTran  */
+    syOutTran = 288,               /* syOutTran  */
+    syDestructor = 289,            /* syDestructor  */
+    syCType = 290,                 /* syCType  */
+    syCUserType = 291,             /* syCUserType  */
+    syCServerType = 292,           /* syCServerType  */
+    syCString = 293,               /* syCString  */
+    syColon = 294,                 /* syColon  */
+    sySemi = 295,                  /* sySemi  */
+    syComma = 296,                 /* syComma  */
+    syPlus = 297,                  /* syPlus  */
+    syMinus = 298,                 /* syMinus  */
+    syStar = 299,                  /* syStar  */
+    syDiv = 300,                   /* syDiv  */
+    syLParen = 301,                /* syLParen  */
+    syRParen = 302,                /* syRParen  */
+    syEqual = 303,                 /* syEqual  */
+    syCaret = 304,                 /* syCaret  */
+    syTilde = 305,                 /* syTilde  */
+    syLAngle = 306,                /* syLAngle  */
+    syRAngle = 307,                /* syRAngle  */
+    syLBrack = 308,                /* syLBrack  */
+    syRBrack = 309,                /* syRBrack  */
+    syBar = 310,                   /* syBar  */
+    syError = 311,                 /* syError  */
+    syNumber = 312,                /* syNumber  */
+    sySymbolicType = 313,          /* sySymbolicType  */
+    syIdentifier = 314,            /* syIdentifier  */
+    syString = 315,                /* syString  */
+    syQString = 316,               /* syQString  */
+    syFileName = 317,              /* syFileName  */
+    syIPCFlag = 318,               /* syIPCFlag  */
+    syInTranPayload = 319          /* syInTranPayload  */
   };
+  typedef enum yytokentype yytoken_kind_t;
 #endif
-/* Tokens.  */
+/* Token kinds.  */
+#define YYEMPTY -2
+#define YYEOF 0
+#define YYerror 256
+#define YYUNDEF 257
 #define sySkip 258
 #define syRoutine 259
 #define sySimpleRoutine 260
@@ -175,10 +189,9 @@ extern int yydebug;
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-
 union YYSTYPE
 {
-#line 137 "parser.y" /* yacc.c:1909  */
+#line 138 "parser.y"
 
     u_int number;
     identifier_t identifier;
@@ -198,9 +211,9 @@ union YYSTYPE
     argument_t *argument;
     ipc_flags_t flag;
 
-#line 202 "parser.h" /* yacc.c:1909  */
-};
+#line 215 "parser.h"
 
+};
 typedef union YYSTYPE YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define YYSTYPE_IS_DECLARED 1
@@ -209,6 +222,8 @@ typedef union YYSTYPE YYSTYPE;
 
 extern YYSTYPE yylval;
 
+
 int yyparse (void);
+
 
 #endif /* !YY_YY_PARSER_H_INCLUDED  */
