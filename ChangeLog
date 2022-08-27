@@ -1,3 +1,139 @@
+2022-08-27  Luca Dariz  <luca@orpolo.org>
+
+	fill msg size in the header for user stubs
+	* user.c:
+	  - adjust comment in generated file
+	  - set msgh_size with the same value passed to mach_msg()
+
+	Message-Id: <20220628094927.442907-4-luca@orpolo.org>
+
+2022-08-27  Luca Dariz  <luca@orpolo.org>
+
+	add check for whole message size
+	* user.c: ensure fixed-length messages have the correct size. In
+	  addition to the single-fields check, this also include padding.
+
+	Message-Id: <20220628094927.442907-3-luca@orpolo.org>
+
+2022-08-27  Luca Dariz  <luca@orpolo.org>
+
+	fix message fields alignment for 64 bit
+	On x86_64 alignment of structures is different, as the pointer size is different.
+	For simplicity we keep the same 4-byte alignment as used on
+	32-bit. This simplifies the support for 32-bit rpc on 64-bit kernels,
+	and also it seems not worth as an optimization, as we would need to
+	add more code in the ipc_kmsg* routines.
+
+	* routine.c: align both short and long descriptors
+	* utils.c: use a fixed alignment for data fields in structures
+	  representing messages.
+
+	Message-Id: <20220628094927.442907-2-luca@orpolo.org>
+
+2022-08-27  Luca Dariz  <luca@orpolo.org>
+
+	improve error message
+	* parser.y: add information about type names
+
+	Message-Id: <20220403150020.120799-3-luca@orpolo.org>
+
+2022-08-27  Luca Dariz  <luca@orpolo.org>
+
+	add separate port_size and mach_port_name_size definitions
+	* cpu.sym: retrieve size of vm_offset_t and mach_port_name_t from
+	  gnumach headers at compile type.
+	* global.{c,h}: add port size as a variable and initialize it to the
+	  port name size.
+	* lexxer.l: apply port or port name size to the corresponding types,
+	  instead of using the word size.
+	* parser.y: update port size if we're generating for kernel-space
+	  (server or client). Also re-initialize default port types to account
+	  for this change.
+	* type.c: use port size instead of word size in default port types and
+	  runtime checks.
+
+	There are many assumptions about mach_port_t:
+	 - on kernel side, its size is the same as a pointer. This allows to
+	   replace the port name with the address of the corresponding data
+	   structure during copyin in mach_msg()
+	 - in mig, this is also the "word size", which is derived from gnumach
+	   headers as the size of integer_t
+	 - its size is also the same as natural_t, so it's possible to model
+	   structures like mach_port_status_t as an array of integer_t in
+	   mig. This is convenient since arrays and structures can't have
+	   mixed types.
+	 - its size is always the same as the port name size
+
+	This patch does not change the current behaviour on 32-bit kernels,
+	but allows for some of these assumptions to be broken on 64-bit
+	kernels. This is needed to have 32-bit port names on 64-bit kernels
+	and be able to support a 32-bit userspace.  It still leaves the choice
+	for a 64-bit userspace, if all integer_t and natural_t are to be
+	extended to 64 bit.
+
+	However keeping 32-bit port names seems to be the right thing, based on
+	previous discussions [1], even for a 64-bit kernel.
+
+	The only assumption kept is that in kernel-space ports are always the
+	size of a pointer, as they refer to a data structure and not to a
+	specific port name.  To ensure this is true for various user/kernel
+	combinations, we dynamically change the port size if we're generating
+	code for kernel-space server or clients, and keep the size of a port the
+	same of a port name for user-space servers and clients.
+
+	[1] https://lists.gnu.org/archive/html/bug-hurd/2012-04/msg00000.html
+
+	Message-Id: <20220403150020.120799-2-luca@orpolo.org>
+
+2022-05-02  Guy-Fleury Iteriteka  <gfleury@disroot.org>
+
+	mig: remove local definition of 'vprintf'
+	autoconf consider that 'AC_FUNC_VPRINTF' is obsolescent.
+	see 'info autoconf AC_FUNC_VPRINTF'
+
+	* Makefile.am: remove 'vprint.c' on src files.
+	  configure.ac: remove 'AC_FUNC_VPRINTF' macro.
+	  vprint.c: delete file.
+	Message-Id: <Ym+H/OM0PnucKO4w@debian>
+
+2022-01-21  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Add _Static_assert when compiling server and user stubs.
+	This is only done when data is inlined with a concrete size. It
+	ensures the C and Mig types have the same size in the target arch.
+
+	Tested by building the hurd package. No assertions were triggered.
+
+	Message-Id: <YekIQaxvs+4FrHyw@viriathus>
+
+2022-01-16  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Also add const qualifiers on server side
+	Although in practice the buffers can be modified since they are from the
+	message, it leads to missing const where it would otherwise make sense.
+
+	Make dev_name_t also use const_dev_name_t
+	to avoid forcing the caller to respect the definite string size.
+
+2021-02-11  Paul Dufresne  <dufresnep@zoho.com>
+
+	Add noyywrap option
+	We do not actually use yywrap, and this allows to avoid requiring libflex,
+	making cross-compilations simpler.
+
+	* lexxer.l: Add noyywrap option.
+
+2020-11-30  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Make string_t always use const_string_t
+	This will allow to relieve constraints in callers, e.g. dir_lookup("") would
+	otherwise produce a warning with gcc-11 since char[1024] would mean that
+	dir_lookup would read all 1024 characters while it is not.
+
+	* utils.c (UserVarQualifier): Also use const_ qualifier when type is
+	string_t.
+	* tests/includes/types.h (const_string_t): New type.
+
 2020-06-18  Samuel Thibault  <samuel.thibault@ens-lyon.org>
 
 	cpu.sym: Add more C types

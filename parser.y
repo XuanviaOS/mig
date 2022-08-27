@@ -116,6 +116,7 @@
 
 #include <stdio.h>
 
+#include "cpu.h"
 #include "error.h"
 #include "lexxer.h"
 #include "global.h"
@@ -223,12 +224,18 @@ SubsystemMod		:	syKernelUser
     if (IsKernelUser)
 	warn("duplicate KernelUser keyword");
     IsKernelUser = TRUE;
+    port_size = vm_offset_size;
+    port_size_in_bits = vm_offset_size_in_bits;
+    init_type();
 }
 			|	syKernelServer
 {
     if (IsKernelServer)
 	warn("duplicate KernelServer keyword");
     IsKernelServer = TRUE;
+    port_size = vm_offset_size;
+    port_size_in_bits = vm_offset_size_in_bits;
+    init_type();
 }
 			;
 
@@ -519,8 +526,8 @@ IPCType			:	PrimIPCType
 	    $$.size = $1.size;
 	else
 	{
-	    error("sizes in IPCTypes (%d, %d) aren't equal",
-		  $1.size, $3.size);
+	    error("sizes in IPCTypes (%s %s %d, %s %s %d) aren't equal",
+		  $1.instr, $1.outstr, $1.size, $3.instr, $3.outstr, $3.size);
 	    $$.size = 0;
 	}
     }
