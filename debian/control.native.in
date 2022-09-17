@@ -1,6 +1,7 @@
 
 Package: mig
 Architecture: hurd-i386 hurd-amd64
+Multi-Arch: no
 Depends: ${misc:Depends}, ${mig:host}
 Description: GNU Mach Interface Generator
  This is the GNU distribution of the MIG, which is needed to compile
