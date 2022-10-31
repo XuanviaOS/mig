@@ -30,10 +30,10 @@ endef
 export TARGET_CPPFLAGS = $(CPPFLAGS)
 else
 CONFIGURE_OPTIONS = \
-	  --program-prefix=$(DEB_TARGET_GNU_CPU)-gnu-
+	  --program-prefix=$(DEB_TARGET_GNU_CPU)-gnu- \
 	  --build=$(DEB_BUILD_GNU_TYPE) \
 	  --host=$(DEB_HOST_GNU_TYPE) \
-	  --target=$(DEB_TARGET_GNU_CPU)-$(DEB_HOST_GNU_SYSTEM)
+	  --target=$(DEB_TARGET_GNU_TYPE)
 CROSSDEP=:$(DEB_TARGET_ARCH)
 ARCHS=$(DEB_TARGET_ARCH)
 # The cross compiler at this stage does not have these in its standard include
