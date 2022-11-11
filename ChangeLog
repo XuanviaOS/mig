@@ -1,3 +1,20 @@
+2022-11-05  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Add support to define structures in mig.
+	Basic syntax is presented below and allows users to define
+	nested structured types by using simpler or structure types as
+	members. Mig will use the C padding and alignment rules to produce
+	the same size as the corresponding C structures.
+
+	type timespec_t = struct {
+	  uint32_t tv_sec;
+	  uint32_t tv_nsec;
+	};
+
+	This allows us to build stubs that are more easily adaptable to other
+	architectures.
+	Message-Id: <Y2SjQSMOINY8I5Dy@viriathus>
+
 2022-08-27  Luca Dariz  <luca@orpolo.org>
 
 	fill msg size in the header for user stubs

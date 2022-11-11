@@ -106,16 +106,18 @@ extern int yydebug;
     syRAngle = 307,                /* syRAngle  */
     syLBrack = 308,                /* syLBrack  */
     syRBrack = 309,                /* syRBrack  */
-    syBar = 310,                   /* syBar  */
-    syError = 311,                 /* syError  */
-    syNumber = 312,                /* syNumber  */
-    sySymbolicType = 313,          /* sySymbolicType  */
-    syIdentifier = 314,            /* syIdentifier  */
-    syString = 315,                /* syString  */
-    syQString = 316,               /* syQString  */
-    syFileName = 317,              /* syFileName  */
-    syIPCFlag = 318,               /* syIPCFlag  */
-    syInTranPayload = 319          /* syInTranPayload  */
+    syLCBrack = 310,               /* syLCBrack  */
+    syRCBrack = 311,               /* syRCBrack  */
+    syBar = 312,                   /* syBar  */
+    syError = 313,                 /* syError  */
+    syNumber = 314,                /* syNumber  */
+    sySymbolicType = 315,          /* sySymbolicType  */
+    syIdentifier = 316,            /* syIdentifier  */
+    syString = 317,                /* syString  */
+    syQString = 318,               /* syQString  */
+    syFileName = 319,              /* syFileName  */
+    syIPCFlag = 320,               /* syIPCFlag  */
+    syInTranPayload = 321          /* syInTranPayload  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -176,22 +178,24 @@ extern int yydebug;
 #define syRAngle 307
 #define syLBrack 308
 #define syRBrack 309
-#define syBar 310
-#define syError 311
-#define syNumber 312
-#define sySymbolicType 313
-#define syIdentifier 314
-#define syString 315
-#define syQString 316
-#define syFileName 317
-#define syIPCFlag 318
-#define syInTranPayload 319
+#define syLCBrack 310
+#define syRCBrack 311
+#define syBar 312
+#define syError 313
+#define syNumber 314
+#define sySymbolicType 315
+#define syIdentifier 316
+#define syString 317
+#define syQString 318
+#define syFileName 319
+#define syIPCFlag 320
+#define syInTranPayload 321
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 138 "parser.y"
+#line 142 "parser.y"
 
     u_int number;
     identifier_t identifier;
@@ -206,12 +210,20 @@ union YYSTYPE
 	const_string_t outstr;
 	u_int size;		/* 0 means there is no default size */
     } symtype;
+    /* Holds information about a structure while parsing. */
+    struct
+    {
+        /* The required alignment (in bytes) so far. */
+        u_int type_alignment_in_bytes;
+        /* The size of the struct in bytes so far. */
+        u_int size_in_bytes;
+    } structured_type;
     routine_t *routine;
     arg_kind_t direction;
     argument_t *argument;
     ipc_flags_t flag;
 
-#line 215 "parser.h"
+#line 227 "parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
