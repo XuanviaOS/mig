@@ -1,3 +1,10 @@
+mig (1.8+git20221111-1) unstable; urgency=medium
+
+  * New upstream snapshot.
+    - Supports structures in mig types.
+
+ -- Samuel Thibault <sthibault@debian.org>  Fri, 11 Nov 2022 15:39:48 +0000
+
 mig (1.8+git20220827-2) unstable; urgency=medium
 
   * control: Explicit that the mig package is Multi-Arch: no, as installing it
