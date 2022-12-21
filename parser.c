@@ -828,15 +828,15 @@ static const yytype_int16 yyrline[] =
 {
        0,   172,   172,   173,   176,   177,   178,   179,   180,   181,
      182,   183,   184,   194,   196,   198,   199,   200,   201,   205,
-     218,   230,   231,   234,   243,   254,   257,   260,   277,   283,
-     291,   299,   307,   315,   323,   334,   335,   336,   339,   349,
-     359,   363,   365,   385,   400,   420,   435,   449,   458,   470,
-     472,   474,   476,   478,   480,   482,   484,   488,   501,   518,
-     524,   534,   535,   542,   551,   557,   561,   563,   587,   591,
-     593,   595,   600,   604,   608,   610,   615,   617,   619,   621,
-     623,   625,   630,   631,   634,   638,   642,   644,   649,   651,
-     658,   668,   669,   670,   671,   672,   673,   674,   675,   676,
-     677,   678,   681,   687,   692,   696,   700
+     219,   231,   232,   235,   243,   253,   256,   259,   276,   282,
+     290,   298,   306,   314,   322,   333,   334,   335,   338,   348,
+     358,   362,   364,   384,   399,   419,   434,   448,   457,   469,
+     471,   473,   475,   477,   479,   481,   483,   487,   500,   517,
+     523,   533,   534,   541,   550,   556,   560,   562,   586,   590,
+     592,   594,   599,   603,   607,   609,   614,   616,   618,   620,
+     622,   624,   629,   630,   633,   637,   641,   643,   648,   650,
+     657,   667,   668,   669,   670,   671,   672,   673,   674,   675,
+     676,   677,   680,   686,   691,   695,   699
 };
 #endif
 
@@ -1595,33 +1595,33 @@ yyreduce:
 	       IsKernelUser ? ", KernelUser" : "",
 	       IsKernelServer ? ", KernelServer" : "");
     }
+    init_type();
 }
-#line 1600 "parser.c"
+#line 1601 "parser.c"
     break;
 
   case 20: /* SubsystemStart: sySubsystem  */
-#line 219 "parser.y"
+#line 220 "parser.y"
 {
     if (SubsystemName != strNULL)
     {
 	warn("previous Subsystem decl (of %s) will be ignored", SubsystemName);
-	IsKernelUser = FALSE;
-	IsKernelServer = FALSE;
+	IsKernelUser = false;
+	IsKernelServer = false;
 	strfree((string_t) SubsystemName);
     }
 }
-#line 1614 "parser.c"
+#line 1615 "parser.c"
     break;
 
   case 23: /* SubsystemMod: syKernelUser  */
-#line 235 "parser.y"
+#line 236 "parser.y"
 {
     if (IsKernelUser)
 	warn("duplicate KernelUser keyword");
-    IsKernelUser = TRUE;
+    IsKernelUser = true;
     port_size = vm_offset_size;
     port_size_in_bits = vm_offset_size_in_bits;
-    init_type();
 }
 #line 1627 "parser.c"
     break;
@@ -1631,28 +1631,27 @@ yyreduce:
 {
     if (IsKernelServer)
 	warn("duplicate KernelServer keyword");
-    IsKernelServer = TRUE;
+    IsKernelServer = true;
     port_size = vm_offset_size;
     port_size_in_bits = vm_offset_size_in_bits;
-    init_type();
 }
-#line 1640 "parser.c"
+#line 1639 "parser.c"
     break;
 
   case 25: /* SubsystemName: syIdentifier  */
-#line 254 "parser.y"
+#line 253 "parser.y"
                                                 { SubsystemName = (yyvsp[0].identifier); }
-#line 1646 "parser.c"
+#line 1645 "parser.c"
     break;
 
   case 26: /* SubsystemBase: syNumber  */
-#line 257 "parser.y"
+#line 256 "parser.y"
                                                 { SubsystemBase = (yyvsp[0].number); }
-#line 1652 "parser.c"
+#line 1651 "parser.c"
     break;
 
   case 27: /* MsgOption: LookString syMsgOption syString  */
-#line 261 "parser.y"
+#line 260 "parser.y"
 {
     if (streql((yyvsp[0].string), "MACH_MSG_OPTION_NONE"))
     {
@@ -1667,71 +1666,71 @@ yyreduce:
 	    printf("MsgOption %s\n\n",(yyvsp[0].string));
     }
 }
-#line 1671 "parser.c"
+#line 1670 "parser.c"
     break;
 
   case 28: /* WaitTime: LookString syWaitTime syString  */
-#line 278 "parser.y"
+#line 277 "parser.y"
 {
     WaitTime = (yyvsp[0].string);
     if (BeVerbose)
 	printf("WaitTime %s\n\n", WaitTime);
 }
-#line 1681 "parser.c"
+#line 1680 "parser.c"
     break;
 
   case 29: /* WaitTime: syNoWaitTime  */
-#line 284 "parser.y"
+#line 283 "parser.y"
 {
     WaitTime = strNULL;
     if (BeVerbose)
 	printf("NoWaitTime\n\n");
 }
-#line 1691 "parser.c"
+#line 1690 "parser.c"
     break;
 
   case 30: /* Error: syErrorProc syIdentifier  */
-#line 292 "parser.y"
+#line 291 "parser.y"
 {
     ErrorProc = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("ErrorProc %s\n\n", ErrorProc);
 }
-#line 1701 "parser.c"
+#line 1700 "parser.c"
     break;
 
   case 31: /* ServerPrefix: syServerPrefix syIdentifier  */
-#line 300 "parser.y"
+#line 299 "parser.y"
 {
     ServerPrefix = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("ServerPrefix %s\n\n", ServerPrefix);
 }
-#line 1711 "parser.c"
+#line 1710 "parser.c"
     break;
 
   case 32: /* UserPrefix: syUserPrefix syIdentifier  */
-#line 308 "parser.y"
+#line 307 "parser.y"
 {
     UserPrefix = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("UserPrefix %s\n\n", UserPrefix);
 }
-#line 1721 "parser.c"
+#line 1720 "parser.c"
     break;
 
   case 33: /* ServerDemux: syServerDemux syIdentifier  */
-#line 316 "parser.y"
+#line 315 "parser.y"
 {
     ServerDemux = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("ServerDemux %s\n\n", ServerDemux);
 }
-#line 1731 "parser.c"
+#line 1730 "parser.c"
     break;
 
   case 34: /* Import: LookFileName ImportIndicant syFileName  */
-#line 324 "parser.y"
+#line 323 "parser.y"
 {
     statement_t *st = stAlloc();
     st->stKind = (yyvsp[-1].statement_kind);
@@ -1740,29 +1739,29 @@ yyreduce:
     if (BeVerbose)
 	printf("%s %s\n\n", import_name((yyvsp[-1].statement_kind)), (yyvsp[0].string));
 }
-#line 1744 "parser.c"
+#line 1743 "parser.c"
     break;
 
   case 35: /* ImportIndicant: syImport  */
-#line 334 "parser.y"
+#line 333 "parser.y"
                                                 { (yyval.statement_kind) = skImport; }
-#line 1750 "parser.c"
+#line 1749 "parser.c"
     break;
 
   case 36: /* ImportIndicant: syUImport  */
-#line 335 "parser.y"
+#line 334 "parser.y"
                                                 { (yyval.statement_kind) = skUImport; }
-#line 1756 "parser.c"
+#line 1755 "parser.c"
     break;
 
   case 37: /* ImportIndicant: sySImport  */
-#line 336 "parser.y"
+#line 335 "parser.y"
                                                 { (yyval.statement_kind) = skSImport; }
-#line 1762 "parser.c"
+#line 1761 "parser.c"
     break;
 
   case 38: /* RCSDecl: LookQString syRCSId syQString  */
-#line 340 "parser.y"
+#line 339 "parser.y"
 {
     if (RCSId != strNULL)
 	warn("previous RCS decl will be ignored");
@@ -1770,35 +1769,35 @@ yyreduce:
 	printf("RCSId %s\n\n", (yyvsp[0].string));
     RCSId = (yyvsp[0].string);
 }
-#line 1774 "parser.c"
+#line 1773 "parser.c"
     break;
 
   case 39: /* TypeDecl: syType NamedTypeSpec  */
-#line 350 "parser.y"
+#line 349 "parser.y"
 {
     identifier_t name = (yyvsp[0].type)->itName;
 
     if (itLookUp(name) != itNULL)
-	warn("overriding previous definition of %s", name);
+		error("overriding previous definition of %s", name);
     itInsert(name, (yyvsp[0].type));
 }
-#line 1786 "parser.c"
+#line 1785 "parser.c"
     break;
 
   case 40: /* NamedTypeSpec: syIdentifier syEqual TransTypeSpec  */
-#line 360 "parser.y"
+#line 359 "parser.y"
                                 { itTypeDecl((yyvsp[-2].identifier), (yyval.type) = (yyvsp[0].type)); }
-#line 1792 "parser.c"
+#line 1791 "parser.c"
     break;
 
   case 41: /* TransTypeSpec: TypeSpec  */
-#line 364 "parser.y"
+#line 363 "parser.y"
                                 { (yyval.type) = itResetType((yyvsp[0].type)); }
-#line 1798 "parser.c"
+#line 1797 "parser.c"
     break;
 
   case 42: /* TransTypeSpec: TransTypeSpec syInTran syColon syIdentifier syIdentifier syLParen syIdentifier syRParen  */
-#line 367 "parser.y"
+#line 366 "parser.y"
 {
     (yyval.type) = (yyvsp[-7].type);
 
@@ -1817,11 +1816,11 @@ yyreduce:
 	     (yyval.type)->itServerType, (yyvsp[-1].identifier));
     (yyval.type)->itServerType = (yyvsp[-1].identifier);
 }
-#line 1821 "parser.c"
+#line 1820 "parser.c"
     break;
 
   case 43: /* TransTypeSpec: TransTypeSpec syInTranPayload syColon syIdentifier syIdentifier  */
-#line 387 "parser.y"
+#line 386 "parser.y"
 {
     (yyval.type) = (yyvsp[-4].type);
 
@@ -1835,11 +1834,11 @@ yyreduce:
 	     (yyval.type)->itInTransPayload, (yyvsp[0].identifier));
     (yyval.type)->itInTransPayload = (yyvsp[0].identifier);
 }
-#line 1839 "parser.c"
+#line 1838 "parser.c"
     break;
 
   case 44: /* TransTypeSpec: TransTypeSpec syOutTran syColon syIdentifier syIdentifier syLParen syIdentifier syRParen  */
-#line 402 "parser.y"
+#line 401 "parser.y"
 {
     (yyval.type) = (yyvsp[-7].type);
 
@@ -1858,11 +1857,11 @@ yyreduce:
 	     (yyval.type)->itTransType, (yyvsp[-1].identifier));
     (yyval.type)->itTransType = (yyvsp[-1].identifier);
 }
-#line 1862 "parser.c"
+#line 1861 "parser.c"
     break;
 
   case 45: /* TransTypeSpec: TransTypeSpec syDestructor syColon syIdentifier syLParen syIdentifier syRParen  */
-#line 422 "parser.y"
+#line 421 "parser.y"
 {
     (yyval.type) = (yyvsp[-6].type);
 
@@ -1876,11 +1875,11 @@ yyreduce:
 	     (yyval.type)->itTransType, (yyvsp[-1].identifier));
     (yyval.type)->itTransType = (yyvsp[-1].identifier);
 }
-#line 1880 "parser.c"
+#line 1879 "parser.c"
     break;
 
   case 46: /* TransTypeSpec: TransTypeSpec syCType syColon syIdentifier  */
-#line 436 "parser.y"
+#line 435 "parser.y"
 {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1894,11 +1893,11 @@ yyreduce:
 	     (yyval.type)->itServerType, (yyvsp[0].identifier));
     (yyval.type)->itServerType = (yyvsp[0].identifier);
 }
-#line 1898 "parser.c"
+#line 1897 "parser.c"
     break;
 
   case 47: /* TransTypeSpec: TransTypeSpec syCUserType syColon syIdentifier  */
-#line 450 "parser.y"
+#line 449 "parser.y"
 {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1907,11 +1906,11 @@ yyreduce:
 	     (yyval.type)->itUserType, (yyvsp[0].identifier));
     (yyval.type)->itUserType = (yyvsp[0].identifier);
 }
-#line 1911 "parser.c"
+#line 1910 "parser.c"
     break;
 
   case 48: /* TransTypeSpec: TransTypeSpec syCServerType syColon syIdentifier  */
-#line 460 "parser.y"
+#line 459 "parser.y"
 {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1920,59 +1919,59 @@ yyreduce:
 	     (yyval.type)->itServerType, (yyvsp[0].identifier));
     (yyval.type)->itServerType = (yyvsp[0].identifier);
 }
-#line 1924 "parser.c"
+#line 1923 "parser.c"
     break;
 
   case 49: /* TypeSpec: BasicTypeSpec  */
-#line 471 "parser.y"
+#line 470 "parser.y"
                                 { (yyval.type) = (yyvsp[0].type); }
-#line 1930 "parser.c"
+#line 1929 "parser.c"
     break;
 
   case 50: /* TypeSpec: PrevTypeSpec  */
-#line 473 "parser.y"
+#line 472 "parser.y"
                                 { (yyval.type) = (yyvsp[0].type); }
-#line 1936 "parser.c"
+#line 1935 "parser.c"
     break;
 
   case 51: /* TypeSpec: VarArrayHead TypeSpec  */
-#line 475 "parser.y"
+#line 474 "parser.y"
                                 { (yyval.type) = itVarArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
-#line 1942 "parser.c"
+#line 1941 "parser.c"
     break;
 
   case 52: /* TypeSpec: ArrayHead TypeSpec  */
-#line 477 "parser.y"
+#line 476 "parser.y"
                                 { (yyval.type) = itArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
-#line 1948 "parser.c"
+#line 1947 "parser.c"
     break;
 
   case 53: /* TypeSpec: syCaret TypeSpec  */
-#line 479 "parser.y"
+#line 478 "parser.y"
                                 { (yyval.type) = itPtrDecl((yyvsp[0].type)); }
-#line 1954 "parser.c"
+#line 1953 "parser.c"
     break;
 
   case 54: /* TypeSpec: StructHead TypeSpec  */
-#line 481 "parser.y"
+#line 480 "parser.y"
                                 { (yyval.type) = itStructArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
-#line 1960 "parser.c"
+#line 1959 "parser.c"
     break;
 
   case 55: /* TypeSpec: syStruct syLCBrack StructList syRCBrack  */
-#line 483 "parser.y"
+#line 482 "parser.y"
                                 { (yyval.type) = itStructDecl((yyvsp[-1].structured_type).size_in_bytes, (yyvsp[-1].structured_type).type_alignment_in_bytes); }
-#line 1966 "parser.c"
+#line 1965 "parser.c"
     break;
 
   case 56: /* TypeSpec: CStringSpec  */
-#line 485 "parser.y"
+#line 484 "parser.y"
                                 { (yyval.type) = (yyvsp[0].type); }
-#line 1972 "parser.c"
+#line 1971 "parser.c"
     break;
 
   case 57: /* StructList: syIdentifier syIdentifier sySemi  */
-#line 489 "parser.y"
+#line 488 "parser.y"
 {
     ipc_type_t *t = itPrevDecl((yyvsp[-2].identifier));
     if (!t) {
@@ -1985,11 +1984,11 @@ yyreduce:
     (yyval.structured_type).type_alignment_in_bytes = t->itAlignment;
     (yyval.structured_type).size_in_bytes = t->itTypeSize;
 }
-#line 1989 "parser.c"
+#line 1988 "parser.c"
     break;
 
   case 58: /* StructList: StructList syIdentifier syIdentifier sySemi  */
-#line 502 "parser.y"
+#line 501 "parser.y"
 {
     ipc_type_t *t = itPrevDecl((yyvsp[-2].identifier));
     if (!t) {
@@ -2004,81 +2003,81 @@ yyreduce:
         padding_bytes = t->itAlignment - ((yyvsp[-3].structured_type).size_in_bytes % t->itAlignment);
     (yyval.structured_type).size_in_bytes = (yyvsp[-3].structured_type).size_in_bytes + padding_bytes + t->itTypeSize;
 }
-#line 2008 "parser.c"
+#line 2007 "parser.c"
     break;
 
   case 59: /* BasicTypeSpec: IPCType  */
-#line 519 "parser.y"
+#line 518 "parser.y"
 {
     (yyval.type) = itShortDecl((yyvsp[0].symtype).innumber, (yyvsp[0].symtype).instr,
 		     (yyvsp[0].symtype).outnumber, (yyvsp[0].symtype).outstr,
 		     (yyvsp[0].symtype).size);
 }
-#line 2018 "parser.c"
+#line 2017 "parser.c"
     break;
 
   case 60: /* BasicTypeSpec: syLParen IPCType syComma IntExp IPCFlags syRParen  */
-#line 526 "parser.y"
+#line 525 "parser.y"
 {
     (yyval.type) = itLongDecl((yyvsp[-4].symtype).innumber, (yyvsp[-4].symtype).instr,
 		    (yyvsp[-4].symtype).outnumber, (yyvsp[-4].symtype).outstr,
 		    (yyvsp[-4].symtype).size, (yyvsp[-2].number), (yyvsp[-1].flag));
 }
-#line 2028 "parser.c"
+#line 2027 "parser.c"
     break;
 
   case 61: /* IPCFlags: %empty  */
-#line 534 "parser.y"
+#line 533 "parser.y"
                                 { (yyval.flag) = flNone; }
-#line 2034 "parser.c"
+#line 2033 "parser.c"
     break;
 
   case 62: /* IPCFlags: IPCFlags syComma syIPCFlag  */
-#line 536 "parser.y"
+#line 535 "parser.y"
 {
     if ((yyvsp[-2].flag) & (yyvsp[0].flag))
 	warn("redundant IPC flag ignored");
     else
 	(yyval.flag) = (yyvsp[-2].flag) | (yyvsp[0].flag);
 }
-#line 2045 "parser.c"
+#line 2044 "parser.c"
     break;
 
   case 63: /* IPCFlags: IPCFlags syComma syIPCFlag syLBrack syRBrack  */
-#line 543 "parser.y"
+#line 542 "parser.y"
 {
     if ((yyvsp[-2].flag) != flDealloc)
 	warn("only Dealloc is variable");
     else
 	(yyval.flag) = (yyvsp[-4].flag) | flMaybeDealloc;
 }
-#line 2056 "parser.c"
+#line 2055 "parser.c"
     break;
 
   case 64: /* PrimIPCType: syNumber  */
-#line 552 "parser.y"
+#line 551 "parser.y"
 {
     (yyval.symtype).innumber = (yyval.symtype).outnumber = (yyvsp[0].number);
     (yyval.symtype).instr = (yyval.symtype).outstr = strNULL;
     (yyval.symtype).size = 0;
 }
-#line 2066 "parser.c"
+#line 2065 "parser.c"
     break;
 
   case 65: /* PrimIPCType: sySymbolicType  */
-#line 558 "parser.y"
+#line 557 "parser.y"
                                 { (yyval.symtype) = (yyvsp[0].symtype); }
-#line 2072 "parser.c"
+#line 2071 "parser.c"
     break;
 
   case 66: /* IPCType: PrimIPCType  */
-#line 562 "parser.y"
+#line 561 "parser.y"
                                 { (yyval.symtype) = (yyvsp[0].symtype); }
-#line 2078 "parser.c"
+#line 2077 "parser.c"
     break;
 
   case 67: /* IPCType: PrimIPCType syBar PrimIPCType  */
-#line 564 "parser.y"
+#line 563 "parser.y"
 {
     if ((yyvsp[-2].symtype).size != (yyvsp[0].symtype).size)
     {
@@ -2100,146 +2099,146 @@ yyreduce:
     (yyval.symtype).outnumber = (yyvsp[0].symtype).outnumber;
     (yyval.symtype).outstr = (yyvsp[0].symtype).outstr;
 }
-#line 2104 "parser.c"
+#line 2103 "parser.c"
     break;
 
   case 68: /* PrevTypeSpec: syIdentifier  */
-#line 588 "parser.y"
+#line 587 "parser.y"
                                 { (yyval.type) = itPrevDecl((yyvsp[0].identifier)); }
-#line 2110 "parser.c"
+#line 2109 "parser.c"
     break;
 
   case 69: /* VarArrayHead: syArray syLBrack syRBrack syOf  */
-#line 592 "parser.y"
+#line 591 "parser.y"
                                 { (yyval.number) = 0; }
-#line 2116 "parser.c"
+#line 2115 "parser.c"
     break;
 
   case 70: /* VarArrayHead: syArray syLBrack syStar syRBrack syOf  */
-#line 594 "parser.y"
+#line 593 "parser.y"
                                 { (yyval.number) = 0; }
-#line 2122 "parser.c"
+#line 2121 "parser.c"
     break;
 
   case 71: /* VarArrayHead: syArray syLBrack syStar syColon IntExp syRBrack syOf  */
-#line 597 "parser.y"
+#line 596 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number); }
-#line 2128 "parser.c"
+#line 2127 "parser.c"
     break;
 
   case 72: /* ArrayHead: syArray syLBrack IntExp syRBrack syOf  */
-#line 601 "parser.y"
+#line 600 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number); }
-#line 2134 "parser.c"
+#line 2133 "parser.c"
     break;
 
   case 73: /* StructHead: syStruct syLBrack IntExp syRBrack syOf  */
-#line 605 "parser.y"
+#line 604 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number); }
-#line 2140 "parser.c"
+#line 2139 "parser.c"
     break;
 
   case 74: /* CStringSpec: syCString syLBrack IntExp syRBrack  */
-#line 609 "parser.y"
-                                { (yyval.type) = itCStringDecl((yyvsp[-1].number), FALSE); }
-#line 2146 "parser.c"
+#line 608 "parser.y"
+                                { (yyval.type) = itCStringDecl((yyvsp[-1].number), false); }
+#line 2145 "parser.c"
     break;
 
   case 75: /* CStringSpec: syCString syLBrack syStar syColon IntExp syRBrack  */
-#line 612 "parser.y"
-                                { (yyval.type) = itCStringDecl((yyvsp[-1].number), TRUE); }
-#line 2152 "parser.c"
+#line 611 "parser.y"
+                                { (yyval.type) = itCStringDecl((yyvsp[-1].number), true); }
+#line 2151 "parser.c"
     break;
 
   case 76: /* IntExp: IntExp syPlus IntExp  */
-#line 616 "parser.y"
+#line 615 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) + (yyvsp[0].number);	}
-#line 2158 "parser.c"
+#line 2157 "parser.c"
     break;
 
   case 77: /* IntExp: IntExp syMinus IntExp  */
-#line 618 "parser.y"
+#line 617 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) - (yyvsp[0].number);	}
-#line 2164 "parser.c"
+#line 2163 "parser.c"
     break;
 
   case 78: /* IntExp: IntExp syStar IntExp  */
-#line 620 "parser.y"
+#line 619 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) * (yyvsp[0].number);	}
-#line 2170 "parser.c"
+#line 2169 "parser.c"
     break;
 
   case 79: /* IntExp: IntExp syDiv IntExp  */
-#line 622 "parser.y"
+#line 621 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) / (yyvsp[0].number);	}
-#line 2176 "parser.c"
+#line 2175 "parser.c"
     break;
 
   case 80: /* IntExp: syNumber  */
-#line 624 "parser.y"
+#line 623 "parser.y"
                                 { (yyval.number) = (yyvsp[0].number);	}
-#line 2182 "parser.c"
+#line 2181 "parser.c"
     break;
 
   case 81: /* IntExp: syLParen IntExp syRParen  */
-#line 626 "parser.y"
+#line 625 "parser.y"
                                 { (yyval.number) = (yyvsp[-1].number);	}
-#line 2188 "parser.c"
+#line 2187 "parser.c"
     break;
 
   case 82: /* RoutineDecl: Routine  */
-#line 630 "parser.y"
+#line 629 "parser.y"
                                                         { (yyval.routine) = (yyvsp[0].routine); }
-#line 2194 "parser.c"
+#line 2193 "parser.c"
     break;
 
   case 83: /* RoutineDecl: SimpleRoutine  */
-#line 631 "parser.y"
+#line 630 "parser.y"
                                                         { (yyval.routine) = (yyvsp[0].routine); }
-#line 2200 "parser.c"
+#line 2199 "parser.c"
     break;
 
   case 84: /* Routine: syRoutine syIdentifier Arguments  */
-#line 635 "parser.y"
+#line 634 "parser.y"
                                 { (yyval.routine) = rtMakeRoutine((yyvsp[-1].identifier), (yyvsp[0].argument)); }
-#line 2206 "parser.c"
+#line 2205 "parser.c"
     break;
 
   case 85: /* SimpleRoutine: sySimpleRoutine syIdentifier Arguments  */
-#line 639 "parser.y"
+#line 638 "parser.y"
                                 { (yyval.routine) = rtMakeSimpleRoutine((yyvsp[-1].identifier), (yyvsp[0].argument)); }
-#line 2212 "parser.c"
+#line 2211 "parser.c"
     break;
 
   case 86: /* Arguments: syLParen syRParen  */
-#line 643 "parser.y"
+#line 642 "parser.y"
                                 { (yyval.argument) = argNULL; }
-#line 2218 "parser.c"
+#line 2217 "parser.c"
     break;
 
   case 87: /* Arguments: syLParen ArgumentList syRParen  */
-#line 645 "parser.y"
+#line 644 "parser.y"
                                 { (yyval.argument) = (yyvsp[-1].argument); }
-#line 2224 "parser.c"
+#line 2223 "parser.c"
     break;
 
   case 88: /* ArgumentList: Argument  */
-#line 650 "parser.y"
+#line 649 "parser.y"
                                 { (yyval.argument) = (yyvsp[0].argument); }
-#line 2230 "parser.c"
+#line 2229 "parser.c"
     break;
 
   case 89: /* ArgumentList: Argument sySemi ArgumentList  */
-#line 652 "parser.y"
+#line 651 "parser.y"
 {
     (yyval.argument) = (yyvsp[-2].argument);
     (yyval.argument)->argNext = (yyvsp[0].argument);
 }
-#line 2239 "parser.c"
+#line 2238 "parser.c"
     break;
 
   case 90: /* Argument: Direction syIdentifier syColon ArgumentType IPCFlags  */
-#line 659 "parser.y"
+#line 658 "parser.y"
 {
     (yyval.argument) = argAlloc();
     (yyval.argument)->argKind = (yyvsp[-4].direction);
@@ -2247,111 +2246,111 @@ yyreduce:
     (yyval.argument)->argType = (yyvsp[-1].type);
     (yyval.argument)->argFlags = (yyvsp[0].flag);
 }
-#line 2251 "parser.c"
+#line 2250 "parser.c"
     break;
 
   case 91: /* Direction: %empty  */
-#line 668 "parser.y"
+#line 667 "parser.y"
                                                 { (yyval.direction) = akNone; }
-#line 2257 "parser.c"
+#line 2256 "parser.c"
     break;
 
   case 92: /* Direction: syIn  */
-#line 669 "parser.y"
+#line 668 "parser.y"
                                                 { (yyval.direction) = akIn; }
-#line 2263 "parser.c"
+#line 2262 "parser.c"
     break;
 
   case 93: /* Direction: syOut  */
-#line 670 "parser.y"
+#line 669 "parser.y"
                                                 { (yyval.direction) = akOut; }
-#line 2269 "parser.c"
+#line 2268 "parser.c"
     break;
 
   case 94: /* Direction: syInOut  */
-#line 671 "parser.y"
+#line 670 "parser.y"
                                                 { (yyval.direction) = akInOut; }
-#line 2275 "parser.c"
+#line 2274 "parser.c"
     break;
 
   case 95: /* Direction: syRequestPort  */
-#line 672 "parser.y"
+#line 671 "parser.y"
                                                 { (yyval.direction) = akRequestPort; }
-#line 2281 "parser.c"
+#line 2280 "parser.c"
     break;
 
   case 96: /* Direction: syReplyPort  */
-#line 673 "parser.y"
+#line 672 "parser.y"
                                                 { (yyval.direction) = akReplyPort; }
-#line 2287 "parser.c"
+#line 2286 "parser.c"
     break;
 
   case 97: /* Direction: sySReplyPort  */
-#line 674 "parser.y"
+#line 673 "parser.y"
                                                 { (yyval.direction) = akSReplyPort; }
-#line 2293 "parser.c"
+#line 2292 "parser.c"
     break;
 
   case 98: /* Direction: syUReplyPort  */
-#line 675 "parser.y"
+#line 674 "parser.y"
                                                 { (yyval.direction) = akUReplyPort; }
-#line 2299 "parser.c"
+#line 2298 "parser.c"
     break;
 
   case 99: /* Direction: syWaitTime  */
-#line 676 "parser.y"
+#line 675 "parser.y"
                                                 { (yyval.direction) = akWaitTime; }
-#line 2305 "parser.c"
+#line 2304 "parser.c"
     break;
 
   case 100: /* Direction: syMsgOption  */
-#line 677 "parser.y"
+#line 676 "parser.y"
                                                 { (yyval.direction) = akMsgOption; }
-#line 2311 "parser.c"
+#line 2310 "parser.c"
     break;
 
   case 101: /* Direction: syMsgSeqno  */
-#line 678 "parser.y"
+#line 677 "parser.y"
                                                 { (yyval.direction) = akMsgSeqno; }
-#line 2317 "parser.c"
+#line 2316 "parser.c"
     break;
 
   case 102: /* ArgumentType: syIdentifier  */
-#line 682 "parser.y"
+#line 681 "parser.y"
 {
     (yyval.type) = itLookUp((yyvsp[0].identifier));
     if ((yyval.type) == itNULL)
 	error("type '%s' not defined", (yyvsp[0].identifier));
 }
-#line 2327 "parser.c"
+#line 2326 "parser.c"
     break;
 
   case 103: /* ArgumentType: NamedTypeSpec  */
-#line 688 "parser.y"
+#line 687 "parser.y"
                                 { (yyval.type) = (yyvsp[0].type); }
-#line 2333 "parser.c"
+#line 2332 "parser.c"
     break;
 
   case 104: /* LookString: %empty  */
-#line 692 "parser.y"
+#line 691 "parser.y"
                                 { LookString(); }
-#line 2339 "parser.c"
+#line 2338 "parser.c"
     break;
 
   case 105: /* LookFileName: %empty  */
-#line 696 "parser.y"
+#line 695 "parser.y"
                                 { LookFileName(); }
-#line 2345 "parser.c"
+#line 2344 "parser.c"
     break;
 
   case 106: /* LookQString: %empty  */
-#line 700 "parser.y"
+#line 699 "parser.y"
                                 { LookQString(); }
-#line 2351 "parser.c"
+#line 2350 "parser.c"
     break;
 
 
-#line 2355 "parser.c"
+#line 2354 "parser.c"
 
       default: break;
     }
@@ -2544,7 +2543,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 703 "parser.y"
+#line 702 "parser.y"
 
 
 static const char *
