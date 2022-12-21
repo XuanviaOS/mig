@@ -1,3 +1,10 @@
+mig (1.8+git20221221-1) unstable; urgency=medium
+
+  * New upstream snapshot.
+    - Provides intptr_t and uintptr_t as default types.
+
+ -- Samuel Thibault <sthibault@debian.org>  Wed, 21 Dec 2022 12:47:33 +0100
+
 mig (1.8+git20221111-1) unstable; urgency=medium
 
   * New upstream snapshot.
