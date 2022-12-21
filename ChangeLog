@@ -1,3 +1,40 @@
+2022-12-21  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Fix make check
+	c7654756ee19 ("Provide intptr_t and uintptr_t as default types") added
+	intptr_t and uintptr_t, but missed updating the testsuite.
+
+	Fix make dist
+	7063f0aefd8a ("mig: replace boolean.h with stdbool.h") dropped
+	boolean.h, but missed dropping its installation.
+
+2022-12-21  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Provide intptr_t and uintptr_t as default types
+	Message-Id: <Y6CAwaY0IRqihOjU@mars>
+
+2022-12-18  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Generate cpu.h with -ffreestanding
+	During a system bootstrap, it is preferable that we don't require a full
+	hosted environment. For all other cases, we also do not need libc since
+	mach headers are self contained.
+	Message-Id: <Y5+WXzOwGkyvcDI0@mars>
+
+2022-11-25  Flavio Cruz  <flaviocruz@gmail.com>
+
+	mig: replace boolean.h with stdbool.h
+	Message-Id: <Y3/Z1CGL8D4OwT66@viriathus>
+
+2022-11-15  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Initialize basic types once and print errors for duplicate definitions
+	For kernel server or user subsystems we would initialize basic types
+	twice, once in main() and again for the subsystem declaration. Instead,
+	initialize basic types when the subsystem is declared and then throw
+	errors when types are defined multiple times.
+	Message-Id: <Y3HUt/YAKaqMMTi3@viriathus>
+
 2022-11-05  Flavio Cruz  <flaviocruz@gmail.com>
 
 	Add support to define structures in mig.
