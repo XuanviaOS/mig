@@ -1,8 +1,8 @@
-mig (1.8+git20221221-2) UNRELEASED; urgency=medium
+mig (1.8+git20221221-2) unstable; urgency=medium
 
   * rules: Enable cross-build for pure cross-builds only.
 
- -- Samuel Thibault <sthibault@debian.org>  Mon, 30 Jan 2023 22:42:52 +0100
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 30 Jan 2023 23:25:09 +0100
 
 mig (1.8+git20221221-1) unstable; urgency=medium
 
