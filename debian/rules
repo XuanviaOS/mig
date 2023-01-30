@@ -19,7 +19,7 @@ NATIVE_ARCHS=hurd-i386 hurd-amd64
 
 export TARGET_CFLAGS = $(CFLAGS)
 
-ifeq ($(DEB_HOST_GNU_CPU),$(DEB_TARGET_GNU_CPU))
+ifeq ($(DEB_HOST_ARCH),$(DEB_TARGET_ARCH))
 # CPU compatibility is enough to cross-build trivially
 CONFIGURE_OPTIONS = \
 	  --program-prefix=$(DEB_TARGET_GNU_CPU)-gnu-
