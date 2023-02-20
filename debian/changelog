@@ -1,3 +1,10 @@
+mig (1.8+git20221221-3) unstable; urgency=medium
+
+  * patches/memcpy: Memcpy fixes.
+  * patches/git-no-msg_type: Avoid including msg_type.h.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 20 Feb 2023 22:38:59 +0000
+
 mig (1.8+git20221221-2) unstable; urgency=medium
 
   * rules: Enable cross-build for pure cross-builds only.
