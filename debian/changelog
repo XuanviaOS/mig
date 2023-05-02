@@ -1,3 +1,11 @@
+mig (1.8+git20230502-1) unstable; urgency=medium
+
+  * New upstream snapshot.
+    - patches/memcpy: Upstreamed.
+    - patches/git-no-msg_type: Upstreamed.
+
+ -- Samuel Thibault <sthibault@debian.org>  Tue, 02 May 2023 20:59:31 +0000
+
 mig (1.8+git20221221-3) unstable; urgency=medium
 
   * patches/memcpy: Memcpy fixes.
