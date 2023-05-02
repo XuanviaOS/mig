@@ -89,7 +89,6 @@ WriteIncludes(FILE *file)
     fprintf(file, "#include <mach/mach_types.h>\n");
     fprintf(file, "#include <mach/mig_errors.h>\n");
     fprintf(file, "#include <mach/mig_support.h>\n");
-    fprintf(file, "#include <mach/msg_type.h>\n");
     if (IsKernelUser)
 	fprintf(file, "#include <kern/ipc_mig.h>\n");
     fprintf(file, "#include <stdint.h>\n");
@@ -378,7 +377,7 @@ WritePackArgType(FILE *file, const argument_t *arg)
 {
     WritePackMsgType(file, arg->argType,
 		     arg->argType->itIndefinite ? d_NO : arg->argDeallocate,
-		     arg->argLongForm, TRUE,
+		     arg->argLongForm, true,
 		     "InP->%s", "%s", arg->argTTName);
     fprintf(file, "\n");
 }
@@ -455,7 +454,7 @@ WritePackArgValue(FILE *file, const argument_t *arg)
 	    else
 		WriteMsgError(file, arg->argRoutine, "MIG_ARRAY_TOO_LARGE");
 
-	    fprintf(file, "\t}\n\telse {\n");
+	    fprintf(file, "\t}\n\telse if (%s%s) {\n", countRef, count->argVarName);
 
 	    fprintf(file, "\t\tmemcpy(InP->%s, %s%s, ", arg->argMsgField,
 		ref, arg->argVarName);
@@ -507,7 +506,7 @@ WriteArgSize(FILE *file, const argument_t *arg)
 	fprintf(file, "(InP->%s%s.msgt_inline) ? ",
 		arg->argTTName, arg->argLongForm ? ".msgtl_header" : "");
     }
-    if (bsize % word_size != 0)
+    if (bsize % complex_alignof != 0)
 	fprintf(file, "(");
 
     if (bsize > 1)
@@ -523,11 +522,11 @@ WriteArgSize(FILE *file, const argument_t *arg)
 		count->argVarName);
 
     /*
-     * If the base type size is not a multiple of word_size,
+     * If the base type size is not a multiple of complex_alignof,
      * we have to round up.
      */
-    if (bsize % word_size != 0)
-	fprintf(file, " + %d) & ~%d", word_size - 1, word_size - 1);
+    if (bsize % complex_alignof != 0)
+	fprintf(file, " + %d) & ~%d", complex_alignof - 1, complex_alignof - 1);
 
     if (ptype->itIndefinite) {
 	fprintf(file, " : sizeof(%s *)",
@@ -831,7 +830,7 @@ WriteCheckArgSize(FILE *file, const argument_t *arg)
 		arg->argTTName, arg->argLongForm ? ".msgtl_header" : "");
     }
 
-    if (btype->itTypeSize % word_size != 0)
+    if (btype->itTypeSize % complex_alignof != 0)
 	fprintf(file, "(");
 
     if (multiplier > 1)
@@ -839,10 +838,10 @@ WriteCheckArgSize(FILE *file, const argument_t *arg)
 
     fprintf(file, "OutP->%s", count->argMsgField);
 
-    /* If the base type size of the data field isn`t a multiple of word_size,
+    /* If the base type size of the data field isn`t a multiple of complex_alignof,
        we have to round up. */
-    if (btype->itTypeSize % word_size != 0)
-	fprintf(file, " + %d) & ~%d", word_size - 1, word_size - 1);
+    if (btype->itTypeSize % complex_alignof != 0)
+	fprintf(file, " + %d) & ~%d", complex_alignof - 1, complex_alignof - 1);
 
     if (ptype->itIndefinite)
 	fprintf(file, " : sizeof(%s *)", FetchUserType(btype));
@@ -874,11 +873,11 @@ WriteCheckMsgSize(FILE *file, const argument_t *arg)
 	   then we must check for exact msg-size and we don't need
 	   to update msgh_size. */
 
-	boolean_t LastVarArg = arg->argReplyPos+1 == rt->rtNumReplyVar;
+	bool LastVarArg = arg->argReplyPos+1 == rt->rtNumReplyVar;
 
 	/* calculate the actual size in bytes of the data field.  note
-	   that this quantity must be a multiple of word_size.  hence, if
-	   the base type size isn't a multiple of word_size, we have to
+	   that this quantity must be a multiple of complex_alignof.  hence, if
+	   the base type size isn't a multiple of complex_alignof, we have to
 	   round up.  note also that btype->itNumber must
 	   divide btype->itTypeSize (see itCalculateSizeInfo). */
 
@@ -968,7 +967,7 @@ WriteExtractArgValue(FILE *file, const argument_t *arg)
 		fprintf(file, "%d * ", btype->itTypeSize/btype->itNumber);
 	    fprintf(file, "OutP->%s);\n", count->argMsgField);
 	    fprintf(file, "\t}\n");
-	    fprintf(file, "\telse {\n");
+	    fprintf(file, "\telse if (OutP->%s) {\n", count->argMsgField);
 
 	    fprintf(file, "\t    memcpy(%s%s, OutP->%s, ", ref, arg->argVarName,
 		    arg->argMsgField);
@@ -1001,7 +1000,8 @@ WriteExtractArgValue(FILE *file, const argument_t *arg)
 	     * fill user`s area as much as possible.  Return the correct
 	     * number of elements.
 	     */
-	    fprintf(file, "\t\tmemcpy(%s%s, OutP->%s, ", ref, arg->argVarName,
+	    fprintf(file, "\t\tif (%s%s)\n", countRef, count->argVarName);
+	    fprintf(file, "\t\t\tmemcpy(%s%s, OutP->%s, ", ref, arg->argVarName,
 		    arg->argMsgField);
 	    if (btype->itTypeSize > 1)
 		fprintf(file, "%d * ", btype->itTypeSize);
@@ -1015,7 +1015,7 @@ WriteExtractArgValue(FILE *file, const argument_t *arg)
 	    fprintf(file, ";\n");
 	    WriteMsgError(file,arg->argRoutine, "MIG_ARRAY_TOO_LARGE");
 
-	    fprintf(file, "\t}\n\telse {\n");
+	    fprintf(file, "\t}\n\telse if (OutP->%s) {\n", count->argMsgField);
 
 	    fprintf(file, "\t\tmemcpy(%s%s, OutP->%s, ", ref, arg->argVarName,
 		    arg->argMsgField);
@@ -1126,7 +1126,7 @@ WriteReturnValue(FILE *file, const routine_t *rt)
 /*************************************************************
  *  Writes the elements of the message type declaration: the
  *  msg_type structure, the argument itself and any padding
- *  that is required to make the argument a multiple of word_size bytes.
+ *  that is required to make the argument a multiple of complex_alignof bytes.
  *  Called by WriteRoutine for all the arguments in the request
  *  message first and then the reply message.
  *************************************************************/

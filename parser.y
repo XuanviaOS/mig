@@ -212,6 +212,11 @@ Subsystem		:	SubsystemStart SubsystemMods
 	       IsKernelUser ? ", KernelUser" : "",
 	       IsKernelServer ? ", KernelServer" : "");
     }
+    if (IsKernelUser || IsKernelServer) {
+        port_size = vm_offset_size;
+        port_size_in_bits = vm_offset_size_in_bits;
+    }
+    init_type();
 }
 			;
 
@@ -220,8 +225,8 @@ SubsystemStart		:	sySubsystem
     if (SubsystemName != strNULL)
     {
 	warn("previous Subsystem decl (of %s) will be ignored", SubsystemName);
-	IsKernelUser = FALSE;
-	IsKernelServer = FALSE;
+	IsKernelUser = false;
+	IsKernelServer = false;
 	strfree((string_t) SubsystemName);
     }
 }
@@ -235,19 +240,13 @@ SubsystemMod		:	syKernelUser
 {
     if (IsKernelUser)
 	warn("duplicate KernelUser keyword");
-    IsKernelUser = TRUE;
-    port_size = vm_offset_size;
-    port_size_in_bits = vm_offset_size_in_bits;
-    init_type();
+    IsKernelUser = true;
 }
 			|	syKernelServer
 {
     if (IsKernelServer)
 	warn("duplicate KernelServer keyword");
-    IsKernelServer = TRUE;
-    port_size = vm_offset_size;
-    port_size_in_bits = vm_offset_size_in_bits;
-    init_type();
+    IsKernelServer = true;
 }
 			;
 
@@ -351,7 +350,7 @@ TypeDecl		:	syType NamedTypeSpec
     identifier_t name = $2->itName;
 
     if (itLookUp(name) != itNULL)
-	warn("overriding previous definition of %s", name);
+		error("overriding previous definition of %s", name);
     itInsert(name, $2);
 }
 			;
@@ -606,10 +605,10 @@ StructHead		:	syStruct syLBrack IntExp syRBrack syOf
 			;
 
 CStringSpec		:	syCString syLBrack IntExp syRBrack
-				{ $$ = itCStringDecl($3, FALSE); }
+				{ $$ = itCStringDecl($3, false); }
 			|	syCString syLBrack syStar syColon
 				IntExp syRBrack
-				{ $$ = itCStringDecl($5, TRUE); }
+				{ $$ = itCStringDecl($5, true); }
 			;
 
 IntExp			: 	IntExp	syPlus	IntExp
