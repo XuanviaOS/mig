@@ -1,3 +1,79 @@
+2023-03-08  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Use designated initializers for mach_msg_type_t and mach_msg_type_long_t.
+	Message-Id: <ZAbgdBuKlIIiF6zA@jupiter.tail36e24.ts.net>
+
+2023-02-27  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Change complex_align_of to be sizeof(uintptr_t)
+	By using uintptr_t, we ensure that all 64 bit stubs are free of
+	undefined behavior since we support up to 8-byte alignment. This works
+	fine given that Mig will type check types that have higher alignment
+	requirements through the use of _Static_assert.
+
+	This even works for a 64 bit kernel / 32 bit user land since we can use
+	mig64 to build stubs for the 8-byte aligned kernel stubs and existing 32
+	bit mig to build the old user side stubs. Pragma is no longer required as we take
+	advantage of the compiler to drive the alignment and avoid undefined
+	behavior.
+	Message-Id: <Y/KsiXZKkq1q/D+3@jupiter.tail36e24.ts.net>
+
+2023-02-27  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Also align mach_msg_type_long_t to complex_alignof
+	This was a miss in the previous patch given that mach_msg_type_long_t is
+	12 bytes long so won't neatly align to 8 bytes.
+	Message-Id: <Y+8VyADQ8+bRRUcp@jupiter.tail36e24.ts.net>
+
+2023-02-20  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Stop including mach/msg_type.h in generated code.
+	File is not needed.
+	Message-Id: <Y/K1bKVZXhYM7X9W@jupiter.tail36e24.ts.net>
+
+2023-02-13  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Introduce complex_alignof to replace word_size
+	Remove the concept of word_size since it is meaningless in some
+	architectures. This is also done in preparation to possibly introduce
+	8-byte aligned messages.
+	Message-Id: <Y+lkv0uMo/3+hbCb@jupiter.tail36e24.ts.net>
+
+2023-02-12  Sergey Bugaev  <bugaevc@gmail.com>
+
+	Drop -undef -ansi from cpp flags
+	Since GNU Mach commit d30481122a5d24ad6b921062f93b9172ef922fc3,
+	i386/machine_types.defs defines types based on defined(__x86_64__).
+	Supressing the built-in macro definitions will now result in the wrong
+	type being silently selected.
+
+	-undef was initially introduced in commit
+	78b6a7665db7b2eae367e17102821cbdca231d19 without much of an explanation.
+	-ansi was introduced in commit 6940fb91859e46b2e96a331a029f2dc2a0ee51c9
+	"to avoid -Di386=1 and the like".
+
+	Since glibc has been using MIG with CPP set to a custom GCC invocation
+	which did *not* use either flag, it appears that everything works well
+	enough even without them. On the other hand, not having __x86_64__
+	defined most definetely causes issues for anything that does not set a
+	custom CPP when invoking MIG (i.e., most users). Other built-in
+	definitions could be used in the future in a similar way (e.g. on other
+	architectures); it's really more of a coincidence that they have not
+	been used until now, and things kept working with -undef.
+	Message-Id: <20230212111044.610942-8-bugaevc@gmail.com>
+
+2023-02-02  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Do not generate the server routine for kernel servers.
+	The kernel does not use these functions so we can avoid a few compiler
+	warnings. I think we could make the hurd servers not use these also but
+	currently these are still needed.
+	Message-Id: <Y9tpQNDG/mx84kV+@jupiter.tail36e24.ts.net>
+
+2023-02-02  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Avoid passing NULL to memcpy
+
 2022-12-21  Samuel Thibault  <samuel.thibault@ens-lyon.org>
 
 	Fix make check
