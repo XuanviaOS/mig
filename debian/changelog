@@ -1,3 +1,9 @@
+mig (1.8+git20230520-4) unstable; urgency=medium
+
+  * control: Fix typo.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 29 May 2023 13:50:02 +0200
+
 mig (1.8+git20230520-3) unstable; urgency=medium
 
   * control: Make mig-for-host require only at least the same upstream
