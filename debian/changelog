@@ -1,3 +1,11 @@
+mig (1.8+git20230520-3) unstable; urgency=medium
+
+  * control: Make mig-for-host require only at least the same upstream
+    version, to avoid a binNMU-ed mig-for-host package trying to upgrade the
+    cross mig.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 29 May 2023 13:48:31 +0200
+
 mig (1.8+git20230520-2) unstable; urgency=medium
 
   * control: Make mig-for-host accept any host mig compiler.

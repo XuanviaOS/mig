@@ -80,7 +80,7 @@ override_dh_install:
 	dh_install -pmig-$(PKG_DEB_TARGET_GNU_CPU)-gnu /usr/bin/$(DEB_TARGET_GNU_CPU)-gnu-mig
 
 override_dh_gencontrol:
-	dh_gencontrol -- -V"mig:host=mig-$(PKG_DEB_HOST_GNU_CPU)-gnu (= \$${binary:Version})"
+	dh_gencontrol -- -V"mig:host=mig-$(PKG_DEB_HOST_GNU_CPU)-gnu:any (= \$${source:Upstream-Version})"
 
 override_dh_auto_clean:
 	dh_auto_clean
