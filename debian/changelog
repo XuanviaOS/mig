@@ -1,3 +1,10 @@
+mig (1.8+git20230520-7) unstable; urgency=medium
+
+  * patches/64bit: Update code generation to handle the new 64 bit ABI.
+  * control: Bump gnumach-dev dep accordingly.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 25 Sep 2023 11:02:49 +0200
+
 mig (1.8+git20230520-6) unstable; urgency=medium
 
   * rules: Drop :any, it actually breaks the dependency.
