@@ -67,7 +67,7 @@
 
 
 /* First part of user prologue.  */
-#line 118 "parser.y"
+#line 117 "parser.y"
 
 
 #include <stdio.h>
@@ -144,60 +144,59 @@ extern int yydebug;
     syMsgSeqno = 265,              /* syMsgSeqno  */
     syWaitTime = 266,              /* syWaitTime  */
     syNoWaitTime = 267,            /* syNoWaitTime  */
-    syErrorProc = 268,             /* syErrorProc  */
-    syServerPrefix = 269,          /* syServerPrefix  */
-    syUserPrefix = 270,            /* syUserPrefix  */
-    syServerDemux = 271,           /* syServerDemux  */
-    syRCSId = 272,                 /* syRCSId  */
-    syImport = 273,                /* syImport  */
-    syUImport = 274,               /* syUImport  */
-    sySImport = 275,               /* sySImport  */
-    syIn = 276,                    /* syIn  */
-    syOut = 277,                   /* syOut  */
-    syInOut = 278,                 /* syInOut  */
-    syRequestPort = 279,           /* syRequestPort  */
-    syReplyPort = 280,             /* syReplyPort  */
-    sySReplyPort = 281,            /* sySReplyPort  */
-    syUReplyPort = 282,            /* syUReplyPort  */
-    syType = 283,                  /* syType  */
-    syArray = 284,                 /* syArray  */
-    syStruct = 285,                /* syStruct  */
-    syOf = 286,                    /* syOf  */
-    syInTran = 287,                /* syInTran  */
-    syOutTran = 288,               /* syOutTran  */
-    syDestructor = 289,            /* syDestructor  */
-    syCType = 290,                 /* syCType  */
-    syCUserType = 291,             /* syCUserType  */
-    syCServerType = 292,           /* syCServerType  */
-    syCString = 293,               /* syCString  */
-    syColon = 294,                 /* syColon  */
-    sySemi = 295,                  /* sySemi  */
-    syComma = 296,                 /* syComma  */
-    syPlus = 297,                  /* syPlus  */
-    syMinus = 298,                 /* syMinus  */
-    syStar = 299,                  /* syStar  */
-    syDiv = 300,                   /* syDiv  */
-    syLParen = 301,                /* syLParen  */
-    syRParen = 302,                /* syRParen  */
-    syEqual = 303,                 /* syEqual  */
-    syCaret = 304,                 /* syCaret  */
-    syTilde = 305,                 /* syTilde  */
-    syLAngle = 306,                /* syLAngle  */
-    syRAngle = 307,                /* syRAngle  */
-    syLBrack = 308,                /* syLBrack  */
-    syRBrack = 309,                /* syRBrack  */
-    syLCBrack = 310,               /* syLCBrack  */
-    syRCBrack = 311,               /* syRCBrack  */
-    syBar = 312,                   /* syBar  */
-    syError = 313,                 /* syError  */
-    syNumber = 314,                /* syNumber  */
-    sySymbolicType = 315,          /* sySymbolicType  */
-    syIdentifier = 316,            /* syIdentifier  */
-    syString = 317,                /* syString  */
-    syQString = 318,               /* syQString  */
-    syFileName = 319,              /* syFileName  */
-    syIPCFlag = 320,               /* syIPCFlag  */
-    syInTranPayload = 321          /* syInTranPayload  */
+    syServerPrefix = 268,          /* syServerPrefix  */
+    syUserPrefix = 269,            /* syUserPrefix  */
+    syServerDemux = 270,           /* syServerDemux  */
+    syRCSId = 271,                 /* syRCSId  */
+    syImport = 272,                /* syImport  */
+    syUImport = 273,               /* syUImport  */
+    sySImport = 274,               /* sySImport  */
+    syIn = 275,                    /* syIn  */
+    syOut = 276,                   /* syOut  */
+    syInOut = 277,                 /* syInOut  */
+    syRequestPort = 278,           /* syRequestPort  */
+    syReplyPort = 279,             /* syReplyPort  */
+    sySReplyPort = 280,            /* sySReplyPort  */
+    syUReplyPort = 281,            /* syUReplyPort  */
+    syType = 282,                  /* syType  */
+    syArray = 283,                 /* syArray  */
+    syStruct = 284,                /* syStruct  */
+    syOf = 285,                    /* syOf  */
+    syInTran = 286,                /* syInTran  */
+    syOutTran = 287,               /* syOutTran  */
+    syDestructor = 288,            /* syDestructor  */
+    syCType = 289,                 /* syCType  */
+    syCUserType = 290,             /* syCUserType  */
+    syCServerType = 291,           /* syCServerType  */
+    syCString = 292,               /* syCString  */
+    syColon = 293,                 /* syColon  */
+    sySemi = 294,                  /* sySemi  */
+    syComma = 295,                 /* syComma  */
+    syPlus = 296,                  /* syPlus  */
+    syMinus = 297,                 /* syMinus  */
+    syStar = 298,                  /* syStar  */
+    syDiv = 299,                   /* syDiv  */
+    syLParen = 300,                /* syLParen  */
+    syRParen = 301,                /* syRParen  */
+    syEqual = 302,                 /* syEqual  */
+    syCaret = 303,                 /* syCaret  */
+    syTilde = 304,                 /* syTilde  */
+    syLAngle = 305,                /* syLAngle  */
+    syRAngle = 306,                /* syRAngle  */
+    syLBrack = 307,                /* syLBrack  */
+    syRBrack = 308,                /* syRBrack  */
+    syLCBrack = 309,               /* syLCBrack  */
+    syRCBrack = 310,               /* syRCBrack  */
+    syBar = 311,                   /* syBar  */
+    syError = 312,                 /* syError  */
+    syNumber = 313,                /* syNumber  */
+    sySymbolicType = 314,          /* sySymbolicType  */
+    syIdentifier = 315,            /* syIdentifier  */
+    syString = 316,                /* syString  */
+    syQString = 317,               /* syQString  */
+    syFileName = 318,              /* syFileName  */
+    syIPCFlag = 319,               /* syIPCFlag  */
+    syInTranPayload = 320          /* syInTranPayload  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -216,66 +215,65 @@ extern int yydebug;
 #define syMsgSeqno 265
 #define syWaitTime 266
 #define syNoWaitTime 267
-#define syErrorProc 268
-#define syServerPrefix 269
-#define syUserPrefix 270
-#define syServerDemux 271
-#define syRCSId 272
-#define syImport 273
-#define syUImport 274
-#define sySImport 275
-#define syIn 276
-#define syOut 277
-#define syInOut 278
-#define syRequestPort 279
-#define syReplyPort 280
-#define sySReplyPort 281
-#define syUReplyPort 282
-#define syType 283
-#define syArray 284
-#define syStruct 285
-#define syOf 286
-#define syInTran 287
-#define syOutTran 288
-#define syDestructor 289
-#define syCType 290
-#define syCUserType 291
-#define syCServerType 292
-#define syCString 293
-#define syColon 294
-#define sySemi 295
-#define syComma 296
-#define syPlus 297
-#define syMinus 298
-#define syStar 299
-#define syDiv 300
-#define syLParen 301
-#define syRParen 302
-#define syEqual 303
-#define syCaret 304
-#define syTilde 305
-#define syLAngle 306
-#define syRAngle 307
-#define syLBrack 308
-#define syRBrack 309
-#define syLCBrack 310
-#define syRCBrack 311
-#define syBar 312
-#define syError 313
-#define syNumber 314
-#define sySymbolicType 315
-#define syIdentifier 316
-#define syString 317
-#define syQString 318
-#define syFileName 319
-#define syIPCFlag 320
-#define syInTranPayload 321
+#define syServerPrefix 268
+#define syUserPrefix 269
+#define syServerDemux 270
+#define syRCSId 271
+#define syImport 272
+#define syUImport 273
+#define sySImport 274
+#define syIn 275
+#define syOut 276
+#define syInOut 277
+#define syRequestPort 278
+#define syReplyPort 279
+#define sySReplyPort 280
+#define syUReplyPort 281
+#define syType 282
+#define syArray 283
+#define syStruct 284
+#define syOf 285
+#define syInTran 286
+#define syOutTran 287
+#define syDestructor 288
+#define syCType 289
+#define syCUserType 290
+#define syCServerType 291
+#define syCString 292
+#define syColon 293
+#define sySemi 294
+#define syComma 295
+#define syPlus 296
+#define syMinus 297
+#define syStar 298
+#define syDiv 299
+#define syLParen 300
+#define syRParen 301
+#define syEqual 302
+#define syCaret 303
+#define syTilde 304
+#define syLAngle 305
+#define syRAngle 306
+#define syLBrack 307
+#define syRBrack 308
+#define syLCBrack 309
+#define syRCBrack 310
+#define syBar 311
+#define syError 312
+#define syNumber 313
+#define sySymbolicType 314
+#define syIdentifier 315
+#define syString 316
+#define syQString 317
+#define syFileName 318
+#define syIPCFlag 319
+#define syInTranPayload 320
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 142 "parser.y"
+#line 141 "parser.y"
 
     u_int number;
     identifier_t identifier;
@@ -303,7 +301,7 @@ union YYSTYPE
     argument_t *argument;
     ipc_flags_t flag;
 
-#line 307 "parser.c"
+#line 305 "parser.c"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -336,104 +334,102 @@ enum yysymbol_kind_t
   YYSYMBOL_syMsgSeqno = 10,                /* syMsgSeqno  */
   YYSYMBOL_syWaitTime = 11,                /* syWaitTime  */
   YYSYMBOL_syNoWaitTime = 12,              /* syNoWaitTime  */
-  YYSYMBOL_syErrorProc = 13,               /* syErrorProc  */
-  YYSYMBOL_syServerPrefix = 14,            /* syServerPrefix  */
-  YYSYMBOL_syUserPrefix = 15,              /* syUserPrefix  */
-  YYSYMBOL_syServerDemux = 16,             /* syServerDemux  */
-  YYSYMBOL_syRCSId = 17,                   /* syRCSId  */
-  YYSYMBOL_syImport = 18,                  /* syImport  */
-  YYSYMBOL_syUImport = 19,                 /* syUImport  */
-  YYSYMBOL_sySImport = 20,                 /* sySImport  */
-  YYSYMBOL_syIn = 21,                      /* syIn  */
-  YYSYMBOL_syOut = 22,                     /* syOut  */
-  YYSYMBOL_syInOut = 23,                   /* syInOut  */
-  YYSYMBOL_syRequestPort = 24,             /* syRequestPort  */
-  YYSYMBOL_syReplyPort = 25,               /* syReplyPort  */
-  YYSYMBOL_sySReplyPort = 26,              /* sySReplyPort  */
-  YYSYMBOL_syUReplyPort = 27,              /* syUReplyPort  */
-  YYSYMBOL_syType = 28,                    /* syType  */
-  YYSYMBOL_syArray = 29,                   /* syArray  */
-  YYSYMBOL_syStruct = 30,                  /* syStruct  */
-  YYSYMBOL_syOf = 31,                      /* syOf  */
-  YYSYMBOL_syInTran = 32,                  /* syInTran  */
-  YYSYMBOL_syOutTran = 33,                 /* syOutTran  */
-  YYSYMBOL_syDestructor = 34,              /* syDestructor  */
-  YYSYMBOL_syCType = 35,                   /* syCType  */
-  YYSYMBOL_syCUserType = 36,               /* syCUserType  */
-  YYSYMBOL_syCServerType = 37,             /* syCServerType  */
-  YYSYMBOL_syCString = 38,                 /* syCString  */
-  YYSYMBOL_syColon = 39,                   /* syColon  */
-  YYSYMBOL_sySemi = 40,                    /* sySemi  */
-  YYSYMBOL_syComma = 41,                   /* syComma  */
-  YYSYMBOL_syPlus = 42,                    /* syPlus  */
-  YYSYMBOL_syMinus = 43,                   /* syMinus  */
-  YYSYMBOL_syStar = 44,                    /* syStar  */
-  YYSYMBOL_syDiv = 45,                     /* syDiv  */
-  YYSYMBOL_syLParen = 46,                  /* syLParen  */
-  YYSYMBOL_syRParen = 47,                  /* syRParen  */
-  YYSYMBOL_syEqual = 48,                   /* syEqual  */
-  YYSYMBOL_syCaret = 49,                   /* syCaret  */
-  YYSYMBOL_syTilde = 50,                   /* syTilde  */
-  YYSYMBOL_syLAngle = 51,                  /* syLAngle  */
-  YYSYMBOL_syRAngle = 52,                  /* syRAngle  */
-  YYSYMBOL_syLBrack = 53,                  /* syLBrack  */
-  YYSYMBOL_syRBrack = 54,                  /* syRBrack  */
-  YYSYMBOL_syLCBrack = 55,                 /* syLCBrack  */
-  YYSYMBOL_syRCBrack = 56,                 /* syRCBrack  */
-  YYSYMBOL_syBar = 57,                     /* syBar  */
-  YYSYMBOL_syError = 58,                   /* syError  */
-  YYSYMBOL_syNumber = 59,                  /* syNumber  */
-  YYSYMBOL_sySymbolicType = 60,            /* sySymbolicType  */
-  YYSYMBOL_syIdentifier = 61,              /* syIdentifier  */
-  YYSYMBOL_syString = 62,                  /* syString  */
-  YYSYMBOL_syQString = 63,                 /* syQString  */
-  YYSYMBOL_syFileName = 64,                /* syFileName  */
-  YYSYMBOL_syIPCFlag = 65,                 /* syIPCFlag  */
-  YYSYMBOL_syInTranPayload = 66,           /* syInTranPayload  */
-  YYSYMBOL_YYACCEPT = 67,                  /* $accept  */
-  YYSYMBOL_Statements = 68,                /* Statements  */
-  YYSYMBOL_Statement = 69,                 /* Statement  */
-  YYSYMBOL_Subsystem = 70,                 /* Subsystem  */
-  YYSYMBOL_SubsystemStart = 71,            /* SubsystemStart  */
-  YYSYMBOL_SubsystemMods = 72,             /* SubsystemMods  */
-  YYSYMBOL_SubsystemMod = 73,              /* SubsystemMod  */
-  YYSYMBOL_SubsystemName = 74,             /* SubsystemName  */
-  YYSYMBOL_SubsystemBase = 75,             /* SubsystemBase  */
-  YYSYMBOL_MsgOption = 76,                 /* MsgOption  */
-  YYSYMBOL_WaitTime = 77,                  /* WaitTime  */
-  YYSYMBOL_Error = 78,                     /* Error  */
-  YYSYMBOL_ServerPrefix = 79,              /* ServerPrefix  */
-  YYSYMBOL_UserPrefix = 80,                /* UserPrefix  */
-  YYSYMBOL_ServerDemux = 81,               /* ServerDemux  */
-  YYSYMBOL_Import = 82,                    /* Import  */
-  YYSYMBOL_ImportIndicant = 83,            /* ImportIndicant  */
-  YYSYMBOL_RCSDecl = 84,                   /* RCSDecl  */
-  YYSYMBOL_TypeDecl = 85,                  /* TypeDecl  */
-  YYSYMBOL_NamedTypeSpec = 86,             /* NamedTypeSpec  */
-  YYSYMBOL_TransTypeSpec = 87,             /* TransTypeSpec  */
-  YYSYMBOL_TypeSpec = 88,                  /* TypeSpec  */
-  YYSYMBOL_StructList = 89,                /* StructList  */
-  YYSYMBOL_BasicTypeSpec = 90,             /* BasicTypeSpec  */
-  YYSYMBOL_IPCFlags = 91,                  /* IPCFlags  */
-  YYSYMBOL_PrimIPCType = 92,               /* PrimIPCType  */
-  YYSYMBOL_IPCType = 93,                   /* IPCType  */
-  YYSYMBOL_PrevTypeSpec = 94,              /* PrevTypeSpec  */
-  YYSYMBOL_VarArrayHead = 95,              /* VarArrayHead  */
-  YYSYMBOL_ArrayHead = 96,                 /* ArrayHead  */
-  YYSYMBOL_StructHead = 97,                /* StructHead  */
-  YYSYMBOL_CStringSpec = 98,               /* CStringSpec  */
-  YYSYMBOL_IntExp = 99,                    /* IntExp  */
-  YYSYMBOL_RoutineDecl = 100,              /* RoutineDecl  */
-  YYSYMBOL_Routine = 101,                  /* Routine  */
-  YYSYMBOL_SimpleRoutine = 102,            /* SimpleRoutine  */
-  YYSYMBOL_Arguments = 103,                /* Arguments  */
-  YYSYMBOL_ArgumentList = 104,             /* ArgumentList  */
-  YYSYMBOL_Argument = 105,                 /* Argument  */
-  YYSYMBOL_Direction = 106,                /* Direction  */
-  YYSYMBOL_ArgumentType = 107,             /* ArgumentType  */
-  YYSYMBOL_LookString = 108,               /* LookString  */
-  YYSYMBOL_LookFileName = 109,             /* LookFileName  */
-  YYSYMBOL_LookQString = 110               /* LookQString  */
+  YYSYMBOL_syServerPrefix = 13,            /* syServerPrefix  */
+  YYSYMBOL_syUserPrefix = 14,              /* syUserPrefix  */
+  YYSYMBOL_syServerDemux = 15,             /* syServerDemux  */
+  YYSYMBOL_syRCSId = 16,                   /* syRCSId  */
+  YYSYMBOL_syImport = 17,                  /* syImport  */
+  YYSYMBOL_syUImport = 18,                 /* syUImport  */
+  YYSYMBOL_sySImport = 19,                 /* sySImport  */
+  YYSYMBOL_syIn = 20,                      /* syIn  */
+  YYSYMBOL_syOut = 21,                     /* syOut  */
+  YYSYMBOL_syInOut = 22,                   /* syInOut  */
+  YYSYMBOL_syRequestPort = 23,             /* syRequestPort  */
+  YYSYMBOL_syReplyPort = 24,               /* syReplyPort  */
+  YYSYMBOL_sySReplyPort = 25,              /* sySReplyPort  */
+  YYSYMBOL_syUReplyPort = 26,              /* syUReplyPort  */
+  YYSYMBOL_syType = 27,                    /* syType  */
+  YYSYMBOL_syArray = 28,                   /* syArray  */
+  YYSYMBOL_syStruct = 29,                  /* syStruct  */
+  YYSYMBOL_syOf = 30,                      /* syOf  */
+  YYSYMBOL_syInTran = 31,                  /* syInTran  */
+  YYSYMBOL_syOutTran = 32,                 /* syOutTran  */
+  YYSYMBOL_syDestructor = 33,              /* syDestructor  */
+  YYSYMBOL_syCType = 34,                   /* syCType  */
+  YYSYMBOL_syCUserType = 35,               /* syCUserType  */
+  YYSYMBOL_syCServerType = 36,             /* syCServerType  */
+  YYSYMBOL_syCString = 37,                 /* syCString  */
+  YYSYMBOL_syColon = 38,                   /* syColon  */
+  YYSYMBOL_sySemi = 39,                    /* sySemi  */
+  YYSYMBOL_syComma = 40,                   /* syComma  */
+  YYSYMBOL_syPlus = 41,                    /* syPlus  */
+  YYSYMBOL_syMinus = 42,                   /* syMinus  */
+  YYSYMBOL_syStar = 43,                    /* syStar  */
+  YYSYMBOL_syDiv = 44,                     /* syDiv  */
+  YYSYMBOL_syLParen = 45,                  /* syLParen  */
+  YYSYMBOL_syRParen = 46,                  /* syRParen  */
+  YYSYMBOL_syEqual = 47,                   /* syEqual  */
+  YYSYMBOL_syCaret = 48,                   /* syCaret  */
+  YYSYMBOL_syTilde = 49,                   /* syTilde  */
+  YYSYMBOL_syLAngle = 50,                  /* syLAngle  */
+  YYSYMBOL_syRAngle = 51,                  /* syRAngle  */
+  YYSYMBOL_syLBrack = 52,                  /* syLBrack  */
+  YYSYMBOL_syRBrack = 53,                  /* syRBrack  */
+  YYSYMBOL_syLCBrack = 54,                 /* syLCBrack  */
+  YYSYMBOL_syRCBrack = 55,                 /* syRCBrack  */
+  YYSYMBOL_syBar = 56,                     /* syBar  */
+  YYSYMBOL_syError = 57,                   /* syError  */
+  YYSYMBOL_syNumber = 58,                  /* syNumber  */
+  YYSYMBOL_sySymbolicType = 59,            /* sySymbolicType  */
+  YYSYMBOL_syIdentifier = 60,              /* syIdentifier  */
+  YYSYMBOL_syString = 61,                  /* syString  */
+  YYSYMBOL_syQString = 62,                 /* syQString  */
+  YYSYMBOL_syFileName = 63,                /* syFileName  */
+  YYSYMBOL_syIPCFlag = 64,                 /* syIPCFlag  */
+  YYSYMBOL_syInTranPayload = 65,           /* syInTranPayload  */
+  YYSYMBOL_YYACCEPT = 66,                  /* $accept  */
+  YYSYMBOL_Statements = 67,                /* Statements  */
+  YYSYMBOL_Statement = 68,                 /* Statement  */
+  YYSYMBOL_Subsystem = 69,                 /* Subsystem  */
+  YYSYMBOL_SubsystemStart = 70,            /* SubsystemStart  */
+  YYSYMBOL_SubsystemMods = 71,             /* SubsystemMods  */
+  YYSYMBOL_SubsystemMod = 72,              /* SubsystemMod  */
+  YYSYMBOL_SubsystemName = 73,             /* SubsystemName  */
+  YYSYMBOL_SubsystemBase = 74,             /* SubsystemBase  */
+  YYSYMBOL_MsgOption = 75,                 /* MsgOption  */
+  YYSYMBOL_WaitTime = 76,                  /* WaitTime  */
+  YYSYMBOL_ServerPrefix = 77,              /* ServerPrefix  */
+  YYSYMBOL_UserPrefix = 78,                /* UserPrefix  */
+  YYSYMBOL_ServerDemux = 79,               /* ServerDemux  */
+  YYSYMBOL_Import = 80,                    /* Import  */
+  YYSYMBOL_ImportIndicant = 81,            /* ImportIndicant  */
+  YYSYMBOL_RCSDecl = 82,                   /* RCSDecl  */
+  YYSYMBOL_TypeDecl = 83,                  /* TypeDecl  */
+  YYSYMBOL_NamedTypeSpec = 84,             /* NamedTypeSpec  */
+  YYSYMBOL_TransTypeSpec = 85,             /* TransTypeSpec  */
+  YYSYMBOL_TypeSpec = 86,                  /* TypeSpec  */
+  YYSYMBOL_StructList = 87,                /* StructList  */
+  YYSYMBOL_BasicTypeSpec = 88,             /* BasicTypeSpec  */
+  YYSYMBOL_IPCFlags = 89,                  /* IPCFlags  */
+  YYSYMBOL_PrimIPCType = 90,               /* PrimIPCType  */
+  YYSYMBOL_IPCType = 91,                   /* IPCType  */
+  YYSYMBOL_PrevTypeSpec = 92,              /* PrevTypeSpec  */
+  YYSYMBOL_VarArrayHead = 93,              /* VarArrayHead  */
+  YYSYMBOL_ArrayHead = 94,                 /* ArrayHead  */
+  YYSYMBOL_StructHead = 95,                /* StructHead  */
+  YYSYMBOL_CStringSpec = 96,               /* CStringSpec  */
+  YYSYMBOL_IntExp = 97,                    /* IntExp  */
+  YYSYMBOL_RoutineDecl = 98,               /* RoutineDecl  */
+  YYSYMBOL_Routine = 99,                   /* Routine  */
+  YYSYMBOL_SimpleRoutine = 100,            /* SimpleRoutine  */
+  YYSYMBOL_Arguments = 101,                /* Arguments  */
+  YYSYMBOL_ArgumentList = 102,             /* ArgumentList  */
+  YYSYMBOL_Argument = 103,                 /* Argument  */
+  YYSYMBOL_Direction = 104,                /* Direction  */
+  YYSYMBOL_ArgumentType = 105,             /* ArgumentType  */
+  YYSYMBOL_LookString = 106,               /* LookString  */
+  YYSYMBOL_LookFileName = 107,             /* LookFileName  */
+  YYSYMBOL_LookQString = 108               /* LookQString  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -761,19 +757,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  2
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   258
+#define YYLAST   218
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  67
+#define YYNTOKENS  66
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  44
+#define YYNNTS  43
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  106
+#define YYNRULES  104
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  213
+#define YYNSTATES  209
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   321
+#define YYMAXUTOK   320
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -819,24 +815,24 @@ static const yytype_int8 yytranslate[] =
       35,    36,    37,    38,    39,    40,    41,    42,    43,    44,
       45,    46,    47,    48,    49,    50,    51,    52,    53,    54,
       55,    56,    57,    58,    59,    60,    61,    62,    63,    64,
-      65,    66
+      65
 };
 
 #if YYDEBUG
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   172,   172,   173,   176,   177,   178,   179,   180,   181,
-     182,   183,   184,   194,   196,   198,   199,   200,   201,   205,
-     219,   231,   232,   235,   243,   253,   256,   259,   276,   282,
-     290,   298,   306,   314,   322,   333,   334,   335,   338,   348,
-     358,   362,   364,   384,   399,   419,   434,   448,   457,   469,
-     471,   473,   475,   477,   479,   481,   483,   487,   500,   517,
-     523,   533,   534,   541,   550,   556,   560,   562,   586,   590,
-     592,   594,   599,   603,   607,   609,   614,   616,   618,   620,
-     622,   624,   629,   630,   633,   637,   641,   643,   648,   650,
-     657,   667,   668,   669,   670,   671,   672,   673,   674,   675,
-     676,   677,   680,   686,   691,   695,   699
+       0,   171,   171,   172,   175,   176,   177,   178,   179,   180,
+     181,   182,   192,   194,   196,   197,   198,   199,   203,   217,
+     229,   230,   233,   239,   247,   250,   253,   270,   276,   284,
+     292,   300,   308,   319,   320,   321,   324,   334,   344,   348,
+     350,   370,   385,   405,   420,   434,   443,   455,   457,   459,
+     461,   463,   465,   467,   469,   473,   486,   503,   509,   519,
+     520,   527,   536,   542,   546,   548,   572,   576,   578,   580,
+     585,   589,   593,   595,   600,   602,   604,   606,   608,   610,
+     615,   616,   619,   623,   627,   629,   634,   636,   643,   653,
+     654,   655,   656,   657,   658,   659,   660,   661,   662,   663,
+     666,   672,   677,   681,   685
 };
 #endif
 
@@ -854,7 +850,7 @@ static const char *const yytname[] =
 {
   "\"end of file\"", "error", "\"invalid token\"", "sySkip", "syRoutine",
   "sySimpleRoutine", "sySubsystem", "syKernelUser", "syKernelServer",
-  "syMsgOption", "syMsgSeqno", "syWaitTime", "syNoWaitTime", "syErrorProc",
+  "syMsgOption", "syMsgSeqno", "syWaitTime", "syNoWaitTime",
   "syServerPrefix", "syUserPrefix", "syServerDemux", "syRCSId", "syImport",
   "syUImport", "sySImport", "syIn", "syOut", "syInOut", "syRequestPort",
   "syReplyPort", "sySReplyPort", "syUReplyPort", "syType", "syArray",
@@ -867,8 +863,8 @@ static const char *const yytname[] =
   "syFileName", "syIPCFlag", "syInTranPayload", "$accept", "Statements",
   "Statement", "Subsystem", "SubsystemStart", "SubsystemMods",
   "SubsystemMod", "SubsystemName", "SubsystemBase", "MsgOption",
-  "WaitTime", "Error", "ServerPrefix", "UserPrefix", "ServerDemux",
-  "Import", "ImportIndicant", "RCSDecl", "TypeDecl", "NamedTypeSpec",
+  "WaitTime", "ServerPrefix", "UserPrefix", "ServerDemux", "Import",
+  "ImportIndicant", "RCSDecl", "TypeDecl", "NamedTypeSpec",
   "TransTypeSpec", "TypeSpec", "StructList", "BasicTypeSpec", "IPCFlags",
   "PrimIPCType", "IPCType", "PrevTypeSpec", "VarArrayHead", "ArrayHead",
   "StructHead", "CStringSpec", "IntExp", "RoutineDecl", "Routine",
@@ -883,12 +879,12 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-114)
+#define YYPACT_NINF (-112)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
 
-#define YYTABLE_NINF (-107)
+#define YYTABLE_NINF (-105)
 
 #define yytable_value_is_error(Yyn) \
   0
@@ -897,28 +893,27 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-    -114,    56,  -114,   -25,   -37,   -21,   -18,  -114,  -114,    37,
-      53,    71,    72,    84,  -114,  -114,    18,  -114,    23,    88,
-     103,   106,   108,   109,   110,   111,   112,   113,  -114,  -114,
-      25,    87,   137,  -114,  -114,   115,    74,    74,  -114,  -114,
-    -114,  -114,   114,  -114,  -114,    -7,  -114,  -114,  -114,  -114,
-    -114,  -114,  -114,  -114,  -114,  -114,    94,    95,  -114,  -114,
-    -114,    96,    98,  -114,    68,  -114,  -114,    70,  -114,  -114,
-    -114,  -114,    99,  -114,  -114,  -114,  -114,  -114,  -114,  -114,
-    -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,   116,   119,
-     104,   117,    11,   118,    58,    70,  -114,  -114,  -114,   -27,
-    -114,  -114,   107,  -114,  -114,    70,    70,    70,  -114,  -114,
-    -114,  -114,     2,   127,    -9,   -26,   120,   -28,   126,  -114,
-     129,   130,   133,   134,   135,   136,   138,    58,  -114,  -114,
-    -114,  -114,   121,   -22,   -26,   145,  -114,    43,    59,   122,
-     -42,   139,    67,   -26,   123,   124,   125,   128,   131,   132,
-     140,  -114,   114,  -114,  -114,   -26,   148,    97,  -114,   -26,
-     -26,   -26,   -26,   149,   156,   150,  -114,   141,   -26,  -114,
-      38,   142,   143,   151,  -114,  -114,  -114,   144,   147,    80,
-    -114,  -114,    82,    82,  -114,  -114,  -114,  -114,  -114,   154,
-      93,    -3,   152,   153,   146,  -114,   155,   160,  -114,  -114,
-    -114,   157,   158,   159,   161,  -114,   162,   163,  -114,   167,
-    -114,  -114,  -114
+    -112,    54,  -112,   -12,   -38,    42,    45,  -112,  -112,    56,
+      80,    81,    82,  -112,  -112,     9,  -112,   100,   104,   105,
+     106,   107,   108,   109,   110,   111,  -112,  -112,    90,   116,
+     102,  -112,  -112,   112,   113,   113,  -112,  -112,  -112,   114,
+    -112,  -112,    -4,  -112,  -112,  -112,  -112,  -112,  -112,  -112,
+    -112,  -112,    91,    92,  -112,  -112,  -112,    93,    95,  -112,
+      65,  -112,  -112,    55,  -112,  -112,  -112,  -112,    96,  -112,
+    -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,
+    -112,  -112,  -112,  -112,   117,   120,   115,   103,    10,   118,
+     -41,    55,  -112,  -112,  -112,   -26,  -112,  -112,   121,  -112,
+    -112,    55,    55,    55,  -112,  -112,  -112,  -112,    12,   122,
+     -29,   -33,   119,   -32,   124,  -112,   127,   128,   129,   130,
+     131,   133,   134,   -41,  -112,  -112,  -112,  -112,   123,   -23,
+     -33,   132,  -112,     8,    53,   125,    57,   135,    66,   -33,
+     126,   136,   137,   138,   139,   140,   141,  -112,   114,  -112,
+    -112,   -33,   144,    36,  -112,   -33,   -33,   -33,   -33,   146,
+     148,   142,  -112,   143,   -33,  -112,    87,   145,   147,   149,
+    -112,  -112,  -112,   150,   151,    79,  -112,  -112,    94,    94,
+    -112,  -112,  -112,  -112,  -112,   153,    83,    58,   157,   159,
+     152,  -112,   154,   158,  -112,  -112,  -112,   155,   156,   160,
+     161,  -112,   162,   163,  -112,   164,  -112,  -112,  -112
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -926,48 +921,47 @@ static const yytype_int16 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       2,     0,     1,     0,     0,     0,     0,    20,    29,     0,
-       0,     0,     0,     0,    17,     3,     0,    21,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,    82,    83,
-       0,     0,     0,    18,    13,     0,     0,     0,    30,    31,
-      32,    33,     0,    39,     4,     0,     6,     5,     7,     8,
-       9,    10,    15,    16,    11,    12,     0,     0,    35,    36,
-      37,     0,     0,    14,    91,    84,    85,     0,    23,    24,
-      25,    22,     0,    27,    28,    34,    38,   100,   101,    99,
-      92,    93,    94,    95,    96,    97,    98,    86,     0,    88,
-       0,     0,     0,     0,     0,     0,    64,    65,    68,    40,
-      41,    49,    66,    59,    50,     0,     0,     0,    56,    26,
-      19,    87,    91,     0,     0,     0,     0,     0,     0,    53,
-       0,     0,     0,     0,     0,     0,     0,     0,    51,    52,
-      54,    89,     0,     0,     0,     0,    80,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,    67,   102,   103,    61,     0,     0,     0,    69,     0,
-       0,     0,     0,     0,     0,     0,    55,     0,     0,    74,
-      61,     0,     0,     0,    46,    47,    48,     0,    90,     0,
-      70,    81,    76,    77,    78,    79,    72,    73,    57,     0,
-       0,     0,     0,     0,     0,    43,     0,     0,    58,    75,
-      60,     0,     0,     0,    62,    71,     0,     0,    45,     0,
-      42,    44,    63
+       2,     0,     1,     0,     0,     0,     0,    19,    28,     0,
+       0,     0,     0,    16,     3,     0,    20,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,    80,    81,     0,     0,
+       0,    17,    12,     0,     0,     0,    29,    30,    31,     0,
+      37,     4,     0,     6,     5,     7,     8,     9,    14,    15,
+      10,    11,     0,     0,    33,    34,    35,     0,     0,    13,
+      89,    82,    83,     0,    22,    23,    24,    21,     0,    26,
+      27,    32,    36,    98,    99,    97,    90,    91,    92,    93,
+      94,    95,    96,    84,     0,    86,     0,     0,     0,     0,
+       0,     0,    62,    63,    66,    38,    39,    47,    64,    57,
+      48,     0,     0,     0,    54,    25,    18,    85,    89,     0,
+       0,     0,     0,     0,     0,    51,     0,     0,     0,     0,
+       0,     0,     0,     0,    49,    50,    52,    87,     0,     0,
+       0,     0,    78,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    65,   100,   101,
+      59,     0,     0,     0,    67,     0,     0,     0,     0,     0,
+       0,     0,    53,     0,     0,    72,    59,     0,     0,     0,
+      44,    45,    46,     0,    88,     0,    68,    79,    74,    75,
+      76,    77,    70,    71,    55,     0,     0,     0,     0,     0,
+       0,    41,     0,     0,    56,    73,    58,     0,     0,     0,
+      60,    69,     0,     0,    43,     0,    40,    42,    61
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
-    -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,
-    -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,  -114,    63,
-    -114,   -54,  -114,  -114,    26,    73,   164,  -114,  -114,  -114,
-    -114,  -114,  -113,  -114,  -114,  -114,   171,   100,  -114,  -114,
-    -114,  -114,  -114,  -114
+    -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,
+    -112,  -112,  -112,  -112,  -112,  -112,  -112,  -112,    52,  -112,
+     -60,  -112,  -112,    16,    61,    97,  -112,  -112,  -112,  -112,
+    -112,  -111,  -112,  -112,  -112,   176,    85,  -112,  -112,  -112,
+    -112,  -112,  -112
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_uint8 yydefgoto[] =
 {
-       0,     1,    15,    16,    17,    45,    71,    72,   110,    18,
-      19,    20,    21,    22,    23,    24,    61,    25,    26,    43,
-      99,   100,   140,   101,   178,   102,   103,   104,   105,   106,
-     107,   108,   137,    27,    28,    29,    65,    88,    89,    90,
-     154,    30,    31,    32
+       0,     1,    14,    15,    16,    42,    67,    68,   106,    17,
+      18,    19,    20,    21,    22,    57,    23,    24,    40,    95,
+      96,   136,    97,   174,    98,    99,   100,   101,   102,   103,
+     104,   133,    25,    26,    27,    61,    84,    85,    86,   150,
+      28,    29,    30
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -975,122 +969,113 @@ static const yytype_uint8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int16 yytable[] =
 {
-      68,    69,   138,    34,   142,   120,   121,   122,   123,   124,
-     125,    77,    78,    79,   166,    33,   141,   155,   134,   167,
-     134,   157,    35,    80,    81,    82,    83,    84,    85,    86,
-     170,   136,   156,   136,    56,   133,    57,   134,   196,   126,
-      36,   119,   179,    37,   200,   135,   182,   183,   184,   185,
-     136,   128,   129,   130,    70,   190,     2,     3,    44,     4,
-       5,     6,     7,    46,   115,  -104,   116,  -104,     8,     9,
-      10,    11,    12,  -106,  -105,  -105,  -105,    77,    78,    79,
-     159,   160,   161,   162,    13,   159,   160,   161,   162,    80,
-      81,    82,    83,    84,    85,    86,    14,   163,    38,    91,
-      92,   159,   160,   161,   162,    58,    59,    60,    93,   159,
-     160,   161,   162,   164,    39,    87,    94,    96,    97,    95,
-      64,   169,   159,   160,   161,   162,   161,   162,    47,    96,
-      97,    98,    40,    41,   197,   159,   160,   161,   162,   159,
-     160,   161,   162,    48,   181,    42,    49,   199,    50,    51,
-      52,    53,    54,    55,    62,    63,    73,    74,   109,   112,
-      75,    76,    67,   111,   127,   113,   132,   143,   144,   145,
-     114,   117,   146,   147,   148,   149,   158,   150,   168,   180,
-     186,   139,   152,   165,   171,   172,   173,   187,   196,   174,
-     188,   205,   175,   176,   198,   153,   191,   194,   201,   202,
-     151,   177,   189,   192,   193,   195,   208,   203,    66,   210,
-     211,     0,   131,     0,   209,     0,     0,     0,   206,   207,
-     204,   212,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,   118
+     134,    32,   138,    64,    65,   116,   117,   118,   119,   120,
+     121,   137,   130,   130,   129,   151,   130,    92,    93,   153,
+      33,    73,    74,    75,   131,   132,   132,    31,   166,   132,
+     152,   115,    76,    77,    78,    79,    80,    81,    82,   122,
+     175,   124,   125,   126,   178,   179,   180,   181,    41,   155,
+     156,   157,   158,   186,     2,     3,    66,     4,     5,     6,
+       7,   159,   111,  -102,   112,  -102,     8,     9,    10,    11,
+    -104,  -103,  -103,  -103,    73,    74,    75,   155,   156,   157,
+     158,    12,   177,    87,    88,    76,    77,    78,    79,    80,
+      81,    82,    89,    13,   155,   156,   157,   158,   192,    52,
+      90,    53,    34,    91,   196,    35,   160,   155,   156,   157,
+     158,    83,   162,    92,    93,    94,    36,   163,    58,   165,
+     155,   156,   157,   158,   155,   156,   157,   158,   155,   156,
+     157,   158,   193,    54,    55,    56,   195,   157,   158,    43,
+      37,    38,    39,    44,    45,    46,    47,    48,    49,    50,
+      51,    59,    69,    70,   105,   110,    71,    72,    60,   108,
+     128,    63,   154,   107,   139,   140,   141,   142,   143,   144,
+     113,   145,   146,   164,   176,   109,   182,   123,   183,   135,
+     149,   184,   187,   148,   147,   161,   167,   114,   201,     0,
+       0,   192,   194,   127,   190,     0,   168,   169,   170,   171,
+     172,   173,   197,   185,   198,   188,   204,   189,   206,   207,
+     191,    62,   199,   205,     0,   202,   203,   208,   200
 };
 
 static const yytype_int16 yycheck[] =
 {
-       7,     8,   115,    40,   117,    32,    33,    34,    35,    36,
-      37,     9,    10,    11,    56,    40,    44,    39,    46,    61,
-      46,   134,    59,    21,    22,    23,    24,    25,    26,    27,
-     143,    59,    54,    59,     9,    44,    11,    46,    41,    66,
-      61,    95,   155,    61,    47,    54,   159,   160,   161,   162,
-      59,   105,   106,   107,    61,   168,     0,     1,    40,     3,
-       4,     5,     6,    40,    53,     9,    55,    11,    12,    13,
-      14,    15,    16,    17,    18,    19,    20,     9,    10,    11,
-      42,    43,    44,    45,    28,    42,    43,    44,    45,    21,
-      22,    23,    24,    25,    26,    27,    40,    54,    61,    29,
-      30,    42,    43,    44,    45,    18,    19,    20,    38,    42,
-      43,    44,    45,    54,    61,    47,    46,    59,    60,    49,
-      46,    54,    42,    43,    44,    45,    44,    45,    40,    59,
-      60,    61,    61,    61,    54,    42,    43,    44,    45,    42,
-      43,    44,    45,    40,    47,    61,    40,    54,    40,    40,
-      40,    40,    40,    40,    17,    40,    62,    62,    59,    40,
-      64,    63,    48,    47,    57,    61,    39,    41,    39,    39,
-      53,    53,    39,    39,    39,    39,    31,    39,    39,    31,
-      31,    61,    61,    61,    61,    61,    61,    31,    41,    61,
-      40,    31,    61,    61,    40,   132,   170,    46,    46,    46,
-     127,    61,    61,    61,    61,    61,    47,    61,    37,    47,
-      47,    -1,   112,    -1,    53,    -1,    -1,    -1,    61,    61,
-      65,    54,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,
-      -1,    -1,    -1,    -1,    -1,    -1,    -1,    -1,    94
+     111,    39,   113,     7,     8,    31,    32,    33,    34,    35,
+      36,    43,    45,    45,    43,    38,    45,    58,    59,   130,
+      58,     9,    10,    11,    53,    58,    58,    39,   139,    58,
+      53,    91,    20,    21,    22,    23,    24,    25,    26,    65,
+     151,   101,   102,   103,   155,   156,   157,   158,    39,    41,
+      42,    43,    44,   164,     0,     1,    60,     3,     4,     5,
+       6,    53,    52,     9,    54,    11,    12,    13,    14,    15,
+      16,    17,    18,    19,     9,    10,    11,    41,    42,    43,
+      44,    27,    46,    28,    29,    20,    21,    22,    23,    24,
+      25,    26,    37,    39,    41,    42,    43,    44,    40,     9,
+      45,    11,    60,    48,    46,    60,    53,    41,    42,    43,
+      44,    46,    55,    58,    59,    60,    60,    60,    16,    53,
+      41,    42,    43,    44,    41,    42,    43,    44,    41,    42,
+      43,    44,    53,    17,    18,    19,    53,    43,    44,    39,
+      60,    60,    60,    39,    39,    39,    39,    39,    39,    39,
+      39,    39,    61,    61,    58,    52,    63,    62,    45,    39,
+      38,    47,    30,    46,    40,    38,    38,    38,    38,    38,
+      52,    38,    38,    38,    30,    60,    30,    56,    30,    60,
+     128,    39,   166,    60,   123,    60,    60,    90,    30,    -1,
+      -1,    40,    39,   108,    45,    -1,    60,    60,    60,    60,
+      60,    60,    45,    60,    45,    60,    46,    60,    46,    46,
+      60,    35,    60,    52,    -1,    60,    60,    53,    64
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,    68,     0,     1,     3,     4,     5,     6,    12,    13,
-      14,    15,    16,    28,    40,    69,    70,    71,    76,    77,
-      78,    79,    80,    81,    82,    84,    85,   100,   101,   102,
-     108,   109,   110,    40,    40,    59,    61,    61,    61,    61,
-      61,    61,    61,    86,    40,    72,    40,    40,    40,    40,
-      40,    40,    40,    40,    40,    40,     9,    11,    18,    19,
-      20,    83,    17,    40,    46,   103,   103,    48,     7,     8,
-      61,    73,    74,    62,    62,    64,    63,     9,    10,    11,
-      21,    22,    23,    24,    25,    26,    27,    47,   104,   105,
-     106,    29,    30,    38,    46,    49,    59,    60,    61,    87,
-      88,    90,    92,    93,    94,    95,    96,    97,    98,    59,
-      75,    47,    40,    61,    53,    53,    55,    53,    93,    88,
-      32,    33,    34,    35,    36,    37,    66,    57,    88,    88,
-      88,   104,    39,    44,    46,    54,    59,    99,    99,    61,
-      89,    44,    99,    41,    39,    39,    39,    39,    39,    39,
-      39,    92,    61,    86,   107,    39,    54,    99,    31,    42,
-      43,    44,    45,    54,    54,    61,    56,    61,    39,    54,
-      99,    61,    61,    61,    61,    61,    61,    61,    91,    99,
-      31,    47,    99,    99,    99,    99,    31,    31,    40,    61,
-      99,    91,    61,    61,    46,    61,    41,    54,    40,    54,
-      47,    46,    46,    61,    65,    31,    61,    61,    47,    53,
-      47,    47,    54
+       0,    67,     0,     1,     3,     4,     5,     6,    12,    13,
+      14,    15,    27,    39,    68,    69,    70,    75,    76,    77,
+      78,    79,    80,    82,    83,    98,    99,   100,   106,   107,
+     108,    39,    39,    58,    60,    60,    60,    60,    60,    60,
+      84,    39,    71,    39,    39,    39,    39,    39,    39,    39,
+      39,    39,     9,    11,    17,    18,    19,    81,    16,    39,
+      45,   101,   101,    47,     7,     8,    60,    72,    73,    61,
+      61,    63,    62,     9,    10,    11,    20,    21,    22,    23,
+      24,    25,    26,    46,   102,   103,   104,    28,    29,    37,
+      45,    48,    58,    59,    60,    85,    86,    88,    90,    91,
+      92,    93,    94,    95,    96,    58,    74,    46,    39,    60,
+      52,    52,    54,    52,    91,    86,    31,    32,    33,    34,
+      35,    36,    65,    56,    86,    86,    86,   102,    38,    43,
+      45,    53,    58,    97,    97,    60,    87,    43,    97,    40,
+      38,    38,    38,    38,    38,    38,    38,    90,    60,    84,
+     105,    38,    53,    97,    30,    41,    42,    43,    44,    53,
+      53,    60,    55,    60,    38,    53,    97,    60,    60,    60,
+      60,    60,    60,    60,    89,    97,    30,    46,    97,    97,
+      97,    97,    30,    30,    39,    60,    97,    89,    60,    60,
+      45,    60,    40,    53,    39,    53,    46,    45,    45,    60,
+      64,    30,    60,    60,    46,    52,    46,    46,    53
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    67,    68,    68,    69,    69,    69,    69,    69,    69,
-      69,    69,    69,    69,    69,    69,    69,    69,    69,    70,
-      71,    72,    72,    73,    73,    74,    75,    76,    77,    77,
-      78,    79,    80,    81,    82,    83,    83,    83,    84,    85,
-      86,    87,    87,    87,    87,    87,    87,    87,    87,    88,
-      88,    88,    88,    88,    88,    88,    88,    89,    89,    90,
-      90,    91,    91,    91,    92,    92,    93,    93,    94,    95,
-      95,    95,    96,    97,    98,    98,    99,    99,    99,    99,
-      99,    99,   100,   100,   101,   102,   103,   103,   104,   104,
-     105,   106,   106,   106,   106,   106,   106,   106,   106,   106,
-     106,   106,   107,   107,   108,   109,   110
+       0,    66,    67,    67,    68,    68,    68,    68,    68,    68,
+      68,    68,    68,    68,    68,    68,    68,    68,    69,    70,
+      71,    71,    72,    72,    73,    74,    75,    76,    76,    77,
+      78,    79,    80,    81,    81,    81,    82,    83,    84,    85,
+      85,    85,    85,    85,    85,    85,    85,    86,    86,    86,
+      86,    86,    86,    86,    86,    87,    87,    88,    88,    89,
+      89,    89,    90,    90,    91,    91,    92,    93,    93,    93,
+      94,    95,    96,    96,    97,    97,    97,    97,    97,    97,
+      98,    98,    99,   100,   101,   101,   102,   102,   103,   104,
+     104,   104,   104,   104,   104,   104,   104,   104,   104,   104,
+     105,   105,   106,   107,   108
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
        0,     2,     0,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     3,     2,     2,     1,     2,     4,
-       1,     0,     2,     1,     1,     1,     1,     3,     3,     1,
-       2,     2,     2,     2,     3,     1,     1,     1,     3,     2,
-       3,     1,     8,     5,     8,     7,     4,     4,     4,     1,
-       1,     2,     2,     2,     2,     4,     1,     3,     4,     1,
-       6,     0,     3,     5,     1,     1,     1,     3,     1,     4,
-       5,     7,     5,     5,     4,     6,     3,     3,     3,     3,
-       1,     3,     1,     1,     3,     3,     2,     3,     1,     3,
-       5,     0,     1,     1,     1,     1,     1,     1,     1,     1,
-       1,     1,     1,     1,     0,     0,     0
+       2,     2,     2,     3,     2,     2,     1,     2,     4,     1,
+       0,     2,     1,     1,     1,     1,     3,     3,     1,     2,
+       2,     2,     3,     1,     1,     1,     3,     2,     3,     1,
+       8,     5,     8,     7,     4,     4,     4,     1,     1,     2,
+       2,     2,     2,     4,     1,     3,     4,     1,     6,     0,
+       3,     5,     1,     1,     1,     3,     1,     4,     5,     7,
+       5,     5,     4,     6,     3,     3,     3,     3,     1,     3,
+       1,     1,     3,     3,     2,     3,     1,     3,     5,     0,
+       1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
+       1,     1,     0,     0,     0
 };
 
 
@@ -1553,8 +1538,8 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
-  case 12: /* Statement: RoutineDecl sySemi  */
-#line 185 "parser.y"
+  case 11: /* Statement: RoutineDecl sySemi  */
+#line 183 "parser.y"
 {
     statement_t *st = stAlloc();
 
@@ -1564,29 +1549,29 @@ yyreduce:
     if (BeVerbose)
 	rtPrintRoutine((yyvsp[-1].routine));
 }
-#line 1568 "parser.c"
+#line 1553 "parser.c"
     break;
 
-  case 13: /* Statement: sySkip sySemi  */
-#line 195 "parser.y"
+  case 12: /* Statement: sySkip sySemi  */
+#line 193 "parser.y"
                                 { rtSkip(1); }
-#line 1574 "parser.c"
+#line 1559 "parser.c"
     break;
 
-  case 14: /* Statement: sySkip syNumber sySemi  */
-#line 197 "parser.y"
+  case 13: /* Statement: sySkip syNumber sySemi  */
+#line 195 "parser.y"
                                 { rtSkip((yyvsp[-1].number)); }
-#line 1580 "parser.c"
+#line 1565 "parser.c"
     break;
 
-  case 18: /* Statement: error sySemi  */
-#line 202 "parser.y"
+  case 17: /* Statement: error sySemi  */
+#line 200 "parser.y"
                                 { yyerrok; }
-#line 1586 "parser.c"
+#line 1571 "parser.c"
     break;
 
-  case 19: /* Subsystem: SubsystemStart SubsystemMods SubsystemName SubsystemBase  */
-#line 207 "parser.y"
+  case 18: /* Subsystem: SubsystemStart SubsystemMods SubsystemName SubsystemBase  */
+#line 205 "parser.y"
 {
     if (BeVerbose)
     {
@@ -1597,11 +1582,11 @@ yyreduce:
     }
     init_type();
 }
-#line 1601 "parser.c"
+#line 1586 "parser.c"
     break;
 
-  case 20: /* SubsystemStart: sySubsystem  */
-#line 220 "parser.y"
+  case 19: /* SubsystemStart: sySubsystem  */
+#line 218 "parser.y"
 {
     if (SubsystemName != strNULL)
     {
@@ -1611,47 +1596,43 @@ yyreduce:
 	strfree((string_t) SubsystemName);
     }
 }
-#line 1615 "parser.c"
+#line 1600 "parser.c"
     break;
 
-  case 23: /* SubsystemMod: syKernelUser  */
-#line 236 "parser.y"
+  case 22: /* SubsystemMod: syKernelUser  */
+#line 234 "parser.y"
 {
     if (IsKernelUser)
 	warn("duplicate KernelUser keyword");
     IsKernelUser = true;
-    port_size = vm_offset_size;
-    port_size_in_bits = vm_offset_size_in_bits;
 }
-#line 1627 "parser.c"
+#line 1610 "parser.c"
     break;
 
-  case 24: /* SubsystemMod: syKernelServer  */
-#line 244 "parser.y"
+  case 23: /* SubsystemMod: syKernelServer  */
+#line 240 "parser.y"
 {
     if (IsKernelServer)
 	warn("duplicate KernelServer keyword");
     IsKernelServer = true;
-    port_size = vm_offset_size;
-    port_size_in_bits = vm_offset_size_in_bits;
 }
-#line 1639 "parser.c"
+#line 1620 "parser.c"
     break;
 
-  case 25: /* SubsystemName: syIdentifier  */
-#line 253 "parser.y"
+  case 24: /* SubsystemName: syIdentifier  */
+#line 247 "parser.y"
                                                 { SubsystemName = (yyvsp[0].identifier); }
-#line 1645 "parser.c"
+#line 1626 "parser.c"
     break;
 
-  case 26: /* SubsystemBase: syNumber  */
-#line 256 "parser.y"
+  case 25: /* SubsystemBase: syNumber  */
+#line 250 "parser.y"
                                                 { SubsystemBase = (yyvsp[0].number); }
-#line 1651 "parser.c"
+#line 1632 "parser.c"
     break;
 
-  case 27: /* MsgOption: LookString syMsgOption syString  */
-#line 260 "parser.y"
+  case 26: /* MsgOption: LookString syMsgOption syString  */
+#line 254 "parser.y"
 {
     if (streql((yyvsp[0].string), "MACH_MSG_OPTION_NONE"))
     {
@@ -1666,71 +1647,61 @@ yyreduce:
 	    printf("MsgOption %s\n\n",(yyvsp[0].string));
     }
 }
-#line 1670 "parser.c"
+#line 1651 "parser.c"
     break;
 
-  case 28: /* WaitTime: LookString syWaitTime syString  */
-#line 277 "parser.y"
+  case 27: /* WaitTime: LookString syWaitTime syString  */
+#line 271 "parser.y"
 {
     WaitTime = (yyvsp[0].string);
     if (BeVerbose)
 	printf("WaitTime %s\n\n", WaitTime);
 }
-#line 1680 "parser.c"
+#line 1661 "parser.c"
     break;
 
-  case 29: /* WaitTime: syNoWaitTime  */
-#line 283 "parser.y"
+  case 28: /* WaitTime: syNoWaitTime  */
+#line 277 "parser.y"
 {
     WaitTime = strNULL;
     if (BeVerbose)
 	printf("NoWaitTime\n\n");
 }
-#line 1690 "parser.c"
+#line 1671 "parser.c"
     break;
 
-  case 30: /* Error: syErrorProc syIdentifier  */
-#line 291 "parser.y"
-{
-    ErrorProc = (yyvsp[0].identifier);
-    if (BeVerbose)
-	printf("ErrorProc %s\n\n", ErrorProc);
-}
-#line 1700 "parser.c"
-    break;
-
-  case 31: /* ServerPrefix: syServerPrefix syIdentifier  */
-#line 299 "parser.y"
+  case 29: /* ServerPrefix: syServerPrefix syIdentifier  */
+#line 285 "parser.y"
 {
     ServerPrefix = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("ServerPrefix %s\n\n", ServerPrefix);
 }
-#line 1710 "parser.c"
+#line 1681 "parser.c"
     break;
 
-  case 32: /* UserPrefix: syUserPrefix syIdentifier  */
-#line 307 "parser.y"
+  case 30: /* UserPrefix: syUserPrefix syIdentifier  */
+#line 293 "parser.y"
 {
     UserPrefix = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("UserPrefix %s\n\n", UserPrefix);
 }
-#line 1720 "parser.c"
+#line 1691 "parser.c"
     break;
 
-  case 33: /* ServerDemux: syServerDemux syIdentifier  */
-#line 315 "parser.y"
+  case 31: /* ServerDemux: syServerDemux syIdentifier  */
+#line 301 "parser.y"
 {
     ServerDemux = (yyvsp[0].identifier);
     if (BeVerbose)
 	printf("ServerDemux %s\n\n", ServerDemux);
 }
-#line 1730 "parser.c"
+#line 1701 "parser.c"
     break;
 
-  case 34: /* Import: LookFileName ImportIndicant syFileName  */
-#line 323 "parser.y"
+  case 32: /* Import: LookFileName ImportIndicant syFileName  */
+#line 309 "parser.y"
 {
     statement_t *st = stAlloc();
     st->stKind = (yyvsp[-1].statement_kind);
@@ -1739,29 +1710,29 @@ yyreduce:
     if (BeVerbose)
 	printf("%s %s\n\n", import_name((yyvsp[-1].statement_kind)), (yyvsp[0].string));
 }
-#line 1743 "parser.c"
+#line 1714 "parser.c"
     break;
 
-  case 35: /* ImportIndicant: syImport  */
-#line 333 "parser.y"
+  case 33: /* ImportIndicant: syImport  */
+#line 319 "parser.y"
                                                 { (yyval.statement_kind) = skImport; }
-#line 1749 "parser.c"
+#line 1720 "parser.c"
     break;
 
-  case 36: /* ImportIndicant: syUImport  */
-#line 334 "parser.y"
+  case 34: /* ImportIndicant: syUImport  */
+#line 320 "parser.y"
                                                 { (yyval.statement_kind) = skUImport; }
-#line 1755 "parser.c"
+#line 1726 "parser.c"
     break;
 
-  case 37: /* ImportIndicant: sySImport  */
-#line 335 "parser.y"
+  case 35: /* ImportIndicant: sySImport  */
+#line 321 "parser.y"
                                                 { (yyval.statement_kind) = skSImport; }
-#line 1761 "parser.c"
+#line 1732 "parser.c"
     break;
 
-  case 38: /* RCSDecl: LookQString syRCSId syQString  */
-#line 339 "parser.y"
+  case 36: /* RCSDecl: LookQString syRCSId syQString  */
+#line 325 "parser.y"
 {
     if (RCSId != strNULL)
 	warn("previous RCS decl will be ignored");
@@ -1769,11 +1740,11 @@ yyreduce:
 	printf("RCSId %s\n\n", (yyvsp[0].string));
     RCSId = (yyvsp[0].string);
 }
-#line 1773 "parser.c"
+#line 1744 "parser.c"
     break;
 
-  case 39: /* TypeDecl: syType NamedTypeSpec  */
-#line 349 "parser.y"
+  case 37: /* TypeDecl: syType NamedTypeSpec  */
+#line 335 "parser.y"
 {
     identifier_t name = (yyvsp[0].type)->itName;
 
@@ -1781,23 +1752,23 @@ yyreduce:
 		error("overriding previous definition of %s", name);
     itInsert(name, (yyvsp[0].type));
 }
-#line 1785 "parser.c"
+#line 1756 "parser.c"
     break;
 
-  case 40: /* NamedTypeSpec: syIdentifier syEqual TransTypeSpec  */
-#line 359 "parser.y"
+  case 38: /* NamedTypeSpec: syIdentifier syEqual TransTypeSpec  */
+#line 345 "parser.y"
                                 { itTypeDecl((yyvsp[-2].identifier), (yyval.type) = (yyvsp[0].type)); }
-#line 1791 "parser.c"
+#line 1762 "parser.c"
     break;
 
-  case 41: /* TransTypeSpec: TypeSpec  */
-#line 363 "parser.y"
+  case 39: /* TransTypeSpec: TypeSpec  */
+#line 349 "parser.y"
                                 { (yyval.type) = itResetType((yyvsp[0].type)); }
-#line 1797 "parser.c"
+#line 1768 "parser.c"
     break;
 
-  case 42: /* TransTypeSpec: TransTypeSpec syInTran syColon syIdentifier syIdentifier syLParen syIdentifier syRParen  */
-#line 366 "parser.y"
+  case 40: /* TransTypeSpec: TransTypeSpec syInTran syColon syIdentifier syIdentifier syLParen syIdentifier syRParen  */
+#line 352 "parser.y"
 {
     (yyval.type) = (yyvsp[-7].type);
 
@@ -1816,11 +1787,11 @@ yyreduce:
 	     (yyval.type)->itServerType, (yyvsp[-1].identifier));
     (yyval.type)->itServerType = (yyvsp[-1].identifier);
 }
-#line 1820 "parser.c"
+#line 1791 "parser.c"
     break;
 
-  case 43: /* TransTypeSpec: TransTypeSpec syInTranPayload syColon syIdentifier syIdentifier  */
-#line 386 "parser.y"
+  case 41: /* TransTypeSpec: TransTypeSpec syInTranPayload syColon syIdentifier syIdentifier  */
+#line 372 "parser.y"
 {
     (yyval.type) = (yyvsp[-4].type);
 
@@ -1834,11 +1805,11 @@ yyreduce:
 	     (yyval.type)->itInTransPayload, (yyvsp[0].identifier));
     (yyval.type)->itInTransPayload = (yyvsp[0].identifier);
 }
-#line 1838 "parser.c"
+#line 1809 "parser.c"
     break;
 
-  case 44: /* TransTypeSpec: TransTypeSpec syOutTran syColon syIdentifier syIdentifier syLParen syIdentifier syRParen  */
-#line 401 "parser.y"
+  case 42: /* TransTypeSpec: TransTypeSpec syOutTran syColon syIdentifier syIdentifier syLParen syIdentifier syRParen  */
+#line 387 "parser.y"
 {
     (yyval.type) = (yyvsp[-7].type);
 
@@ -1857,11 +1828,11 @@ yyreduce:
 	     (yyval.type)->itTransType, (yyvsp[-1].identifier));
     (yyval.type)->itTransType = (yyvsp[-1].identifier);
 }
-#line 1861 "parser.c"
+#line 1832 "parser.c"
     break;
 
-  case 45: /* TransTypeSpec: TransTypeSpec syDestructor syColon syIdentifier syLParen syIdentifier syRParen  */
-#line 421 "parser.y"
+  case 43: /* TransTypeSpec: TransTypeSpec syDestructor syColon syIdentifier syLParen syIdentifier syRParen  */
+#line 407 "parser.y"
 {
     (yyval.type) = (yyvsp[-6].type);
 
@@ -1875,10 +1846,28 @@ yyreduce:
 	     (yyval.type)->itTransType, (yyvsp[-1].identifier));
     (yyval.type)->itTransType = (yyvsp[-1].identifier);
 }
-#line 1879 "parser.c"
+#line 1850 "parser.c"
     break;
 
-  case 46: /* TransTypeSpec: TransTypeSpec syCType syColon syIdentifier  */
+  case 44: /* TransTypeSpec: TransTypeSpec syCType syColon syIdentifier  */
+#line 421 "parser.y"
+{
+    (yyval.type) = (yyvsp[-3].type);
+
+    if (((yyval.type)->itUserType != strNULL) && !streql((yyval.type)->itUserType, (yyvsp[0].identifier)))
+	warn("conflicting user types (%s, %s)",
+	     (yyval.type)->itUserType, (yyvsp[0].identifier));
+    (yyval.type)->itUserType = (yyvsp[0].identifier);
+
+    if (((yyval.type)->itServerType != strNULL) && !streql((yyval.type)->itServerType, (yyvsp[0].identifier)))
+	warn("conflicting server types (%s, %s)",
+	     (yyval.type)->itServerType, (yyvsp[0].identifier));
+    (yyval.type)->itServerType = (yyvsp[0].identifier);
+}
+#line 1868 "parser.c"
+    break;
+
+  case 45: /* TransTypeSpec: TransTypeSpec syCUserType syColon syIdentifier  */
 #line 435 "parser.y"
 {
     (yyval.type) = (yyvsp[-3].type);
@@ -1887,30 +1876,12 @@ yyreduce:
 	warn("conflicting user types (%s, %s)",
 	     (yyval.type)->itUserType, (yyvsp[0].identifier));
     (yyval.type)->itUserType = (yyvsp[0].identifier);
-
-    if (((yyval.type)->itServerType != strNULL) && !streql((yyval.type)->itServerType, (yyvsp[0].identifier)))
-	warn("conflicting server types (%s, %s)",
-	     (yyval.type)->itServerType, (yyvsp[0].identifier));
-    (yyval.type)->itServerType = (yyvsp[0].identifier);
 }
-#line 1897 "parser.c"
+#line 1881 "parser.c"
     break;
 
-  case 47: /* TransTypeSpec: TransTypeSpec syCUserType syColon syIdentifier  */
-#line 449 "parser.y"
-{
-    (yyval.type) = (yyvsp[-3].type);
-
-    if (((yyval.type)->itUserType != strNULL) && !streql((yyval.type)->itUserType, (yyvsp[0].identifier)))
-	warn("conflicting user types (%s, %s)",
-	     (yyval.type)->itUserType, (yyvsp[0].identifier));
-    (yyval.type)->itUserType = (yyvsp[0].identifier);
-}
-#line 1910 "parser.c"
-    break;
-
-  case 48: /* TransTypeSpec: TransTypeSpec syCServerType syColon syIdentifier  */
-#line 459 "parser.y"
+  case 46: /* TransTypeSpec: TransTypeSpec syCServerType syColon syIdentifier  */
+#line 445 "parser.y"
 {
     (yyval.type) = (yyvsp[-3].type);
 
@@ -1919,59 +1890,59 @@ yyreduce:
 	     (yyval.type)->itServerType, (yyvsp[0].identifier));
     (yyval.type)->itServerType = (yyvsp[0].identifier);
 }
-#line 1923 "parser.c"
+#line 1894 "parser.c"
     break;
 
-  case 49: /* TypeSpec: BasicTypeSpec  */
+  case 47: /* TypeSpec: BasicTypeSpec  */
+#line 456 "parser.y"
+                                { (yyval.type) = (yyvsp[0].type); }
+#line 1900 "parser.c"
+    break;
+
+  case 48: /* TypeSpec: PrevTypeSpec  */
+#line 458 "parser.y"
+                                { (yyval.type) = (yyvsp[0].type); }
+#line 1906 "parser.c"
+    break;
+
+  case 49: /* TypeSpec: VarArrayHead TypeSpec  */
+#line 460 "parser.y"
+                                { (yyval.type) = itVarArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
+#line 1912 "parser.c"
+    break;
+
+  case 50: /* TypeSpec: ArrayHead TypeSpec  */
+#line 462 "parser.y"
+                                { (yyval.type) = itArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
+#line 1918 "parser.c"
+    break;
+
+  case 51: /* TypeSpec: syCaret TypeSpec  */
+#line 464 "parser.y"
+                                { (yyval.type) = itPtrDecl((yyvsp[0].type)); }
+#line 1924 "parser.c"
+    break;
+
+  case 52: /* TypeSpec: StructHead TypeSpec  */
+#line 466 "parser.y"
+                                { (yyval.type) = itStructArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
+#line 1930 "parser.c"
+    break;
+
+  case 53: /* TypeSpec: syStruct syLCBrack StructList syRCBrack  */
+#line 468 "parser.y"
+                                { (yyval.type) = itStructDecl((yyvsp[-1].structured_type).size_in_bytes, (yyvsp[-1].structured_type).type_alignment_in_bytes); }
+#line 1936 "parser.c"
+    break;
+
+  case 54: /* TypeSpec: CStringSpec  */
 #line 470 "parser.y"
                                 { (yyval.type) = (yyvsp[0].type); }
-#line 1929 "parser.c"
+#line 1942 "parser.c"
     break;
 
-  case 50: /* TypeSpec: PrevTypeSpec  */
-#line 472 "parser.y"
-                                { (yyval.type) = (yyvsp[0].type); }
-#line 1935 "parser.c"
-    break;
-
-  case 51: /* TypeSpec: VarArrayHead TypeSpec  */
+  case 55: /* StructList: syIdentifier syIdentifier sySemi  */
 #line 474 "parser.y"
-                                { (yyval.type) = itVarArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
-#line 1941 "parser.c"
-    break;
-
-  case 52: /* TypeSpec: ArrayHead TypeSpec  */
-#line 476 "parser.y"
-                                { (yyval.type) = itArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
-#line 1947 "parser.c"
-    break;
-
-  case 53: /* TypeSpec: syCaret TypeSpec  */
-#line 478 "parser.y"
-                                { (yyval.type) = itPtrDecl((yyvsp[0].type)); }
-#line 1953 "parser.c"
-    break;
-
-  case 54: /* TypeSpec: StructHead TypeSpec  */
-#line 480 "parser.y"
-                                { (yyval.type) = itStructArrayDecl((yyvsp[-1].number), (yyvsp[0].type)); }
-#line 1959 "parser.c"
-    break;
-
-  case 55: /* TypeSpec: syStruct syLCBrack StructList syRCBrack  */
-#line 482 "parser.y"
-                                { (yyval.type) = itStructDecl((yyvsp[-1].structured_type).size_in_bytes, (yyvsp[-1].structured_type).type_alignment_in_bytes); }
-#line 1965 "parser.c"
-    break;
-
-  case 56: /* TypeSpec: CStringSpec  */
-#line 484 "parser.y"
-                                { (yyval.type) = (yyvsp[0].type); }
-#line 1971 "parser.c"
-    break;
-
-  case 57: /* StructList: syIdentifier syIdentifier sySemi  */
-#line 488 "parser.y"
 {
     ipc_type_t *t = itPrevDecl((yyvsp[-2].identifier));
     if (!t) {
@@ -1984,11 +1955,11 @@ yyreduce:
     (yyval.structured_type).type_alignment_in_bytes = t->itAlignment;
     (yyval.structured_type).size_in_bytes = t->itTypeSize;
 }
-#line 1988 "parser.c"
+#line 1959 "parser.c"
     break;
 
-  case 58: /* StructList: StructList syIdentifier syIdentifier sySemi  */
-#line 501 "parser.y"
+  case 56: /* StructList: StructList syIdentifier syIdentifier sySemi  */
+#line 487 "parser.y"
 {
     ipc_type_t *t = itPrevDecl((yyvsp[-2].identifier));
     if (!t) {
@@ -2003,81 +1974,81 @@ yyreduce:
         padding_bytes = t->itAlignment - ((yyvsp[-3].structured_type).size_in_bytes % t->itAlignment);
     (yyval.structured_type).size_in_bytes = (yyvsp[-3].structured_type).size_in_bytes + padding_bytes + t->itTypeSize;
 }
-#line 2007 "parser.c"
+#line 1978 "parser.c"
     break;
 
-  case 59: /* BasicTypeSpec: IPCType  */
-#line 518 "parser.y"
+  case 57: /* BasicTypeSpec: IPCType  */
+#line 504 "parser.y"
 {
     (yyval.type) = itShortDecl((yyvsp[0].symtype).innumber, (yyvsp[0].symtype).instr,
 		     (yyvsp[0].symtype).outnumber, (yyvsp[0].symtype).outstr,
 		     (yyvsp[0].symtype).size);
 }
-#line 2017 "parser.c"
+#line 1988 "parser.c"
     break;
 
-  case 60: /* BasicTypeSpec: syLParen IPCType syComma IntExp IPCFlags syRParen  */
-#line 525 "parser.y"
+  case 58: /* BasicTypeSpec: syLParen IPCType syComma IntExp IPCFlags syRParen  */
+#line 511 "parser.y"
 {
     (yyval.type) = itLongDecl((yyvsp[-4].symtype).innumber, (yyvsp[-4].symtype).instr,
 		    (yyvsp[-4].symtype).outnumber, (yyvsp[-4].symtype).outstr,
 		    (yyvsp[-4].symtype).size, (yyvsp[-2].number), (yyvsp[-1].flag));
 }
-#line 2027 "parser.c"
+#line 1998 "parser.c"
     break;
 
-  case 61: /* IPCFlags: %empty  */
-#line 533 "parser.y"
+  case 59: /* IPCFlags: %empty  */
+#line 519 "parser.y"
                                 { (yyval.flag) = flNone; }
-#line 2033 "parser.c"
+#line 2004 "parser.c"
     break;
 
-  case 62: /* IPCFlags: IPCFlags syComma syIPCFlag  */
-#line 535 "parser.y"
+  case 60: /* IPCFlags: IPCFlags syComma syIPCFlag  */
+#line 521 "parser.y"
 {
     if ((yyvsp[-2].flag) & (yyvsp[0].flag))
 	warn("redundant IPC flag ignored");
     else
 	(yyval.flag) = (yyvsp[-2].flag) | (yyvsp[0].flag);
 }
-#line 2044 "parser.c"
+#line 2015 "parser.c"
     break;
 
-  case 63: /* IPCFlags: IPCFlags syComma syIPCFlag syLBrack syRBrack  */
-#line 542 "parser.y"
+  case 61: /* IPCFlags: IPCFlags syComma syIPCFlag syLBrack syRBrack  */
+#line 528 "parser.y"
 {
     if ((yyvsp[-2].flag) != flDealloc)
 	warn("only Dealloc is variable");
     else
 	(yyval.flag) = (yyvsp[-4].flag) | flMaybeDealloc;
 }
-#line 2055 "parser.c"
+#line 2026 "parser.c"
     break;
 
-  case 64: /* PrimIPCType: syNumber  */
-#line 551 "parser.y"
+  case 62: /* PrimIPCType: syNumber  */
+#line 537 "parser.y"
 {
     (yyval.symtype).innumber = (yyval.symtype).outnumber = (yyvsp[0].number);
     (yyval.symtype).instr = (yyval.symtype).outstr = strNULL;
     (yyval.symtype).size = 0;
 }
-#line 2065 "parser.c"
+#line 2036 "parser.c"
     break;
 
-  case 65: /* PrimIPCType: sySymbolicType  */
-#line 557 "parser.y"
+  case 63: /* PrimIPCType: sySymbolicType  */
+#line 543 "parser.y"
                                 { (yyval.symtype) = (yyvsp[0].symtype); }
-#line 2071 "parser.c"
+#line 2042 "parser.c"
     break;
 
-  case 66: /* IPCType: PrimIPCType  */
-#line 561 "parser.y"
+  case 64: /* IPCType: PrimIPCType  */
+#line 547 "parser.y"
                                 { (yyval.symtype) = (yyvsp[0].symtype); }
-#line 2077 "parser.c"
+#line 2048 "parser.c"
     break;
 
-  case 67: /* IPCType: PrimIPCType syBar PrimIPCType  */
-#line 563 "parser.y"
+  case 65: /* IPCType: PrimIPCType syBar PrimIPCType  */
+#line 549 "parser.y"
 {
     if ((yyvsp[-2].symtype).size != (yyvsp[0].symtype).size)
     {
@@ -2099,146 +2070,146 @@ yyreduce:
     (yyval.symtype).outnumber = (yyvsp[0].symtype).outnumber;
     (yyval.symtype).outstr = (yyvsp[0].symtype).outstr;
 }
-#line 2103 "parser.c"
+#line 2074 "parser.c"
     break;
 
-  case 68: /* PrevTypeSpec: syIdentifier  */
-#line 587 "parser.y"
+  case 66: /* PrevTypeSpec: syIdentifier  */
+#line 573 "parser.y"
                                 { (yyval.type) = itPrevDecl((yyvsp[0].identifier)); }
-#line 2109 "parser.c"
+#line 2080 "parser.c"
     break;
 
-  case 69: /* VarArrayHead: syArray syLBrack syRBrack syOf  */
-#line 591 "parser.y"
+  case 67: /* VarArrayHead: syArray syLBrack syRBrack syOf  */
+#line 577 "parser.y"
                                 { (yyval.number) = 0; }
-#line 2115 "parser.c"
+#line 2086 "parser.c"
     break;
 
-  case 70: /* VarArrayHead: syArray syLBrack syStar syRBrack syOf  */
-#line 593 "parser.y"
+  case 68: /* VarArrayHead: syArray syLBrack syStar syRBrack syOf  */
+#line 579 "parser.y"
                                 { (yyval.number) = 0; }
-#line 2121 "parser.c"
+#line 2092 "parser.c"
     break;
 
-  case 71: /* VarArrayHead: syArray syLBrack syStar syColon IntExp syRBrack syOf  */
-#line 596 "parser.y"
+  case 69: /* VarArrayHead: syArray syLBrack syStar syColon IntExp syRBrack syOf  */
+#line 582 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number); }
-#line 2127 "parser.c"
+#line 2098 "parser.c"
     break;
 
-  case 72: /* ArrayHead: syArray syLBrack IntExp syRBrack syOf  */
-#line 600 "parser.y"
+  case 70: /* ArrayHead: syArray syLBrack IntExp syRBrack syOf  */
+#line 586 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number); }
-#line 2133 "parser.c"
+#line 2104 "parser.c"
     break;
 
-  case 73: /* StructHead: syStruct syLBrack IntExp syRBrack syOf  */
-#line 604 "parser.y"
+  case 71: /* StructHead: syStruct syLBrack IntExp syRBrack syOf  */
+#line 590 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number); }
-#line 2139 "parser.c"
+#line 2110 "parser.c"
     break;
 
-  case 74: /* CStringSpec: syCString syLBrack IntExp syRBrack  */
-#line 608 "parser.y"
+  case 72: /* CStringSpec: syCString syLBrack IntExp syRBrack  */
+#line 594 "parser.y"
                                 { (yyval.type) = itCStringDecl((yyvsp[-1].number), false); }
-#line 2145 "parser.c"
+#line 2116 "parser.c"
     break;
 
-  case 75: /* CStringSpec: syCString syLBrack syStar syColon IntExp syRBrack  */
-#line 611 "parser.y"
+  case 73: /* CStringSpec: syCString syLBrack syStar syColon IntExp syRBrack  */
+#line 597 "parser.y"
                                 { (yyval.type) = itCStringDecl((yyvsp[-1].number), true); }
-#line 2151 "parser.c"
+#line 2122 "parser.c"
     break;
 
-  case 76: /* IntExp: IntExp syPlus IntExp  */
-#line 615 "parser.y"
+  case 74: /* IntExp: IntExp syPlus IntExp  */
+#line 601 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) + (yyvsp[0].number);	}
-#line 2157 "parser.c"
+#line 2128 "parser.c"
     break;
 
-  case 77: /* IntExp: IntExp syMinus IntExp  */
-#line 617 "parser.y"
+  case 75: /* IntExp: IntExp syMinus IntExp  */
+#line 603 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) - (yyvsp[0].number);	}
-#line 2163 "parser.c"
+#line 2134 "parser.c"
     break;
 
-  case 78: /* IntExp: IntExp syStar IntExp  */
-#line 619 "parser.y"
+  case 76: /* IntExp: IntExp syStar IntExp  */
+#line 605 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) * (yyvsp[0].number);	}
-#line 2169 "parser.c"
+#line 2140 "parser.c"
     break;
 
-  case 79: /* IntExp: IntExp syDiv IntExp  */
-#line 621 "parser.y"
+  case 77: /* IntExp: IntExp syDiv IntExp  */
+#line 607 "parser.y"
                                 { (yyval.number) = (yyvsp[-2].number) / (yyvsp[0].number);	}
-#line 2175 "parser.c"
+#line 2146 "parser.c"
     break;
 
-  case 80: /* IntExp: syNumber  */
-#line 623 "parser.y"
+  case 78: /* IntExp: syNumber  */
+#line 609 "parser.y"
                                 { (yyval.number) = (yyvsp[0].number);	}
-#line 2181 "parser.c"
+#line 2152 "parser.c"
     break;
 
-  case 81: /* IntExp: syLParen IntExp syRParen  */
-#line 625 "parser.y"
+  case 79: /* IntExp: syLParen IntExp syRParen  */
+#line 611 "parser.y"
                                 { (yyval.number) = (yyvsp[-1].number);	}
-#line 2187 "parser.c"
+#line 2158 "parser.c"
     break;
 
-  case 82: /* RoutineDecl: Routine  */
-#line 629 "parser.y"
+  case 80: /* RoutineDecl: Routine  */
+#line 615 "parser.y"
                                                         { (yyval.routine) = (yyvsp[0].routine); }
-#line 2193 "parser.c"
+#line 2164 "parser.c"
     break;
 
-  case 83: /* RoutineDecl: SimpleRoutine  */
-#line 630 "parser.y"
+  case 81: /* RoutineDecl: SimpleRoutine  */
+#line 616 "parser.y"
                                                         { (yyval.routine) = (yyvsp[0].routine); }
-#line 2199 "parser.c"
+#line 2170 "parser.c"
     break;
 
-  case 84: /* Routine: syRoutine syIdentifier Arguments  */
-#line 634 "parser.y"
+  case 82: /* Routine: syRoutine syIdentifier Arguments  */
+#line 620 "parser.y"
                                 { (yyval.routine) = rtMakeRoutine((yyvsp[-1].identifier), (yyvsp[0].argument)); }
-#line 2205 "parser.c"
+#line 2176 "parser.c"
     break;
 
-  case 85: /* SimpleRoutine: sySimpleRoutine syIdentifier Arguments  */
-#line 638 "parser.y"
+  case 83: /* SimpleRoutine: sySimpleRoutine syIdentifier Arguments  */
+#line 624 "parser.y"
                                 { (yyval.routine) = rtMakeSimpleRoutine((yyvsp[-1].identifier), (yyvsp[0].argument)); }
-#line 2211 "parser.c"
+#line 2182 "parser.c"
     break;
 
-  case 86: /* Arguments: syLParen syRParen  */
-#line 642 "parser.y"
+  case 84: /* Arguments: syLParen syRParen  */
+#line 628 "parser.y"
                                 { (yyval.argument) = argNULL; }
-#line 2217 "parser.c"
+#line 2188 "parser.c"
     break;
 
-  case 87: /* Arguments: syLParen ArgumentList syRParen  */
-#line 644 "parser.y"
+  case 85: /* Arguments: syLParen ArgumentList syRParen  */
+#line 630 "parser.y"
                                 { (yyval.argument) = (yyvsp[-1].argument); }
-#line 2223 "parser.c"
+#line 2194 "parser.c"
     break;
 
-  case 88: /* ArgumentList: Argument  */
-#line 649 "parser.y"
+  case 86: /* ArgumentList: Argument  */
+#line 635 "parser.y"
                                 { (yyval.argument) = (yyvsp[0].argument); }
-#line 2229 "parser.c"
+#line 2200 "parser.c"
     break;
 
-  case 89: /* ArgumentList: Argument sySemi ArgumentList  */
-#line 651 "parser.y"
+  case 87: /* ArgumentList: Argument sySemi ArgumentList  */
+#line 637 "parser.y"
 {
     (yyval.argument) = (yyvsp[-2].argument);
     (yyval.argument)->argNext = (yyvsp[0].argument);
 }
-#line 2238 "parser.c"
+#line 2209 "parser.c"
     break;
 
-  case 90: /* Argument: Direction syIdentifier syColon ArgumentType IPCFlags  */
-#line 658 "parser.y"
+  case 88: /* Argument: Direction syIdentifier syColon ArgumentType IPCFlags  */
+#line 644 "parser.y"
 {
     (yyval.argument) = argAlloc();
     (yyval.argument)->argKind = (yyvsp[-4].direction);
@@ -2246,111 +2217,111 @@ yyreduce:
     (yyval.argument)->argType = (yyvsp[-1].type);
     (yyval.argument)->argFlags = (yyvsp[0].flag);
 }
-#line 2250 "parser.c"
+#line 2221 "parser.c"
     break;
 
-  case 91: /* Direction: %empty  */
-#line 667 "parser.y"
+  case 89: /* Direction: %empty  */
+#line 653 "parser.y"
                                                 { (yyval.direction) = akNone; }
-#line 2256 "parser.c"
+#line 2227 "parser.c"
     break;
 
-  case 92: /* Direction: syIn  */
-#line 668 "parser.y"
+  case 90: /* Direction: syIn  */
+#line 654 "parser.y"
                                                 { (yyval.direction) = akIn; }
-#line 2262 "parser.c"
+#line 2233 "parser.c"
     break;
 
-  case 93: /* Direction: syOut  */
-#line 669 "parser.y"
+  case 91: /* Direction: syOut  */
+#line 655 "parser.y"
                                                 { (yyval.direction) = akOut; }
-#line 2268 "parser.c"
+#line 2239 "parser.c"
     break;
 
-  case 94: /* Direction: syInOut  */
-#line 670 "parser.y"
+  case 92: /* Direction: syInOut  */
+#line 656 "parser.y"
                                                 { (yyval.direction) = akInOut; }
-#line 2274 "parser.c"
+#line 2245 "parser.c"
     break;
 
-  case 95: /* Direction: syRequestPort  */
-#line 671 "parser.y"
+  case 93: /* Direction: syRequestPort  */
+#line 657 "parser.y"
                                                 { (yyval.direction) = akRequestPort; }
-#line 2280 "parser.c"
+#line 2251 "parser.c"
     break;
 
-  case 96: /* Direction: syReplyPort  */
-#line 672 "parser.y"
+  case 94: /* Direction: syReplyPort  */
+#line 658 "parser.y"
                                                 { (yyval.direction) = akReplyPort; }
-#line 2286 "parser.c"
+#line 2257 "parser.c"
     break;
 
-  case 97: /* Direction: sySReplyPort  */
-#line 673 "parser.y"
+  case 95: /* Direction: sySReplyPort  */
+#line 659 "parser.y"
                                                 { (yyval.direction) = akSReplyPort; }
-#line 2292 "parser.c"
+#line 2263 "parser.c"
     break;
 
-  case 98: /* Direction: syUReplyPort  */
-#line 674 "parser.y"
+  case 96: /* Direction: syUReplyPort  */
+#line 660 "parser.y"
                                                 { (yyval.direction) = akUReplyPort; }
-#line 2298 "parser.c"
+#line 2269 "parser.c"
     break;
 
-  case 99: /* Direction: syWaitTime  */
-#line 675 "parser.y"
+  case 97: /* Direction: syWaitTime  */
+#line 661 "parser.y"
                                                 { (yyval.direction) = akWaitTime; }
-#line 2304 "parser.c"
+#line 2275 "parser.c"
     break;
 
-  case 100: /* Direction: syMsgOption  */
-#line 676 "parser.y"
+  case 98: /* Direction: syMsgOption  */
+#line 662 "parser.y"
                                                 { (yyval.direction) = akMsgOption; }
-#line 2310 "parser.c"
+#line 2281 "parser.c"
     break;
 
-  case 101: /* Direction: syMsgSeqno  */
-#line 677 "parser.y"
+  case 99: /* Direction: syMsgSeqno  */
+#line 663 "parser.y"
                                                 { (yyval.direction) = akMsgSeqno; }
-#line 2316 "parser.c"
+#line 2287 "parser.c"
     break;
 
-  case 102: /* ArgumentType: syIdentifier  */
-#line 681 "parser.y"
+  case 100: /* ArgumentType: syIdentifier  */
+#line 667 "parser.y"
 {
     (yyval.type) = itLookUp((yyvsp[0].identifier));
     if ((yyval.type) == itNULL)
 	error("type '%s' not defined", (yyvsp[0].identifier));
 }
-#line 2326 "parser.c"
+#line 2297 "parser.c"
     break;
 
-  case 103: /* ArgumentType: NamedTypeSpec  */
-#line 687 "parser.y"
+  case 101: /* ArgumentType: NamedTypeSpec  */
+#line 673 "parser.y"
                                 { (yyval.type) = (yyvsp[0].type); }
-#line 2332 "parser.c"
+#line 2303 "parser.c"
     break;
 
-  case 104: /* LookString: %empty  */
-#line 691 "parser.y"
+  case 102: /* LookString: %empty  */
+#line 677 "parser.y"
                                 { LookString(); }
-#line 2338 "parser.c"
+#line 2309 "parser.c"
     break;
 
-  case 105: /* LookFileName: %empty  */
-#line 695 "parser.y"
+  case 103: /* LookFileName: %empty  */
+#line 681 "parser.y"
                                 { LookFileName(); }
-#line 2344 "parser.c"
+#line 2315 "parser.c"
     break;
 
-  case 106: /* LookQString: %empty  */
-#line 699 "parser.y"
+  case 104: /* LookQString: %empty  */
+#line 685 "parser.y"
                                 { LookQString(); }
-#line 2350 "parser.c"
+#line 2321 "parser.c"
     break;
 
 
-#line 2354 "parser.c"
+#line 2325 "parser.c"
 
       default: break;
     }
@@ -2543,7 +2514,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 702 "parser.y"
+#line 688 "parser.y"
 
 
 static const char *

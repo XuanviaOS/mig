@@ -1,3 +1,94 @@
+2023-12-17  Flavio Cruz  <flaviocruz@gmail.com>
+
+	x86_64: adapt MiG generated stubs to use mach_port_name_inlined_t for inlined port rights.
+	For i686, we just change the code to use mach_port_name_inlined_t when
+	defining the types. This is a no-op.
+
+	For x86_64, there's a few things that are different:
+	- In the server code, the server handler can get inlined ports and the
+	  array will be resized and cast as an array of mach_port_name_t. Output
+	  parameters have a similar treatment where the inlined array in the
+	  output is used as an array of mach_port_name_t but resized to look like
+	  a mach_port_name_inlined_t.
+	- In the user side, we follow the same approach. Input ports as arrays
+	  of mach_port_name_t are expanded into an array of mach_port_name_inlined_t.
+	  Output ports are then converted back into an array of
+	  mach_port_name_inlined_t so that they fit into the expected message
+	  format.
+
+	Essentially, regardless of whether port rights are inline or out of
+	line, user interfaces and server stubs always receive an array of port
+	rights, not mach_port_name_inlined_t. However, inlined port rights will
+	be exchanged using mach_port_name_inlined_t.
+
+2023-12-03  Samuel Thibault  <samuel.thibault@ens-lyon.org>
+
+	Revert "x86_64: adapt MiG generated stubs to use mach_port_name_inlined_t for inlined port rights."
+	This reverts commit c40604042bd6e9f80e4f5fe6bc9deefb29c4b94a.
+
+2023-12-03  Flavio Cruz  <flaviocruz@gmail.com>
+
+	x86_64: adapt MiG generated stubs to use mach_port_name_inlined_t for inlined port rights.
+	For i686, we just change the code to use mach_port_name_inlined_t when
+	defining the types. This is a no-op.
+
+	For x86_64, there's a few things that are different:
+	- In the server code, the server handler can get inlined ports and the
+	  array will be resized and cast as an array of mach_port_name_t. Output
+	  parameters have a similar treatment where the inlined array in the
+	  output is used as an array of mach_port_name_t but resized to look like
+	  a mach_port_name_inlined_t.
+	- In the user side, we follow the same approach. Input ports as arrays
+	  of mach_port_name_t are expanded into an array of mach_port_name_inlined_t.
+	  Output ports are then converted back into an array of
+	  mach_port_name_inlined_t so that they fit into the expected message
+	  format.
+
+	Essentially, regardless of whether port rights are inline or out of
+	line, user interfaces and server stubs always receive an array of port
+	rights, not mach_port_name_inlined_t. However, inlined port rights will
+	be exchanged using mach_port_name_inlined_t.
+	Message-ID: <20231124213041.952886-4-flaviocruz@gmail.com>
+
+2023-09-24  Flavio Cruz  <flaviocruz@gmail.com>
+
+	Update code generation to handle the new 64 bit ABI
+	Mostly, we don't set the fields that do not exist and avoid type
+	mismatching (like casting unsigned short to unsigned char for
+	msgt_name).
+
+	We also revamp type checking to compare mach_msg_type_t to uint64_t
+	instead of just uint32_t as we now use the whole structure.
+	Message-Id: <ZGREMgn19Zptc/Pf@jupiter.tail36e24.ts.net>
+
+2023-06-17  Sergey Bugaev  <bugaevc@gmail.com>
+
+	Remove error procedure directives
+	Back in the wonderful old days of Mach 2, when there were no send-once
+	rights, dead names, or port reference counts, MIG used to have more
+	kinds of operations: there were functions, procedures, simpleprocedures,
+	routines, and simpleroutines. Routines returned an error code as their C
+	function return value, functions had real return values, procedures and
+	simpleprocedures returned void.
+
+	Functions, procedures, and simpleprocedures signalled errors by invoking
+	a global function. By default, a function named MsgError was invoked,
+	but a subsystem could specify a different function using the 'error'
+	directive:
+
+	error CustomErrorHandler;
+
+	In Mach 3, functions, procedures, and simpleprocedures are gone.
+	Routines and simpleroutines are the only remaining kinds of operations.
+	Some 26 years later, most of the code for generating functions,
+	procedures, and simpleprocedures was removed from GNU MIG in commit
+	7f10b4ed6a557b7a1fd1083939156a3dcf8b377e. Error directives remained,
+	seemingly due to an oversight. So remove them too.
+
+	Found while trying to use the word 'error' as an identifier and
+	receiving a cryptic syntax error from MIG.
+	Message-Id: <20230617203953.622120-1-bugaevc@gmail.com>
+
 2023-05-20  Samuel Thibault  <samuel.thibault@ens-lyon.org>
 
 	Fix printing size_t
