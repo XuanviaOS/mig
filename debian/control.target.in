@@ -3,7 +3,7 @@ Package: mig-@target@
 Architecture: @debhost@
 Multi-Arch: foreign
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20211230-6~), hurd-dev (<< 1:0.9.git20180129~)
+Breaks: mig (<< 1.8-7), gnumach-dev (<< 2:1.8+git20231217~), hurd-dev (<< 1:0.9.git20180129~)
 Replaces: mig (<< 1.8-7)
 Description: GNU Mach Interface Generator for @debtarget@
  This is the GNU distribution of the MIG, which is needed to compile

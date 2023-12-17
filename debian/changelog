@@ -1,3 +1,11 @@
+mig (1.8+git20231217-1) unstable; urgency=medium
+
+  * New upstream snapshot.
+    - control: Bump gnumach build-dep/dep accordingly.
+    - patches/git-amd64: Upstreamed.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 18 Dec 2023 00:30:03 +0100
+
 mig (1.8+git20230520-7) unstable; urgency=medium
 
   * patches/64bit: Update code generation to handle the new 64 bit ABI.
