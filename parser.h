@@ -64,60 +64,59 @@ extern int yydebug;
     syMsgSeqno = 265,              /* syMsgSeqno  */
     syWaitTime = 266,              /* syWaitTime  */
     syNoWaitTime = 267,            /* syNoWaitTime  */
-    syErrorProc = 268,             /* syErrorProc  */
-    syServerPrefix = 269,          /* syServerPrefix  */
-    syUserPrefix = 270,            /* syUserPrefix  */
-    syServerDemux = 271,           /* syServerDemux  */
-    syRCSId = 272,                 /* syRCSId  */
-    syImport = 273,                /* syImport  */
-    syUImport = 274,               /* syUImport  */
-    sySImport = 275,               /* sySImport  */
-    syIn = 276,                    /* syIn  */
-    syOut = 277,                   /* syOut  */
-    syInOut = 278,                 /* syInOut  */
-    syRequestPort = 279,           /* syRequestPort  */
-    syReplyPort = 280,             /* syReplyPort  */
-    sySReplyPort = 281,            /* sySReplyPort  */
-    syUReplyPort = 282,            /* syUReplyPort  */
-    syType = 283,                  /* syType  */
-    syArray = 284,                 /* syArray  */
-    syStruct = 285,                /* syStruct  */
-    syOf = 286,                    /* syOf  */
-    syInTran = 287,                /* syInTran  */
-    syOutTran = 288,               /* syOutTran  */
-    syDestructor = 289,            /* syDestructor  */
-    syCType = 290,                 /* syCType  */
-    syCUserType = 291,             /* syCUserType  */
-    syCServerType = 292,           /* syCServerType  */
-    syCString = 293,               /* syCString  */
-    syColon = 294,                 /* syColon  */
-    sySemi = 295,                  /* sySemi  */
-    syComma = 296,                 /* syComma  */
-    syPlus = 297,                  /* syPlus  */
-    syMinus = 298,                 /* syMinus  */
-    syStar = 299,                  /* syStar  */
-    syDiv = 300,                   /* syDiv  */
-    syLParen = 301,                /* syLParen  */
-    syRParen = 302,                /* syRParen  */
-    syEqual = 303,                 /* syEqual  */
-    syCaret = 304,                 /* syCaret  */
-    syTilde = 305,                 /* syTilde  */
-    syLAngle = 306,                /* syLAngle  */
-    syRAngle = 307,                /* syRAngle  */
-    syLBrack = 308,                /* syLBrack  */
-    syRBrack = 309,                /* syRBrack  */
-    syLCBrack = 310,               /* syLCBrack  */
-    syRCBrack = 311,               /* syRCBrack  */
-    syBar = 312,                   /* syBar  */
-    syError = 313,                 /* syError  */
-    syNumber = 314,                /* syNumber  */
-    sySymbolicType = 315,          /* sySymbolicType  */
-    syIdentifier = 316,            /* syIdentifier  */
-    syString = 317,                /* syString  */
-    syQString = 318,               /* syQString  */
-    syFileName = 319,              /* syFileName  */
-    syIPCFlag = 320,               /* syIPCFlag  */
-    syInTranPayload = 321          /* syInTranPayload  */
+    syServerPrefix = 268,          /* syServerPrefix  */
+    syUserPrefix = 269,            /* syUserPrefix  */
+    syServerDemux = 270,           /* syServerDemux  */
+    syRCSId = 271,                 /* syRCSId  */
+    syImport = 272,                /* syImport  */
+    syUImport = 273,               /* syUImport  */
+    sySImport = 274,               /* sySImport  */
+    syIn = 275,                    /* syIn  */
+    syOut = 276,                   /* syOut  */
+    syInOut = 277,                 /* syInOut  */
+    syRequestPort = 278,           /* syRequestPort  */
+    syReplyPort = 279,             /* syReplyPort  */
+    sySReplyPort = 280,            /* sySReplyPort  */
+    syUReplyPort = 281,            /* syUReplyPort  */
+    syType = 282,                  /* syType  */
+    syArray = 283,                 /* syArray  */
+    syStruct = 284,                /* syStruct  */
+    syOf = 285,                    /* syOf  */
+    syInTran = 286,                /* syInTran  */
+    syOutTran = 287,               /* syOutTran  */
+    syDestructor = 288,            /* syDestructor  */
+    syCType = 289,                 /* syCType  */
+    syCUserType = 290,             /* syCUserType  */
+    syCServerType = 291,           /* syCServerType  */
+    syCString = 292,               /* syCString  */
+    syColon = 293,                 /* syColon  */
+    sySemi = 294,                  /* sySemi  */
+    syComma = 295,                 /* syComma  */
+    syPlus = 296,                  /* syPlus  */
+    syMinus = 297,                 /* syMinus  */
+    syStar = 298,                  /* syStar  */
+    syDiv = 299,                   /* syDiv  */
+    syLParen = 300,                /* syLParen  */
+    syRParen = 301,                /* syRParen  */
+    syEqual = 302,                 /* syEqual  */
+    syCaret = 303,                 /* syCaret  */
+    syTilde = 304,                 /* syTilde  */
+    syLAngle = 305,                /* syLAngle  */
+    syRAngle = 306,                /* syRAngle  */
+    syLBrack = 307,                /* syLBrack  */
+    syRBrack = 308,                /* syRBrack  */
+    syLCBrack = 309,               /* syLCBrack  */
+    syRCBrack = 310,               /* syRCBrack  */
+    syBar = 311,                   /* syBar  */
+    syError = 312,                 /* syError  */
+    syNumber = 313,                /* syNumber  */
+    sySymbolicType = 314,          /* sySymbolicType  */
+    syIdentifier = 315,            /* syIdentifier  */
+    syString = 316,                /* syString  */
+    syQString = 317,               /* syQString  */
+    syFileName = 318,              /* syFileName  */
+    syIPCFlag = 319,               /* syIPCFlag  */
+    syInTranPayload = 320          /* syInTranPayload  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -136,66 +135,65 @@ extern int yydebug;
 #define syMsgSeqno 265
 #define syWaitTime 266
 #define syNoWaitTime 267
-#define syErrorProc 268
-#define syServerPrefix 269
-#define syUserPrefix 270
-#define syServerDemux 271
-#define syRCSId 272
-#define syImport 273
-#define syUImport 274
-#define sySImport 275
-#define syIn 276
-#define syOut 277
-#define syInOut 278
-#define syRequestPort 279
-#define syReplyPort 280
-#define sySReplyPort 281
-#define syUReplyPort 282
-#define syType 283
-#define syArray 284
-#define syStruct 285
-#define syOf 286
-#define syInTran 287
-#define syOutTran 288
-#define syDestructor 289
-#define syCType 290
-#define syCUserType 291
-#define syCServerType 292
-#define syCString 293
-#define syColon 294
-#define sySemi 295
-#define syComma 296
-#define syPlus 297
-#define syMinus 298
-#define syStar 299
-#define syDiv 300
-#define syLParen 301
-#define syRParen 302
-#define syEqual 303
-#define syCaret 304
-#define syTilde 305
-#define syLAngle 306
-#define syRAngle 307
-#define syLBrack 308
-#define syRBrack 309
-#define syLCBrack 310
-#define syRCBrack 311
-#define syBar 312
-#define syError 313
-#define syNumber 314
-#define sySymbolicType 315
-#define syIdentifier 316
-#define syString 317
-#define syQString 318
-#define syFileName 319
-#define syIPCFlag 320
-#define syInTranPayload 321
+#define syServerPrefix 268
+#define syUserPrefix 269
+#define syServerDemux 270
+#define syRCSId 271
+#define syImport 272
+#define syUImport 273
+#define sySImport 274
+#define syIn 275
+#define syOut 276
+#define syInOut 277
+#define syRequestPort 278
+#define syReplyPort 279
+#define sySReplyPort 280
+#define syUReplyPort 281
+#define syType 282
+#define syArray 283
+#define syStruct 284
+#define syOf 285
+#define syInTran 286
+#define syOutTran 287
+#define syDestructor 288
+#define syCType 289
+#define syCUserType 290
+#define syCServerType 291
+#define syCString 292
+#define syColon 293
+#define sySemi 294
+#define syComma 295
+#define syPlus 296
+#define syMinus 297
+#define syStar 298
+#define syDiv 299
+#define syLParen 300
+#define syRParen 301
+#define syEqual 302
+#define syCaret 303
+#define syTilde 304
+#define syLAngle 305
+#define syRAngle 306
+#define syLBrack 307
+#define syRBrack 308
+#define syLCBrack 309
+#define syRCBrack 310
+#define syBar 311
+#define syError 312
+#define syNumber 313
+#define sySymbolicType 314
+#define syIdentifier 315
+#define syString 316
+#define syQString 317
+#define syFileName 318
+#define syIPCFlag 319
+#define syInTranPayload 320
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 142 "parser.y"
+#line 141 "parser.y"
 
     u_int number;
     identifier_t identifier;
@@ -223,7 +221,7 @@ union YYSTYPE
     argument_t *argument;
     ipc_flags_t flag;
 
-#line 227 "parser.h"
+#line 225 "parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
