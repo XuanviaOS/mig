@@ -17,7 +17,8 @@ PKG_DEB_HOST_GNU_CPU=$(subst _,-,$(DEB_HOST_GNU_CPU))
 
 NATIVE_ARCHS=hurd-i386 hurd-amd64
 
-export TARGET_CFLAGS = $(CFLAGS)
+export TARGET_CFLAGS = $(shell DEB_HOST_ARCH=$(DEB_TARGET_ARCH) dpkg-buildflags --get CFLAGS)
+export TARGET_CPPFLAGS = $(shell DEB_HOST_ARCH=$(DEB_TARGET_ARCH) dpkg-buildflags --get CPPFLAGS)
 
 ifeq ($(DEB_HOST_ARCH),$(DEB_TARGET_ARCH))
 # CPU compatibility is enough to cross-build trivially
@@ -27,7 +28,6 @@ ARCHS=$(NATIVE_ARCHS)
 define d_a
 $(shell dpkg-architecture -f -a$1 -A$1 -q$2 2> /dev/null)
 endef
-export TARGET_CPPFLAGS = $(CPPFLAGS)
 else
 CONFIGURE_OPTIONS = \
 	  --program-prefix=$(DEB_TARGET_GNU_CPU)-gnu- \
@@ -37,7 +37,7 @@ CONFIGURE_OPTIONS = \
 CROSSDEP=:$(DEB_TARGET_ARCH)
 ARCHS=$(DEB_TARGET_ARCH)
 # The cross compiler at this stage does not have these in its standard include
-export TARGET_CPPFLAGS = -I/usr/include -I/usr/include/$(DEB_TARGET_GNU_TYPE) -I/usr/include/$(DEB_TARGET_MULTIARCH) $(CPPFLAGS)
+export TARGET_CPPFLAGS += -I/usr/include -I/usr/include/$(DEB_TARGET_GNU_TYPE) -I/usr/include/$(DEB_TARGET_MULTIARCH)
 define d_a
 $($2)
 endef
