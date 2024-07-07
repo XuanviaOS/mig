@@ -1,8 +1,9 @@
-mig (1.8+git20231217-2) UNRELEASED; urgency=medium
+mig (1.8+git20231217-2) unstable; urgency=medium
 
   * rules: Fix taking target compilation flags.
+  * patches/implicit-declaration: Fix build with gcc-14 (Closes: Bug#1075272)
 
- -- Samuel Thibault <sthibault@debian.org>  Thu, 04 Jan 2024 16:27:48 +0100
+ -- Samuel Thibault <sthibault@debian.org>  Sun, 07 Jul 2024 20:02:52 +0200
 
 mig (1.8+git20231217-1) unstable; urgency=medium
 
