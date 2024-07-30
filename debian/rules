@@ -15,7 +15,7 @@ PKG_DEB_HOST_GNU_CPU=$(subst _,-,$(DEB_HOST_GNU_CPU))
 %:
 	dh $@ -Bbuild
 
-NATIVE_ARCHS=hurd-i386 hurd-amd64
+NATIVE_ARCHS=i386 amd64 arm64
 
 export TARGET_CFLAGS = $(shell DEB_HOST_ARCH=$(DEB_TARGET_ARCH) dpkg-buildflags --get CFLAGS)
 export TARGET_CPPFLAGS = $(shell DEB_HOST_ARCH=$(DEB_TARGET_ARCH) dpkg-buildflags --get CPPFLAGS)
@@ -35,7 +35,7 @@ CONFIGURE_OPTIONS = \
 	  --host=$(DEB_HOST_GNU_TYPE) \
 	  --target=$(DEB_TARGET_GNU_TYPE)
 CROSSDEP=:$(DEB_TARGET_ARCH)
-ARCHS=$(DEB_TARGET_ARCH)
+ARCHS=$(DEB_TARGET_ARCH_CPU)
 # The cross compiler at this stage does not have these in its standard include
 export TARGET_CPPFLAGS += -I/usr/include -I/usr/include/$(DEB_TARGET_GNU_TYPE) -I/usr/include/$(DEB_TARGET_MULTIARCH)
 define d_a
