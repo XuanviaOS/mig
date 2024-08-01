@@ -1,3 +1,9 @@
+mig (1.8+git20231217-5) unstable; urgency=medium
+
+  * Upload to unstable.
+
+ -- Samuel Thibault <sthibault@debian.org>  Thu, 01 Aug 2024 21:04:06 +0200
+
 mig (1.8+git20231217-4) experimental; urgency=medium
 
   * control, rules: Add arm64 packages.
