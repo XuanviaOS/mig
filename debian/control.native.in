@@ -1,6 +1,6 @@
 
 Package: mig
-Architecture: hurd-i386 hurd-amd64 hurd-arm64
+Architecture: hurd-any
 Multi-Arch: no
 Depends: ${misc:Depends}, ${mig:host}
 Description: GNU Mach Interface Generator
@@ -11,7 +11,7 @@ Description: GNU Mach Interface Generator
  architecture of this package.
 
 Package: mig-for-host
-Architecture: any-i386 any-amd64 any-arm64
+Architecture: any
 Multi-Arch: same
 Depends: ${misc:Depends}, ${mig:host}
 Description: GNU Mach Interface Generator - metapackage for host
