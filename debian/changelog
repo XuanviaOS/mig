@@ -1,11 +1,11 @@
-mig (1.8+git20231217-6) UNRELEASED; urgency=medium
+mig (1.8+git20231217-6) unstable; urgency=medium
 
   * control: Generalize mig and mig-for-host on all archs.
   * patches/string_t: Ensure that strings in the request are null terminated
     before calling the server routine.
   * patches/gcc-15: Fix build with gcc-15 (Closes: Bug#1097397)
 
- -- Samuel Thibault <sthibault@debian.org>  Sat, 30 Nov 2024 16:31:56 +0100
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 31 Mar 2025 23:18:47 +0200
 
 mig (1.8+git20231217-5) unstable; urgency=medium
 
