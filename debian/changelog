@@ -1,3 +1,9 @@
+mig (1.8+git20231217-7) unstable; urgency=medium
+
+  * patches/struct-64b: Fix 64b alignment of structures with 64b fields.
+
+ -- Samuel Thibault <sthibault@debian.org>  Mon, 09 Jun 2025 17:38:46 +0200
+
 mig (1.8+git20231217-6) unstable; urgency=medium
 
   * control: Generalize mig and mig-for-host on all archs.
