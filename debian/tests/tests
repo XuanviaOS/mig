@@ -1,0 +1,10 @@
+#!/bin/sh
+
+set -e
+
+dh_autoreconf 2>&1
+dh_auto_configure 2>&1
+
+sed -i -e '/^MIGCOM=/d' tests/test_lib.sh
+
+make -C tests check VERBOSE=1 MIGCOM=/usr/lib/mig/$(dpkg-architecture -qDEB_HOST_GNU_CPU)-gnu-migcom

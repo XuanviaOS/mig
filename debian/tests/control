@@ -1,0 +1,2 @@
+Tests: tests
+Depends: mig-for-host, @builddeps@
