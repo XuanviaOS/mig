@@ -1,3 +1,9 @@
+mig (1.8+git20231217-10) UNRELEASED; urgency=medium
+
+  * Include mig-for-host in the targeted control file. (Closes: Bug#1128787)
+
+ -- Helmut Grohne <helmut@subdivi.de>  Sat, 21 Feb 2026 21:08:01 +0100
+
 mig (1.8+git20231217-9) unstable; urgency=medium
 
   * patches/git-glibc-2.43: Fix build with glibc 2.43 (Closes: Bug#1128694)

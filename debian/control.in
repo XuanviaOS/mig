@@ -11,3 +11,14 @@ Build-Depends: dpkg-dev (>= 1.17.14), debhelper-compat (= 12), dh-exec,
  flex, libfl-dev, bison
 Rules-Requires-Root: no
 Standards-Version: 4.6.0
+
+Package: mig-for-host
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends}, ${mig:host}
+Description: GNU Mach Interface Generator - metapackage for host
+ This is the GNU distribution of the MIG, which is needed to compile
+ the GNU C library, the GNU Hurd and GNU Mach.
+ .
+ Like the mig package, this produces interfaces for the host architecture of
+ this package, but as a triplet-mig command which is possibly a cross-generator.
