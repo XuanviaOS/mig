@@ -28,6 +28,7 @@ ARCHS=$(NATIVE_ARCHS)
 define d_a
 $(shell dpkg-architecture -f -a$1 -A$1 -q$2 2> /dev/null)
 endef
+for_target =
 else
 CONFIGURE_OPTIONS = \
 	  --program-prefix=$(DEB_TARGET_GNU_CPU)-gnu- \
@@ -41,6 +42,7 @@ export TARGET_CPPFLAGS += -I/usr/include -I/usr/include/$(DEB_TARGET_GNU_TYPE) -
 define d_a
 $($2)
 endef
+for_target = dpkg-architecture -f -a$(DEB_TARGET_ARCH) -c
 endif
 
 debian/control: debian/control.stamp
@@ -79,7 +81,8 @@ override_dh_install:
 	dh_install -pmig-$(PKG_DEB_TARGET_GNU_CPU)-gnu /usr/bin/$(DEB_TARGET_GNU_CPU)-gnu-mig
 
 override_dh_gencontrol:
-	dh_gencontrol -- -V"mig:host=mig-$(PKG_DEB_HOST_GNU_CPU)-gnu (>= \$${source:Upstream-Version})"
+	$(for_target) dh_gencontrol -pmig-for-host -- -V"mig:host=mig-$(PKG_DEB_TARGET_GNU_CPU)-gnu (>= \$${source:Upstream-Version})"
+	dh_gencontrol -Nmig-for-host -- -V"mig:host=mig-$(PKG_DEB_HOST_GNU_CPU)-gnu (>= \$${source:Upstream-Version})"
 
 override_dh_auto_clean:
 	dh_auto_clean
