@@ -46,7 +46,6 @@ endif
 debian/control: debian/control.stamp
 debian/control.stamp: debian/control.in debian/control.native.in debian/control.target.in debian/rules
 	sed -e 's/@crossdep@/$(CROSSDEP)/' < debian/control.in > debian/control
-	echo "#Note: XXX this file is generated from .in files, see debian/rules" >> debian/control
 
 ifeq ($(DEB_HOST_GNU_CPU),$(DEB_TARGET_GNU_CPU))
 	cat debian/control.native.in >> debian/control
