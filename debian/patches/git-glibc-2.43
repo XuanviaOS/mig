@@ -1,0 +1,32 @@
+commit d27138506196f2fba644568d596851208db4abca
+Author: Etienne Brateau <etienne.brateau@gmail.com>
+Date:   Thu Jan 22 23:56:32 2026 +0100
+
+    lexer.l: Fix compilation error
+    
+    This fix the error: assignment of read-only location '*(const char *)strrchr(body, 34)'
+    by removing the const from parameter as the parameter is modified.
+    Message-ID: <20260122225632.1036306-1-etienne.brateau@gmail.com>
+
+diff --git a/lexxer.l b/lexxer.l
+index 6e2234e..64381e4 100644
+--- a/lexxer.l
++++ b/lexxer.l
+@@ -107,7 +107,7 @@ static struct yysvf *oldYYBegin;
+ #define RSTR_BEGIN yybgin = oldYYBegin;
+ #endif
+ 
+-static void doSharp(const char *body); /* process body of # directives */
++static void doSharp(char *body); /* process body of # directives */
+ %}
+ 
+ %Start	Normal String FileName QString SkipToEOL
+@@ -271,7 +271,7 @@ LookFileName(void)
+ }
+ 
+ static void
+-doSharp(const char *body)
++doSharp(char *body)
+ {
+     const char *startName;
+ 

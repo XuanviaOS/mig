@@ -1,0 +1,70 @@
+This package was debianized by Marcus Brinkmann <brinkmd@debian.org>
+on Mon, 19 Apr 1999 00:42:10 +0200.
+
+The upstream source was downloaded from:
+
+    <http://ftp.gnu.org/gnu/mig/>
+
+Upstream Authors:
+
+    MIG was written by Carnegie Mellon university, University of Utah,
+    and GNU. See the source code for details on who contributed what.
+
+    It is currently maintained by its upstream authors, who can be
+    reached via <bug-hurd@gnu.org>.
+
+License statement:
+
+Please look at the source files for individual copyrights. They are covered
+by either of the following copyrights.
+
+Some files are covered by the following copyright:
+
+    Mach Operating System
+    Copyright (c) 1992-1987 Carnegie Mellon University
+    All Rights Reserved.
+
+    Permission to use, copy, modify and distribute this software and its
+    documentation is hereby granted, provided that both the copyright
+    notice and this permission notice appear in all copies of the
+    software, derivative works or modified versions, and any portions
+    thereof, and that both notices appear in supporting documentation.
+
+    CARNEGIE MELLON ALLOWS FREE USE OF THIS SOFTWARE IN ITS
+    CONDITION.  CARNEGIE MELLON DISCLAIMS ANY LIABILITY OF ANY KIND FOR
+    ANY DAMAGES WHATSOEVER RESULTING FROM THE USE OF THIS SOFTWARE.
+
+    Carnegie Mellon requests users of this software to return to
+
+     Software Distribution Coordinator  or  Software.Distribution@CS.CMU.EDU
+     School of Computer Science
+     Carnegie Mellon University
+     Pittsburgh PA 15213-3890
+
+    any improvements or extensions that they make and grant Carnegie the
+    rights to redistribute these changes.
+
+Some files are covered by the following copyright:
+
+    alloca.c -- allocate automatically reclaimed memory
+    (Mostly) portable public-domain implementation -- D A Gwyn
+
+Some files are covered by the following copyright:
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2, or (at your option)
+    any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
+
+On Debian systems, the complete text of the GNU General
+Public License can be found in '/usr/share/common-licenses/GPL-2'.
+
