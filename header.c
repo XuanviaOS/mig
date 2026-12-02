@@ -174,6 +174,13 @@ WriteServerHeader(FILE *file, const statement_t *stats)
 	}
     fprintf(file, "\n");
 
+    if (!IsKernelServer)
+    {
+	WriteMigExternal(file);
+	fprintf(file, "boolean_t %s\n", ServerDemux);
+	fprintf(file, "\t(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP);\n\n");
+    }
+
     /*
      * Include the x_server_routine function so it can be inlined.
      */
