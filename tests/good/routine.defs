@@ -18,6 +18,7 @@
 
 /* Tests simple routines.  */
 subsystem myroutine 100;
+serverdemux rpc_dispatch;
 
 import <stdint.h>;
 #include "base_types.defs"

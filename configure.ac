@@ -46,16 +46,15 @@ else]
     AC_MSG_ERROR([could not find a compiler for the target you requested])
   [fi
 fi]
-dnl These two are just for the user's convenience.
-AC_SUBST([TARGET_CPPFLAGS])
-AC_SUBST([TARGET_CFLAGS])
+AC_ARG_VAR([TARGET_CPPFLAGS], [preprocessor flags for target Mach headers])
+AC_ARG_VAR([TARGET_CFLAGS], [compiler flags for the target ABI])
 
 [MIGCOM=`echo migcom | sed "$program_transform_name"`]
 AC_SUBST([MIGCOM])
 [MIG=`echo mig | sed "$program_transform_name"`]
 AC_SUBST([MIG])
 
-AC_OUTPUT([Makefile mig tests/Makefile \
-           tests/good/Makefile \
-           tests/generate-only/Makefile \
-           tests/bad/Makefile])
+AC_CONFIG_FILES([Makefile tests/Makefile tests/good/Makefile
+                 tests/generate-only/Makefile tests/bad/Makefile])
+AC_CONFIG_FILES([mig], [chmod +x mig || exit 1])
+AC_OUTPUT

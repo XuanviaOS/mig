@@ -30,3 +30,9 @@ if ! test_module $module; then
   failure "Could not compile stubs for $module"
   exit 1
 fi
+if test "$module" = routine; then
+  $CC $CFLAGS -x c -c -o "$module-demux.o" - <<'EOF'
+#include "routine-server.h"
+boolean_t (*dispatch)(mach_msg_header_t *, mach_msg_header_t *) = rpc_dispatch;
+EOF
+fi

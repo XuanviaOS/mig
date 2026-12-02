@@ -26,3 +26,7 @@ if ! run_mig $file $module; then
   failure "Could not generate stubs for $module"
   exit 1
 fi
+if test "$module" = subsystem-kernel && grep -Eq '(^|[[:space:]])server_server([[:space:](]|$)' "$module-server.h"; then
+  failure "$module declares a userspace demultiplexer"
+  exit 1
+fi

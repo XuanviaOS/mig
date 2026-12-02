@@ -22,7 +22,10 @@
 
 file=$1
 module="$(basename $file .defs)"
-if run_mig $file $module; then
-  failure "$module was supposed to fail"
-  exit 1
-fi
+run_mig "$file" "$module"
+case $? in
+  0) failure "$module was supposed to fail"; exit 1 ;;
+  1) exit 0 ;;
+  2) failure "Could not preprocess $module"; exit 1 ;;
+  *) failure "MIG did not exit normally for $module"; exit 1 ;;
+esac

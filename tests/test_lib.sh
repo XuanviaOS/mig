@@ -20,7 +20,7 @@
 
 MIGCOM="$BUILDDIR/migcom"
 TEST_DIR="$SRCDIR/tests"
-CFLAGS="-I$TEST_DIR/includes"
+CFLAGS="$TARGET_CFLAGS -ffreestanding -I$TEST_DIR/includes $TARGET_CPPFLAGS"
 
 failure () {
   msg="$1"
@@ -32,7 +32,9 @@ run_mig () {
   file="$1"
   module="$2"
   echo "Generating stubs for $module..."
-  cpp $file -I$TEST_DIR | $MIGCOM -server $module-server.c -user $module-user.c -header $module-header.h
+  $CC $TARGET_CFLAGS $TARGET_CPPFLAGS -E -x c -I"$TEST_DIR" "$file" -o "$module.i" || return 2
+  "$MIGCOM" -server "$module-server.c" -user "$module-user.c" \
+    -header "$module-header.h" -sheader "$module-server.h" < "$module.i"
 }
 
 test_module () {
